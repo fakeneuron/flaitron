@@ -15,7 +15,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Medium
 
-(none)
+- [ ] **CORE-945** [heavy] | retire-promoted-starters — A starter promoted through /ft-open-epic is never retired. Its file keeps status: starter after the epic closes. Decide where retirement lives (open-epic, close-epic, or a sweep) and how an archived starter is stamped. Filed with starter at `.flaitron/tasknote/CORE-945.md`.
 
 ## Low
 

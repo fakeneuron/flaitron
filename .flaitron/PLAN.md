@@ -16,7 +16,6 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 ## Medium
 
 - [ ] **FE-159** [light]🔧 | chip-accessible-names — Give the glyph chips names assistive tech announces: `role="img"` with `aria-label` and `title` on `StatusChip`, `ModelChip`, `CriticalChip`, `HandoffChip`, `UnattendedChip`, `ClosureDriftChip` and `PhaseDots`; an `sr-only` "Blocked by" / "Related" prefix in `RelatedChip`; `role="alert"` on the fetch-error banner in `viz/src/ui/App.tsx` and `role="status"` on `DiagnosticBanner`. Assert each with `getByRole`. Surfaced by audit-frontend 2026-12-06 (Findings #2, #5, Medium/Low).
-- [ ] **FE-160** [light]🔧 [unattended] | time-out-project-list — Give the `/api/projects` fetch in `viz/src/ui/useProjects.ts` the `BOARD_FETCH_TIMEOUT_MS` deadline FE-155 gave the board fetches, so a hung request ends the skeleton with a `Project list failed: timed out` error instead of holding it forever; add `viz/src/ui/useProjects.test.ts` with a fake-timer hang case. Surfaced by audit-frontend 2026-12-06 (Finding #6, Medium).
 
 ## Low
 
@@ -32,6 +31,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Completed
 
+- [x] **FE-160** [light]🔧 [unattended] | time-out-project-list — Completed 2026-12-06.
 - [x] **CORE-946** [light]🔧 | leaked-starter-check — Completed 2026-12-06.
 - [x] **CORE-945** [heavy] | retire-promoted-starters — Completed 2026-12-06.
 - [x] **FE-156** [moderate]🧩 | viz-majors-wave — Completed 2026-11-25.

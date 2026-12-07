@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { readStoredProject, writeStoredProject } from '../projectStorage';
+import { BOARD_FETCH_TIMEOUT_MS } from './useProjectData';
 
 interface ProjectInfo {
   name: string;
@@ -29,9 +30,11 @@ export function useProjects(): {
 
   useEffect(() => {
     let cancelled = false;
+    // Covers the body read below as well as the request.
+    const signal = AbortSignal.timeout(BOARD_FETCH_TIMEOUT_MS);
     (async () => {
       try {
-        const res = await fetch('/api/projects');
+        const res = await fetch('/api/projects', { signal });
         if (!res.ok) throw new Error(`Project list failed: HTTP ${res.status}`);
         const payload = (await res.json()) as ProjectsResponse;
         if (cancelled) return;
@@ -46,7 +49,11 @@ export function useProjects(): {
         const initial = stored && names.includes(stored) ? stored : (names[0] ?? null);
         setActiveProjectState(initial);
       } catch (e) {
-        if (!cancelled) setError((e as Error).message);
+        // Ask the signal, not the error: a cut-off body read may reject with
+        // an AbortError rather than the signal's TimeoutError.
+        if (!cancelled) {
+          setError(signal.aborted ? 'Project list failed: timed out' : (e as Error).message);
+        }
       } finally {
         if (!cancelled) setInitialLoading(false);
       }

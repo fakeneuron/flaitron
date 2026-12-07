@@ -60,6 +60,9 @@ export function useBoardSelection(tasks: Task[]): {
         const el = document.getElementById(`row-${id}`);
         if (!el) return;
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setSelectedId(id);
+        // preventScroll keeps the smooth scroll above from being cut short.
+        el.querySelector<HTMLElement>('[data-row-toggle]')?.focus({ preventScroll: true });
         setHighlightId(id);
         if (highlightTimer.current) clearTimeout(highlightTimer.current);
         highlightTimer.current = setTimeout(() => setHighlightId(null), HIGHLIGHT_MS);

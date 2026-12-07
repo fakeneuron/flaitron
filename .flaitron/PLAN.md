@@ -11,7 +11,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## High
 
-- [ ] **FE-158** [moderate]🧩 | board-focus-management — Keep keyboard focus on visible, intended targets in the viz board: make a collapsed epic's subtask region `inert` in `viz/src/ui/EpicRow.tsx`; have `navigateToTask` in `viz/src/ui/useBoardSelection.ts` set the selection and focus the target row's toggle after its scroll; handle the `viz/src/ui/ProjectSelector.tsx` overflow's Escape on its own container so it no longer clears board filters or collapses detail, and drop its `aria-haspopup`. One test per behavior. Surfaced by audit-frontend 2026-12-06 (Findings #1, #3, #4, High/Medium/Low).
+(none)
 
 ## Medium
 
@@ -32,6 +32,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Completed
 
+- [x] **FE-158** [moderate]🧩 | board-focus-management — Completed 2026-12-06.
 - [x] **FE-160** [light]🔧 [unattended] | time-out-project-list — Completed 2026-12-06.
 - [x] **CORE-946** [light]🔧 | leaked-starter-check — Completed 2026-12-06.
 - [x] **CORE-945** [heavy] | retire-promoted-starters — Completed 2026-12-06.

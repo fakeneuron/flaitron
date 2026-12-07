@@ -99,4 +99,28 @@ describe('EpicRow', () => {
     rerender(<Harness n={{ ...node }} />);
     expect(spy).toHaveBeenCalledTimes(2);
   });
+
+  it('makes the subtask region inert only while the epic is collapsed', () => {
+    const withChild: TaskNode = {
+      task: epicTask,
+      children: [{ ...epicTask, id: 'CORE-1.1', description: 'child' }],
+    };
+    const subtaskRegion = (c: HTMLElement) =>
+      c.querySelector('#row-CORE-1\\.1')!.closest('.grid') as HTMLElement;
+    const { container, rerender } = render(
+      <Providers>
+        <EpicRow node={withChild} expanded={false} onToggleExpanded={() => {}} />
+      </Providers>,
+    );
+    expect(subtaskRegion(container).hasAttribute('inert')).toBe(true);
+    // navigateToTask focuses this marker, so subtask targets need it too.
+    expect(container.querySelector('#row-CORE-1\\.1 [data-row-toggle]')).not.toBeNull();
+
+    rerender(
+      <Providers>
+        <EpicRow node={withChild} expanded={true} onToggleExpanded={() => {}} />
+      </Providers>,
+    );
+    expect(subtaskRegion(container).hasAttribute('inert')).toBe(false);
+  });
 });

@@ -155,6 +155,7 @@ describe('ProjectSelector', () => {
 
     expect(onSelect).toHaveBeenCalledWith('p6');
     expect(screen.queryByRole('group', { name: 'More projects' })).toBeNull();
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: '2 more projects' }));
   });
 
   it('closes the overflow dropdown on Escape', async () => {
@@ -172,6 +173,58 @@ describe('ProjectSelector', () => {
 
     await user.keyboard('{Escape}');
     expect(screen.queryByRole('group', { name: 'More projects' })).toBeNull();
+  });
+
+  it('keeps an overflow Escape from reaching the board and returns focus to the toggle', async () => {
+    const user = userEvent.setup();
+    const boardEscape = vi.fn();
+    document.addEventListener('keydown', boardEscape);
+    try {
+      render(
+        React.createElement(ProjectSelector, {
+          projects: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'],
+          active: 'p1',
+          onSelect: () => {},
+        }),
+      );
+      const toggle = screen.getByRole('button', { name: '2 more projects' });
+      expect(toggle.hasAttribute('aria-haspopup')).toBe(false);
+
+      await user.click(toggle);
+      const menu = screen.getByRole('group', { name: 'More projects' });
+      within(menu).getByRole('button', { name: 'Project: p6' }).focus();
+      await user.keyboard('{Escape}');
+
+      expect(screen.queryByRole('group', { name: 'More projects' })).toBeNull();
+      expect(boardEscape).not.toHaveBeenCalled();
+      expect(document.activeElement).toBe(toggle);
+    } finally {
+      document.removeEventListener('keydown', boardEscape);
+    }
+  });
+
+  it('closes the overflow on Escape when focus is on body (Safari does not focus clicked buttons)', async () => {
+    const user = userEvent.setup();
+    const boardEscape = vi.fn();
+    document.addEventListener('keydown', boardEscape);
+    try {
+      render(
+        React.createElement(ProjectSelector, {
+          projects: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'],
+          active: 'p1',
+          onSelect: () => {},
+        }),
+      );
+      await user.click(screen.getByRole('button', { name: '2 more projects' }));
+      (document.activeElement as HTMLElement).blur();
+      expect(document.activeElement).toBe(document.body);
+
+      await user.keyboard('{Escape}');
+      expect(screen.queryByRole('group', { name: 'More projects' })).toBeNull();
+      expect(boardEscape).not.toHaveBeenCalled();
+    } finally {
+      document.removeEventListener('keydown', boardEscape);
+    }
   });
 
   it('closes the overflow dropdown on outside click', async () => {

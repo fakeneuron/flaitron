@@ -78,6 +78,20 @@ describe('useBoardSelection — navigateToTask', () => {
     await waitFor(() => expect(result.current.highlightId).toBeNull(), { timeout: 4000 });
   });
 
+  it('selects the target and focuses its row toggle after the scroll', async () => {
+    const scrollSpy = vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {});
+    const row = mountRow('CORE-900');
+    const toggle = document.createElement('button');
+    toggle.setAttribute('data-row-toggle', '');
+    row.appendChild(toggle);
+    const { result } = renderHook(() => useBoardSelection(TASKS));
+    act(() => result.current.navigateToTask('CORE-900'));
+
+    await waitFor(() => expect(result.current.selectedId).toBe('CORE-900'));
+    expect(document.activeElement).toBe(toggle);
+    expect(scrollSpy).toHaveBeenCalled();
+  });
+
   it('sets no highlight when the target row is not in the DOM', async () => {
     const { result } = renderHook(() => useBoardSelection(TASKS));
     act(() => result.current.navigateToTask('CORE-900'));

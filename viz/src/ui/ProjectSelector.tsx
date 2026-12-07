@@ -20,6 +20,7 @@ export const ProjectSelector: React.FC<Props> = ({
 }) => {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -28,14 +29,21 @@ export const ProjectSelector: React.FC<Props> = ({
         setOpen(false);
       }
     };
+    // Capture phase on window runs before the board's document-level Escape
+    // (useKeyboardNav), so stopping it here closes only the overflow instead of
+    // also clearing filters or collapsing detail. Window rather than the
+    // container: Safari doesn't focus a clicked button, so focus may be on body.
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      setOpen(false);
+      toggleRef.current?.focus();
     };
     document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', handleKeyDown, true);
     return () => {
       document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('keydown', handleKeyDown, true);
     };
   }, [open]);
 
@@ -45,7 +53,7 @@ export const ProjectSelector: React.FC<Props> = ({
   const hasOverflow = overflow.length > 0;
   const last = hasOverflow ? -1 : visible.length - 1;
 
-  const renderChip = (name: string, corner: string, divider: string) => {
+  const renderChip = (name: string, corner: string, divider: string, inOverflow = false) => {
     const on = name === active;
     const version = versions?.[name] ?? null;
     const currency = versionCurrency(version, latestRelease ?? null);
@@ -62,6 +70,8 @@ export const ProjectSelector: React.FC<Props> = ({
         onClick={() => {
           onSelect(name);
           setOpen(false);
+          // The overflow chip unmounts on close; keep focus on a visible control.
+          if (inOverflow) toggleRef.current?.focus();
         }}
         aria-pressed={on}
         aria-label={`Project: ${name}${currencyLabel}`}
@@ -102,9 +112,9 @@ export const ProjectSelector: React.FC<Props> = ({
           })}
           {hasOverflow && (
             <button
+              ref={toggleRef}
               type="button"
               onClick={() => setOpen((o) => !o)}
-              aria-haspopup="true"
               aria-expanded={open}
               aria-label={`${overflow.length} more projects`}
               className="rounded-r border-l border-slate-300 px-3 py-1.5 text-base text-slate-500 focus:outline-hidden focus:ring-2 focus:ring-slate-400 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:focus:ring-slate-500"
@@ -119,7 +129,7 @@ export const ProjectSelector: React.FC<Props> = ({
             aria-label="More projects"
             className="absolute right-0 top-full z-10 mt-1 flex min-w-max flex-col overflow-hidden rounded border border-slate-300 bg-white shadow-xs dark:border-slate-700 dark:bg-slate-900"
           >
-            {overflow.map((name) => renderChip(name, '', ''))}
+            {overflow.map((name) => renderChip(name, '', '', true))}
           </div>
         )}
       </div>

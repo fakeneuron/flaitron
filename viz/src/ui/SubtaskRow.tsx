@@ -49,6 +49,7 @@ export const SubtaskRow: React.FC<SubtaskRowProps> = ({ task }) => {
         <button
           type="button"
           onClick={() => setExpandedId(isExpandedDetail ? null : task.id)}
+          data-row-toggle
           aria-expanded={isExpandedDetail}
           aria-label={`${task.completed ? 'Completed' : 'Incomplete'}: ${task.id} ${task.description}`}
           className="flex min-w-0 flex-1 items-center gap-2 rounded text-left focus:outline-hidden focus:ring-2 focus:ring-slate-400 dark:focus:ring-slate-500"

@@ -67,6 +67,7 @@ export const EpicRow = React.memo(function EpicRow({
       </div>
       {total > 0 && (
         <div
+          inert={!expanded}
           className={`grid transition-[grid-template-rows] duration-200 motion-reduce:transition-none ${
             expanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
           }`}

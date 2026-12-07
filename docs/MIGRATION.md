@@ -113,7 +113,7 @@ flaitron ships one stack-neutral audit scaffold at `.flaitron/core/claude/skills
 | `backend` | Backend (framework-agnostic) | Input & contracts · Error & lifecycle · Persistence · Async correctness · Observability |
 | `performance` | Cross-cutting perf (measurements required) | Hot paths · Payload & bundle · Data access · Memory & resource · Caching |
 | `structure` | Cross-file structural health (breadth sweep; depth via `/ft-refactor`) | Duplication clusters · Coupling & boundaries · Abstraction drift · God-files · Stray scripts |
-| `context` | AI-coding context surfaces (`CLAUDE.md`, `AGENTS.md`, `.claude/{commands,skills}`); no forker placeholders, so it runs unforked | Context bloat · Paste-block redundancy · `ft-*` namespace · Lean-context drift · Tooling & orphans · Contract decay (flaitron-self only) |
+| `context` | AI-coding context surfaces (`CLAUDE.md`, `AGENTS.md`, `.claude/{commands,skills}`), plus leftover starter notes in `.flaitron/tasknote/`; no forker placeholders, so it runs unforked | Context bloat · Paste-block redundancy · `ft-*` namespace · Lean-context drift · Tooling & orphans · Contract decay (flaitron-self only) |
 
 Invoke your fork as `/audit backend src/api/**` or bare `/audit` (→ `general`, default scope); unforked, the same grammar runs as `/ft-audit …`. A first token that isn't a domain name (a path, `last-commit`, `staged`) resolves to `general` with the whole argument string as scope.
 
@@ -329,7 +329,7 @@ Running the task runner against a real entry in your `.flaitron/PLAN.md` should 
 
 If any skill doesn't appear, the symlinks are likely wrong — check that each `readlink .claude/skills/<name>` resolves under the submodule.
 
-**Recommended follow-up.** Audit the context surfaces now: run `/audit context` (your fork's name per §1.2.1, or `/ft-audit context` unforked; before a fork exists, ask your agent to run `.flaitron/core/claude/skills/ft-audit/SKILL.md` with `context` as the domain — the pass file carries no forker placeholders, so it runs unforked). The `context` domain scans the project's `CLAUDE.md`, `AGENTS.md`, and `.claude/{commands,skills}` for context bloat, redundancy with the freshly-pasted `AGENTS.md` block, `ft-*` namespace conflicts, lean-context drift, and tooling/orphans; findings land as PLAN tickets on the usual write-step confirmation. Catches first-day context-surface issues before they ossify.
+**Recommended follow-up.** Audit the context surfaces now: run `/audit context` (your fork's name per §1.2.1, or `/ft-audit context` unforked; before a fork exists, ask your agent to run `.flaitron/core/claude/skills/ft-audit/SKILL.md` with `context` as the domain — the pass file carries no forker placeholders, so it runs unforked). The `context` domain scans the project's `CLAUDE.md`, `AGENTS.md`, and `.claude/{commands,skills}` for context bloat, redundancy with the freshly-pasted `AGENTS.md` block, `ft-*` namespace conflicts, lean-context drift, and tooling/orphans (leftover starter notes included); findings land as PLAN tickets on the usual write-step confirmation. Catches first-day context-surface issues before they ossify.
 
 ---
 

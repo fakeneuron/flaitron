@@ -20,6 +20,7 @@ interface FetchSeed {
   projects?: string[];
   projectVersions?: Record<string, string | null>;
   latestRelease?: string | null;
+  projectsFail?: number;
   perProject?: Record<string, ProjectFetchOverride>;
 }
 
@@ -66,6 +67,7 @@ function seedFetch(seed: FetchSeed): void {
     const override: ProjectFetchOverride = perProject[project] ?? {};
     const fail = override.fail ?? {};
     if (url.pathname.endsWith('/api/projects')) {
+      if (seed.projectsFail) return new Response('projects failed', { status: seed.projectsFail });
       return new Response(JSON.stringify(projectsPayload), {
         status: 200,
         headers: { 'Content-Type': 'application/json' },

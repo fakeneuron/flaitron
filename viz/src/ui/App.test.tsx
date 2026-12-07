@@ -1508,5 +1508,25 @@ describe('App — App-level characterization gaps', () => {
     await waitFor(() =>
       expect(screen.getByRole('alert')).toHaveTextContent('PLAN.md fetch failed: HTTP 500'),
     );
+    expect(screen.getByRole('alert')).not.toHaveTextContent(/retrying/);
+  });
+
+  it('says the project list is retrying when it fails to load', async () => {
+    renderApp({ plan: '', projectsFail: 503 });
+
+    await waitFor(() =>
+      expect(screen.getByRole('alert')).toHaveTextContent(
+        'Project list failed: HTTP 503 — retrying automatically.',
+      ),
+    );
+  });
+
+  it('does not promise a retry for a project-list 4xx', async () => {
+    renderApp({ plan: '', projectsFail: 404 });
+
+    await waitFor(() =>
+      expect(screen.getByRole('alert')).toHaveTextContent('Project list failed: HTTP 404'),
+    );
+    expect(screen.getByRole('alert')).not.toHaveTextContent(/retrying/);
   });
 });

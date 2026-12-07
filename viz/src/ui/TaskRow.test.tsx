@@ -173,6 +173,7 @@ describe('TaskRow — chip accessible names', () => {
       relatedTasks: [],
     },
     closureDrift: { unticked: 1, total: 2 },
+    subtasksProgress: { total: 5, done: 2 },
   });
 
   const prefs = {
@@ -180,12 +181,12 @@ describe('TaskRow — chip accessible names', () => {
     rowChips: { ...DEFAULT_PREFS.rowChips, related: true, blocked: true },
   };
 
-  function renderRow(row: Task) {
+  function renderRow(row: Task, note = tasknote) {
     render(
       <VisibilityProvider value={prefs}>
         <SearchProvider value="">
           <RowInteractionProvider
-            value={{ ...rowInteraction, tasknotesById: new Map([[row.id, tasknote]]) }}
+            value={{ ...rowInteraction, tasknotesById: new Map([[row.id, note]]) }}
           >
             <TaskRow task={row} />
           </RowInteractionProvider>
@@ -194,7 +195,12 @@ describe('TaskRow — chip accessible names', () => {
     );
   }
 
-  it.each([/^Status: /, /^Closure drift: 1 of 2 /, /^Phase [1-4] of 4 active$/])(
+  it.each([
+    /^Status: /,
+    /^Closure drift: 1 of 2 /,
+    /^Phase [1-4] of 4 active$/,
+    /^Subtasks 2 of 5 done$/,
+  ])(
     'exposes a titled image named %s',
     (name) => {
       renderRow(task);
@@ -202,6 +208,19 @@ describe('TaskRow — chip accessible names', () => {
       expect(chip).toHaveAttribute('title', chip.getAttribute('aria-label'));
     },
   );
+
+  it('names the phase dots complete once every phase is ticked', () => {
+    const phases = Array.from({ length: 4 }, () => ({ total: 2, done: 2 }));
+    renderRow(task, { ...tasknote, phases });
+    const dots = screen.getByRole('img', { name: 'All 4 phases complete' });
+    expect(dots).toHaveAttribute('title', 'All 4 phases complete');
+  });
+
+  it('keeps the active label while the last phase is partly ticked', () => {
+    const phases = [2, 2, 2, 1].map((done) => ({ total: 2, done }));
+    renderRow(task, { ...tasknote, phases });
+    expect(screen.getByRole('img', { name: 'Phase 4 of 4 active' })).toBeInTheDocument();
+  });
 
   it('prefixes related and blocking IDs for screen readers only', () => {
     renderRow({ ...task, relatedTasks: ['CORE-2'], blockedBy: ['CORE-3'] });

@@ -5,7 +5,9 @@ import { usePalette } from './VisibilityContext';
 export const PhaseDots: React.FC<{ phases: ChecklistCounts[] }> = ({ phases }) => {
   const activeIdx = activePhaseIndex(phases);
   const palette = usePalette();
-  const label = `Phase ${activeIdx + 1} of 4 active`;
+  // activePhaseIndex stays on the last phase once everything is ticked.
+  const complete = phases.every((p) => p.total > 0 && p.done === p.total);
+  const label = complete ? 'All 4 phases complete' : `Phase ${activeIdx + 1} of 4 active`;
   return (
     <div
       role="img"

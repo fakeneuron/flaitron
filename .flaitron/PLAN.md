@@ -11,16 +11,18 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## High
 
-(none)
+- [ ] **FE-158** [moderate]🧩 | board-focus-management — Keep keyboard focus on visible, intended targets in the viz board: make a collapsed epic's subtask region `inert` in `viz/src/ui/EpicRow.tsx`; have `navigateToTask` in `viz/src/ui/useBoardSelection.ts` set the selection and focus the target row's toggle after its scroll; handle the `viz/src/ui/ProjectSelector.tsx` overflow's Escape on its own container so it no longer clears board filters or collapses detail, and drop its `aria-haspopup`. One test per behavior. Surfaced by audit-frontend 2026-12-06 (Findings #1, #3, #4, High/Medium/Low).
 
 ## Medium
 
-(none)
+- [ ] **FE-159** [light]🔧 | chip-accessible-names — Give the glyph chips names assistive tech announces: `role="img"` with `aria-label` and `title` on `StatusChip`, `ModelChip`, `CriticalChip`, `HandoffChip`, `UnattendedChip`, `ClosureDriftChip` and `PhaseDots`; an `sr-only` "Blocked by" / "Related" prefix in `RelatedChip`; `role="alert"` on the fetch-error banner in `viz/src/ui/App.tsx` and `role="status"` on `DiagnosticBanner`. Assert each with `getByRole`. Surfaced by audit-frontend 2026-12-06 (Findings #2, #5, Medium/Low).
+- [ ] **FE-160** [light]🔧 [unattended] | time-out-project-list — Give the `/api/projects` fetch in `viz/src/ui/useProjects.ts` the `BOARD_FETCH_TIMEOUT_MS` deadline FE-155 gave the board fetches, so a hung request ends the skeleton with a `Project list failed: timed out` error instead of holding it forever; add `viz/src/ui/useProjects.test.ts` with a fake-timer hang case. Surfaced by audit-frontend 2026-12-06 (Finding #6, Medium).
 
 ## Low
 
 - [ ] **CORE-933** [light]🔧 | epic-audit-drift-line-restore-read — Blocked by decay-window depth: once 5 `.N` audit tasknotes archive after window-start `f2887f37` (CORE-927), check whether any missed cumulative doc-drift the Phase 4 sweep did not catch; if one did, restore the Acceptance line in `claude/skills/ft-close-epic/SKILL.md` and un-window `SPEC/epic.md`; otherwise close the window.
 - [ ] **FE-157** [moderate]🧩 | viz-typescript-7 — Retry TypeScript 7 when typescript-eslint supports it, resolve any compiler migration errors, and run the full visualizer gate.
+- [ ] **FE-161** [light]🔧 | shared-control-classes — Lift the repeated control class strings in `viz/src/ui/` (header icon button ×3, dialog shell ×2, Done button ×2, settings legend ×5) into named constants used at every call site, with no visual change. Surfaced by audit-frontend 2026-12-06 (Finding #7, Low).
 
 ## Future Opportunities
 

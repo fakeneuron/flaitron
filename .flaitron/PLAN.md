@@ -23,6 +23,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 - [ ] **FE-157** [moderate]🧩 | viz-typescript-7 — Retry TypeScript 7 when typescript-eslint supports it, resolve any compiler migration errors, and run the full visualizer gate.
 - [ ] **FE-161** [light]🔧 | shared-control-classes — Lift the repeated control class strings in `viz/src/ui/` (header icon button ×3, dialog shell ×2, Done button ×2, settings legend ×5) into named constants used at every call site, with no visual change. Surfaced by audit-frontend 2026-12-06 (Finding #7, Low).
 - [ ] **FE-166** [light] | banner-live-region — Check with VoiceOver that `DiagnosticBanner` is announced when it first appears, and that updates don’t re-read every raw PLAN.md line.
+- [ ] **FE-168** [moderate]🧩 | review-findings-leftovers — Verify, then fix or decline, FE-162's out-of-scope review findings: wikilink focus, scroll and selection in `useBoardSelection.ts`, Escape focus in `ProjectSelector.tsx`, and `PhaseDots.tsx` empty-phase labels.
 
 ## Future Opportunities
 

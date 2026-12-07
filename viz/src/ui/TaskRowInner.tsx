@@ -84,7 +84,13 @@ export const TaskRowInner: React.FC<TaskRowInnerProps> = ({
               ))}
             {showRelated && <RelatedChip ids={task.relatedTasks} density={density} />}
             {showBlocked && (
-              <RelatedChip ids={task.blockedBy} density={density} glyph="⊘" tone="rose" />
+              <RelatedChip
+                ids={task.blockedBy}
+                prefix="Blocked by"
+                density={density}
+                glyph="⊘"
+                tone="rose"
+              />
             )}
             {showDue && due && (
               <span className="text-xs text-slate-500 dark:text-slate-400">

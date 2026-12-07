@@ -238,7 +238,10 @@ export const App: React.FC = () => {
       />
 
       {errorMessage && (
-        <div className="mx-4 mt-3 rounded border border-red-300 bg-red-50 p-3 text-base text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200">
+        <div
+          role="alert"
+          className="mx-4 mt-3 rounded border border-red-300 bg-red-50 p-3 text-base text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200"
+        >
           {errorMessage}
         </div>
       )}

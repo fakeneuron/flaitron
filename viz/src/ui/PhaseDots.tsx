@@ -5,11 +5,13 @@ import { usePalette } from './VisibilityContext';
 export const PhaseDots: React.FC<{ phases: ChecklistCounts[] }> = ({ phases }) => {
   const activeIdx = activePhaseIndex(phases);
   const palette = usePalette();
+  const label = `Phase ${activeIdx + 1} of 4 active`;
   return (
     <div
+      role="img"
       className="flex items-center gap-0.5"
-      title={`Active phase: ${activeIdx + 1} of 4`}
-      aria-label={`Phase ${activeIdx + 1} of 4 active`}
+      title={label}
+      aria-label={label}
     >
       {phases.map((_, i) => {
         const filled = i < activeIdx;

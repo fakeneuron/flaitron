@@ -7,6 +7,7 @@ import { RowInteractionProvider } from './RowInteractionContext';
 import { SearchProvider } from './SearchContext';
 import { VisibilityProvider } from './VisibilityContext';
 import { TaskRow } from './TaskRow';
+import { makeTasknote } from '../test/fixtures';
 
 afterEach(() => {
   cleanup();
@@ -107,7 +108,8 @@ describe('TaskRow — [unattended] chip', () => {
         <TaskRow task={{ ...task, unattended: true }} />
       </Providers>
     );
-    expect(screen.getByLabelText(label)).toHaveTextContent('🤖');
+    expect(screen.getByRole('img', { name: label })).toHaveTextContent('🤖');
+    expect(screen.getByRole('img', { name: label })).toHaveAttribute('title', expect.stringMatching(label));
   });
 
   it('renders nothing when the task does not', () => {
@@ -134,7 +136,8 @@ describe('TaskRow — [handoff] chip', () => {
         <TaskRow task={{ ...task, handoff: true }} />
       </Providers>
     );
-    expect(screen.getByLabelText(handoffLabel)).toHaveTextContent('✋');
+    expect(screen.getByRole('img', { name: handoffLabel })).toHaveTextContent('✋');
+    expect(screen.getByRole('img', { name: handoffLabel })).toHaveAttribute('title', expect.stringMatching(handoffLabel));
   });
 
   it('renders nothing when the task does not', () => {
@@ -152,7 +155,63 @@ describe('TaskRow — [handoff] chip', () => {
         <TaskRow task={{ ...task, unattended: true, handoff: true }} />
       </Providers>
     );
-    expect(screen.getByLabelText(handoffLabel)).toHaveTextContent('✋');
+    expect(screen.getByRole('img', { name: handoffLabel })).toHaveTextContent('✋');
+    expect(screen.getByRole('img', { name: handoffLabel })).toHaveAttribute('title', expect.stringMatching(handoffLabel));
     expect(screen.queryByLabelText(unattendedLabel)).toBeNull();
+  });
+});
+
+// Glyphs alone are not announced usefully; each chip carries its own name.
+describe('TaskRow — chip accessible names', () => {
+  const tasknote = makeTasknote({
+    id: 'CORE-1',
+    frontmatter: {
+      title: 'x',
+      status: 'in-progress',
+      tags: [],
+      created: '2026-05-07',
+      relatedTasks: [],
+    },
+    closureDrift: { unticked: 1, total: 2 },
+  });
+
+  const prefs = {
+    ...DEFAULT_PREFS,
+    rowChips: { ...DEFAULT_PREFS.rowChips, related: true, blocked: true },
+  };
+
+  function renderRow(row: Task) {
+    render(
+      <VisibilityProvider value={prefs}>
+        <SearchProvider value="">
+          <RowInteractionProvider
+            value={{ ...rowInteraction, tasknotesById: new Map([[row.id, tasknote]]) }}
+          >
+            <TaskRow task={row} />
+          </RowInteractionProvider>
+        </SearchProvider>
+      </VisibilityProvider>
+    );
+  }
+
+  it.each([/^Status: /, /^Closure drift: 1 of 2 /, /^Phase [1-4] of 4 active$/])(
+    'exposes a titled image named %s',
+    (name) => {
+      renderRow(task);
+      const chip = screen.getByRole('img', { name });
+      expect(chip).toHaveAttribute('title', chip.getAttribute('aria-label'));
+    },
+  );
+
+  it('prefixes related and blocking IDs for screen readers only', () => {
+    renderRow({ ...task, relatedTasks: ['CORE-2'], blockedBy: ['CORE-3'] });
+    for (const [prefix, id] of [
+      ['Related', 'CORE-2'],
+      ['Blocked by', 'CORE-3'],
+    ] as const) {
+      const label = screen.getByText(prefix);
+      expect(label).toHaveClass('sr-only');
+      expect(label.parentElement).toHaveTextContent(id);
+    }
   });
 });

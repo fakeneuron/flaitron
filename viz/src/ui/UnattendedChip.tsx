@@ -6,7 +6,7 @@ import React from 'react';
 const LABEL = 'Unattended — may be dispatched with no operator present';
 
 export const UnattendedChip: React.FC = () => (
-  <span className="text-xs" title={LABEL} aria-label={LABEL}>
+  <span role="img" className="text-xs" title={LABEL} aria-label={LABEL}>
     🤖
   </span>
 );

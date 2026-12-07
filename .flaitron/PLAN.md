@@ -15,7 +15,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Medium
 
-- [ ] **FE-159** [light]🔧 | chip-accessible-names — Give the glyph chips names assistive tech announces: `role="img"` with `aria-label` and `title` on `StatusChip`, `ModelChip`, `CriticalChip`, `HandoffChip`, `UnattendedChip`, `ClosureDriftChip` and `PhaseDots`; an `sr-only` "Blocked by" / "Related" prefix in `RelatedChip`; `role="alert"` on the fetch-error banner in `viz/src/ui/App.tsx` and `role="status"` on `DiagnosticBanner`. Assert each with `getByRole`. Surfaced by audit-frontend 2026-12-06 (Findings #2, #5, Medium/Low).
+(none)
 
 ## Low
 
@@ -34,6 +34,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Completed
 
+- [x] **FE-159** [light]🔧 | chip-accessible-names — Completed 2026-12-07.
 - [x] **FE-158** [moderate]🧩 | board-focus-management — Completed 2026-12-06.
 - [x] **FE-160** [light]🔧 [unattended] | time-out-project-list — Completed 2026-12-06.
 - [x] **CORE-946** [light]🔧 | leaked-starter-check — Completed 2026-12-06.

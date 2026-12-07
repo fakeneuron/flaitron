@@ -7,6 +7,7 @@ export const CriticalChip: React.FC<{ density: DensityMode }> = ({ density }) =>
   const palette = usePalette();
   return (
     <span
+      role="img"
       className={`rounded ${palette.CRITICAL_FLAG} ${DENSITY_TOKENS[density].chipPad} text-xs font-medium`}
       title="Critical"
       aria-label="Critical"

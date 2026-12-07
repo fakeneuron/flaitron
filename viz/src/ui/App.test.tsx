@@ -970,7 +970,7 @@ describe('App — [!critical] flag', () => {
 
     const urgentRow = document.getElementById('row-CORE-2')!;
     const normalRow = document.getElementById('row-CORE-1')!;
-    expect(within(urgentRow).getByLabelText('Critical')).toBeInTheDocument();
+    expect(within(urgentRow).getByRole('img', { name: 'Critical' })).toHaveAttribute('title', 'Critical');
     expect(within(normalRow).queryByLabelText('Critical')).toBeNull();
   });
 
@@ -1092,6 +1092,7 @@ describe('App — unparsed-line diagnostics', () => {
     expect(
       screen.getByText(/L4: - \[ \] \*CORE-101\* \| broken/),
     ).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('failed to parse');
   });
 
   it('renders no badge or strip when every task line parses', async () => {
@@ -1497,7 +1498,7 @@ describe('App — App-level characterization gaps', () => {
     });
 
     await waitFor(() =>
-      expect(screen.getByText('PLAN.md fetch failed: HTTP 500')).toBeInTheDocument(),
+      expect(screen.getByRole('alert')).toHaveTextContent('PLAN.md fetch failed: HTTP 500'),
     );
   });
 });

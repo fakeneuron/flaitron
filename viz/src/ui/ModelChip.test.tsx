@@ -8,6 +8,17 @@ afterEach(() => {
 });
 
 describe('ModelChip — 🧠 heavy-model glyph', () => {
+  it.each([
+    ['heavy', '🧠', 'Model tier: heavy'],
+    ['frontier', '💎', 'Model tier: frontier'],
+    ['xheavy', '🔭', 'Model tier: xheavy'],
+  ])('names the %s chip for assistive tech', (model, glyph, name) => {
+    render(<ModelChip model={model} />);
+    const chip = screen.getByRole('img', { name });
+    expect(chip).toHaveTextContent(glyph);
+    expect(chip).toHaveAttribute('title', name);
+  });
+
   it('renders 🧠 for opus', () => {
     render(<ModelChip model="opus" />);
     expect(screen.getByText('🧠')).toBeInTheDocument();

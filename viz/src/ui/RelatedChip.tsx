@@ -19,10 +19,11 @@ const TONE: Record<ChipTone, { chip: string; glyph: string }> = {
 
 export const RelatedChip: React.FC<{
   ids: string[];
+  prefix?: 'Related' | 'Blocked by';
   density?: DensityMode;
   glyph?: string;
   tone?: ChipTone;
-}> = ({ ids, density = 'default', glyph = '→', tone = 'slate' }) => {
+}> = ({ ids, prefix = 'Related', density = 'default', glyph = '→', tone = 'slate' }) => {
   if (ids.length === 0) return null;
   const visible = ids.slice(0, MAX_VISIBLE);
   const overflow = ids.length - visible.length;
@@ -31,6 +32,7 @@ export const RelatedChip: React.FC<{
     <span
       className={`inline-flex items-center gap-1 rounded ${colors.chip} ${DENSITY_TOKENS[density].chipPad} text-xs`}
     >
+      <span className="sr-only">{prefix}</span>
       <span aria-hidden className={colors.glyph}>
         {glyph}
       </span>

@@ -7,7 +7,7 @@ import React from 'react';
 const LABEL = 'Handoff — stops mid-run for a human act, not another task';
 
 export const HandoffChip: React.FC = () => (
-  <span className="text-xs" title={LABEL} aria-label={LABEL}>
+  <span role="img" className="text-xs" title={LABEL} aria-label={LABEL}>
     ✋
   </span>
 );

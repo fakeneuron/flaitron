@@ -29,8 +29,11 @@ describe('App — navigateToTask', () => {
   // parallel run it intermittently timed out. Real timers reduce but
   // don't fully eliminate flakiness under parallel jsdom contention; the
   // shared-config timeouts (setup.ts asyncUtilTimeout + vite.config.ts
-  // testTimeout) absorb the remaining slack — no per-call or per-test
-  // overrides here, they only undercut those globals.
+  // testTimeout) absorb the remaining slack — never lower them per call. The
+  // one exception raises a wait: the wikilink findByRole spans the click, the
+  // panel's Suspense reveal (React throttles it ~300ms), and a full board
+  // re-render. At load ~63 that missed 5s (FE-163), so it gets 10s, and the
+  // test gets a 30s budget so the waits after it still fit.
   it('clicking a wikilink in TaskDetail auto-expands the parent epic, scrolls, and clears highlight', async () => {
     const scrollSpy = vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {});
     const user = userEvent.setup();
@@ -43,7 +46,11 @@ describe('App — navigateToTask', () => {
 
     await user.click(screen.getByRole('button', { name: /CORE-900/, expanded: false }));
 
-    const wikilink = await screen.findByRole('button', { name: /\[\[CORE-1\.1\]\]/ });
+    const wikilink = await screen.findByRole(
+      'button',
+      { name: /\[\[CORE-1\.1\]\]/ },
+      { timeout: 10_000 },
+    );
     await user.click(wikilink);
 
     await waitFor(() =>
@@ -62,7 +69,8 @@ describe('App — navigateToTask', () => {
     // Highlight clears HIGHLIGHT_MS (1500ms) after navigation; the shared
     // asyncUtilTimeout covers the margin.
     await waitFor(() => expect(targetRow.className).not.toMatch(/ring-indigo/));
-  });
+    // 30s so the 10s findByRole above can't eat the waits after it (FE-163).
+  }, 30_000);
 });
 
 describe('App — expand-on-click toggling', () => {

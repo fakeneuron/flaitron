@@ -23,7 +23,6 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 - [ ] **FE-157** [moderate]🧩 | viz-typescript-7 — Retry TypeScript 7 when typescript-eslint supports it, resolve any compiler migration errors, and run the full visualizer gate.
 - [ ] **FE-161** [light]🔧 | shared-control-classes — Lift the repeated control class strings in `viz/src/ui/` (header icon button ×3, dialog shell ×2, Done button ×2, settings legend ×5) into named constants used at every call site, with no visual change. Surfaced by audit-frontend 2026-12-06 (Finding #7, Low).
 - [ ] **FE-162** [moderate]🧩 | retry-project-list — Recover from a failed project-list load: `viz/src/ui/useProjects.ts` fetches `/api/projects` once, so after a timeout or HTTP failure the error banner stays until reload. Add a retry like the board's recovery, or a reload hint. Surfaced by FE-160's external review.
-- [ ] **FE-163** [moderate]🧩 | viz-suite-load-flake — Make two viz tests hold under CPU contention: at load average ~63 the `viz/src/sharedPure.test.ts` allow-list gate overran the 15s `testTimeout`, and the `viz/src/ui/App.test.tsx` wikilink-navigation test missed its button. Both passed at ~31. Surfaced by FE-160.
 - [ ] **FE-164** [light] | scroll-after-epic-expand — `navigateToTask` scrolls to a subtask mid-way through its epic's 200ms expand transition, so the row lands below centre; scroll after `transitionend`. Surfaced by FE-158's review.
 - [ ] **FE-165** [light] | status-names-leftovers — Expose `SubtaskProgress`’s name with `role="img"` and one `title`/label string; label `PhaseDots` as complete when every phase is ticked.
 - [ ] **FE-166** [light] | banner-live-region — Check with VoiceOver that `DiagnosticBanner` is announced when it first appears, and that updates don’t re-read every raw PLAN.md line.
@@ -34,6 +33,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Completed
 
+- [x] **FE-163** [moderate]🧩 | viz-suite-load-flake — Completed 2026-12-07.
 - [x] **FE-159** [light]🔧 | chip-accessible-names — Completed 2026-12-07.
 - [x] **FE-158** [moderate]🧩 | board-focus-management — Completed 2026-12-06.
 - [x] **FE-160** [light]🔧 [unattended] | time-out-project-list — Completed 2026-12-06.

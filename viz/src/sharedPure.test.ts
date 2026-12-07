@@ -38,13 +38,15 @@ const TIER_RULES = new Set([
   '@typescript-eslint/triple-slash-reference',
 ]);
 
-async function restricted(code: string, filePath: string): Promise<string[]> {
+async function tierMessages(code: string, filePath: string): Promise<ESLint.LintResult['messages']> {
   const [result] = await eslint.lintText(code, { filePath });
   const fatal = result!.messages.filter((message) => message.fatal);
   expect(fatal, result!.messages.map((message) => message.message).join('\n')).toEqual([]);
-  return result!.messages
-    .filter((message) => message.ruleId !== null && TIER_RULES.has(message.ruleId))
-    .map((message) => message.message);
+  return result!.messages.filter((message) => message.ruleId !== null && TIER_RULES.has(message.ruleId));
+}
+
+async function restricted(code: string, filePath: string): Promise<string[]> {
+  return (await tierMessages(code, filePath)).map((message) => message.message);
 }
 
 // Resolves `extends` and include/exclude globs the way tsc does.
@@ -69,6 +71,7 @@ function specifierOf(snippet: string): string {
 
 async function expectGate(snippet: string, filePath: string, banned: boolean): Promise<void> {
   const specifier = specifierOf(snippet);
+  // The builtin batch in the gate test repeats these forms; keep them in step.
   const forms = [
     snippet,
     `import(${specifier});\n`,
@@ -171,6 +174,9 @@ describe('SHARED_PURE', () => {
     expect(overlap).toEqual([]);
   });
 
+  // 60s: pure CPU, about 130 sequential lints with no waits. At load ~63 it
+  // overran the shared 15s testTimeout (FE-163). A hang here is an ESLint
+  // bug, not a race, so a wide budget hides nothing.
   it('gates src/ui ../ imports and shared-pure relative imports through the allow-list', async () => {
     const ui = join(vizRoot, 'src/ui/probe.tsx');
     const uiTest = join(vizRoot, 'src/ui/probe.test.tsx');
@@ -194,8 +200,19 @@ describe('SHARED_PURE', () => {
     await expectGate("import './fs';\n", ui, false);
     await expectGate("import 'fs-extra';\n", ui, false);
     await expectGate("import 'react';\n", ui, false);
-    for (const name of builtinModules.filter((builtin) => !builtin.startsWith('node:'))) {
-      await expectGate(`import '${name}';\n`, ui, true);
+    // One lint per form, one builtin per line: ~190 sequential lints overran
+    // the test timeout under heavy CPU load (FE-163). Lines map back to names.
+    // Keep these forms in step with expectGate's.
+    const builtins = builtinModules.filter((builtin) => !builtin.startsWith('node:'));
+    const builtinForms = [
+      (name: string) => `import '${name}';`,
+      (name: string) => `import('${name}');`,
+      (name: string, i: number) => `export type T${i} = typeof import('${name}');`,
+    ];
+    for (const form of builtinForms) {
+      const messages = await tierMessages(builtins.map(form).join('\n') + '\n', ui);
+      const flagged = messages.map((message) => builtins[message.line - 1]);
+      expect(flagged, form('<name>', 0)).toEqual(builtins);
     }
 
     await expectGate("import '../test/fixtures';\n", uiTest, false);
@@ -252,5 +269,5 @@ describe('SHARED_PURE', () => {
 
     const live = join(vizRoot, 'src/ui/TaskDetailPanel.tsx');
     expect(await restricted(readFileSync(live, 'utf8'), live)).toEqual([]);
-  });
+  }, 60_000);
 });

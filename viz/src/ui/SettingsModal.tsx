@@ -8,7 +8,12 @@ import {
   type VisibilityPrefs,
 } from '../visibilityPrefs';
 import { STARTER_SUBSECTION_KEYS } from '../tasknote';
-import { STARTER_SUBSECTION_LABEL } from './constants';
+import {
+  DIALOG_CLASS,
+  DIALOG_DONE_BUTTON_CLASS,
+  SECTION_HEADING_CLASS,
+  STARTER_SUBSECTION_LABEL,
+} from './constants';
 import { useDialog } from './useDialog';
 
 interface SettingsModalProps {
@@ -75,14 +80,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose, pre
     <dialog
       ref={dialogRef}
       aria-labelledby="settings-modal-title"
-      className="rounded-lg border border-slate-200 bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-900/40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+      className={DIALOG_CLASS}
     >
       <div className="min-w-[20rem] p-4">
         <h2 id="settings-modal-title" className="mb-3 text-base font-semibold">
           Settings
         </h2>
         <fieldset className="mb-4">
-          <legend className="mb-1.5 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+          <legend className={SECTION_HEADING_CLASS}>
             Row chips
           </legend>
           <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
@@ -99,7 +104,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose, pre
           </div>
         </fieldset>
         <fieldset className="mb-4">
-          <legend className="mb-1.5 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+          <legend className={SECTION_HEADING_CLASS}>
             Density
           </legend>
           <div className="flex items-center gap-4">
@@ -118,7 +123,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose, pre
           </div>
         </fieldset>
         <fieldset className="mb-4">
-          <legend className="mb-1.5 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+          <legend className={SECTION_HEADING_CLASS}>
             Palette
           </legend>
           <div className="flex items-center gap-4">
@@ -137,7 +142,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose, pre
           </div>
         </fieldset>
         <fieldset className="mb-4">
-          <legend className="mb-1.5 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+          <legend className={SECTION_HEADING_CLASS}>
             Detail panel
           </legend>
           <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
@@ -154,7 +159,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose, pre
           </div>
         </fieldset>
         <fieldset className="mb-4">
-          <legend className="mb-1.5 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+          <legend className={SECTION_HEADING_CLASS}>
             Starter context
           </legend>
           <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
@@ -182,7 +187,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose, pre
             type="button"
             onClick={() => dialogRef.current?.close()}
             autoFocus
-            className="rounded bg-slate-800 px-3 py-1 text-sm text-white hover:bg-slate-700 focus:outline-hidden focus:ring-2 focus:ring-slate-400 dark:bg-slate-200 dark:text-slate-900 dark:hover:bg-slate-300 dark:focus:ring-slate-500"
+            className={DIALOG_DONE_BUTTON_CLASS}
           >
             Done
           </button>

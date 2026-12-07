@@ -1,6 +1,12 @@
 import React from 'react';
 import type { TasknoteStatus } from '../tasknote';
-import { STATUS_LABEL, STATUS_CHIP_LABEL } from './constants';
+import {
+  DIALOG_CLASS,
+  DIALOG_DONE_BUTTON_CLASS,
+  SECTION_HEADING_CLASS,
+  STATUS_LABEL,
+  STATUS_CHIP_LABEL,
+} from './constants';
 import { useDialog } from './useDialog';
 
 interface ShortcutsModalProps {
@@ -32,7 +38,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ open, onClose })
     <dialog
       ref={dialogRef}
       aria-labelledby="shortcuts-modal-title"
-      className="rounded-lg border border-slate-200 bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-900/40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+      className={DIALOG_CLASS}
     >
       <div className="min-w-[18rem] p-4">
         <h2 id="shortcuts-modal-title" className="mb-3 text-base font-semibold">
@@ -52,7 +58,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ open, onClose })
             ))}
           </tbody>
         </table>
-        <h3 className="mb-1.5 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+        <h3 className={SECTION_HEADING_CLASS}>
           Status
         </h3>
         <ul className="mb-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
@@ -68,7 +74,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ open, onClose })
             type="button"
             onClick={() => dialogRef.current?.close()}
             autoFocus
-            className="rounded bg-slate-800 px-3 py-1 text-sm text-white hover:bg-slate-700 focus:outline-hidden focus:ring-2 focus:ring-slate-400 dark:bg-slate-200 dark:text-slate-900 dark:hover:bg-slate-300 dark:focus:ring-slate-500"
+            className={DIALOG_DONE_BUTTON_CLASS}
           >
             Done
           </button>

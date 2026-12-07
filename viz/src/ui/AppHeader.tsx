@@ -1,5 +1,6 @@
 import React from 'react';
 import { type ViewMode } from '../viewMode';
+import { HEADER_ICON_BUTTON_CLASS } from './constants';
 import { HeaderBadge } from './HeaderBadge';
 import { ProjectSelector } from './ProjectSelector';
 import { ReadyToggle } from './ReadyToggle';
@@ -111,7 +112,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
               onClick={onOpenShortcuts}
               aria-label="Keyboard shortcuts"
               title="Keyboard shortcuts"
-              className="rounded border border-slate-300 bg-white px-2 py-1.5 text-base shadow-xs hover:bg-slate-50 focus:outline-hidden focus:ring-2 focus:ring-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus:ring-slate-500"
+              className={HEADER_ICON_BUTTON_CLASS}
             >
               ⓘ
             </button>
@@ -121,7 +122,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
               onClick={onOpenSettings}
               aria-label="Open settings"
               title="Settings"
-              className="rounded border border-slate-300 bg-white px-2 py-1.5 text-base shadow-xs hover:bg-slate-50 focus:outline-hidden focus:ring-2 focus:ring-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus:ring-slate-500"
+              className={HEADER_ICON_BUTTON_CLASS}
             >
               ⚙️
             </button>

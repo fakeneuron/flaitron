@@ -32,6 +32,20 @@ export const TYPOGRAPHY = {
   body: 'text-sm',
 } as const;
 
+// Class strings for repeated controls and headings. Their slate colors are
+// palette-independent, so all four live here rather than in `PALETTES`.
+export const HEADER_ICON_BUTTON_CLASS =
+  'rounded border border-slate-300 bg-white px-2 py-1.5 text-base shadow-xs hover:bg-slate-50 focus:outline-hidden focus:ring-2 focus:ring-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 dark:focus:ring-slate-500';
+
+export const DIALOG_CLASS =
+  'rounded-lg border border-slate-200 bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-900/40 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100';
+
+export const DIALOG_DONE_BUTTON_CLASS =
+  'rounded bg-slate-800 px-3 py-1 text-sm text-white hover:bg-slate-700 focus:outline-hidden focus:ring-2 focus:ring-slate-400 dark:bg-slate-200 dark:text-slate-900 dark:hover:bg-slate-300 dark:focus:ring-slate-500';
+
+export const SECTION_HEADING_CLASS =
+  'mb-1.5 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400';
+
 export const STATUS_LABEL: Record<TasknoteStatus, string> = {
   starter: 'Starter',
   'not-started': 'Not started',

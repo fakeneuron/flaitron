@@ -34,6 +34,31 @@ const mountRow = (id: string): HTMLElement => {
   return el;
 };
 
+// A subtask row inside its epic's wrapper. jsdom has no `getAnimations`, so
+// tests that need one stand it in.
+const mountSubtaskRow = (getAnimations?: () => Animation[]) => {
+  const wrapper = document.createElement('div');
+  wrapper.setAttribute('data-epic-subtasks', '');
+  if (getAnimations) wrapper.getAnimations = getAnimations;
+  document.body.appendChild(wrapper);
+  wrapper.appendChild(mountRow('CORE-1.1'));
+};
+
+const navigateMidExpand = async () => {
+  const scrollSpy = vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {});
+  let finish = () => {};
+  let cancel = () => {};
+  const finished = new Promise<void>((resolve, reject) => {
+    finish = resolve;
+    cancel = reject;
+  });
+  mountSubtaskRow(() => [{ finished } as unknown as Animation]);
+  const { result } = renderHook(() => useBoardSelection(TASKS));
+  act(() => result.current.navigateToTask('CORE-1.1'));
+  await waitFor(() => expect(result.current.selectedId).toBe('CORE-1.1'));
+  return { result, scrollSpy, finish, cancel };
+};
+
 afterEach(() => {
   cleanup();
   document.body.innerHTML = '';
@@ -90,6 +115,43 @@ describe('useBoardSelection — navigateToTask', () => {
     await waitFor(() => expect(result.current.selectedId).toBe('CORE-900'));
     expect(document.activeElement).toBe(toggle);
     expect(scrollSpy).toHaveBeenCalled();
+  });
+
+  it('waits for the epic expand transition before scrolling to a subtask', async () => {
+    const { scrollSpy, finish } = await navigateMidExpand();
+    expect(scrollSpy).not.toHaveBeenCalled();
+    await act(async () => finish());
+    expect(scrollSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('drops the deferred scroll when the selection moves on', async () => {
+    const { result, scrollSpy, finish } = await navigateMidExpand();
+    act(() => result.current.setSelectedId('CORE-900'));
+    await act(async () => finish());
+    expect(scrollSpy).not.toHaveBeenCalled();
+  });
+
+  it('drops the deferred scroll when the expand is cancelled', async () => {
+    const { scrollSpy, cancel } = await navigateMidExpand();
+    await act(async () => cancel());
+    expect(scrollSpy).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['a top-level row', () => void mountRow('CORE-1.1')],
+    ['an epic with nothing animating', () => mountSubtaskRow(() => [])],
+    ['no getAnimations support', () => mountSubtaskRow()],
+  ])('scrolls in the same frame for %s', (_, mount) => {
+    const scrollSpy = vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {});
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((cb) => {
+      cb(0);
+      return 0;
+    });
+    mount();
+    const { result } = renderHook(() => useBoardSelection(TASKS));
+    act(() => result.current.navigateToTask('CORE-1.1'));
+    // No await: a deferred scroll could not have run yet.
+    expect(scrollSpy).toHaveBeenCalledTimes(1);
   });
 
   it('sets no highlight when the target row is not in the DOM', async () => {

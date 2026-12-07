@@ -26,6 +26,11 @@ export function useBoardSelection(tasks: Task[]): {
   const [highlightId, setHighlightId] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const highlightTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const selectedRef = useRef(selectedId);
+
+  useEffect(() => {
+    selectedRef.current = selectedId;
+  }, [selectedId]);
 
   useEffect(
     () => () => {
@@ -59,9 +64,21 @@ export function useBoardSelection(tasks: Task[]): {
       requestAnimationFrame(() => {
         const el = document.getElementById(`row-${id}`);
         if (!el) return;
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const scroll = () => el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // A subtask row moves while its epic expands, so scroll once that has
+        // finished. No animations (already open, reduced motion) means now.
+        const expanding = el.closest('[data-epic-subtasks]')?.getAnimations?.() ?? [];
+        if (expanding.length === 0) scroll();
+        else
+          void Promise.all(expanding.map((a) => a.finished)).then(
+            () => {
+              // The selection may have moved during the wait.
+              if (selectedRef.current === id) scroll();
+            },
+            () => {}, // cancelled: the epic was collapsed before it opened
+          );
         setSelectedId(id);
-        // preventScroll keeps the smooth scroll above from being cut short.
+        // preventScroll keeps the smooth scroll from being cut short.
         el.querySelector<HTMLElement>('[data-row-toggle]')?.focus({ preventScroll: true });
         setHighlightId(id);
         if (highlightTimer.current) clearTimeout(highlightTimer.current);

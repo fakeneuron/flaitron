@@ -105,8 +105,9 @@ describe('EpicRow', () => {
       task: epicTask,
       children: [{ ...epicTask, id: 'CORE-1.1', description: 'child' }],
     };
+    // navigateToTask finds this marker to wait out the expand transition.
     const subtaskRegion = (c: HTMLElement) =>
-      c.querySelector('#row-CORE-1\\.1')!.closest('.grid') as HTMLElement;
+      c.querySelector('#row-CORE-1\\.1')!.closest('[data-epic-subtasks]') as HTMLElement;
     const { container, rerender } = render(
       <Providers>
         <EpicRow node={withChild} expanded={false} onToggleExpanded={() => {}} />

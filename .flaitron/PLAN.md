@@ -21,7 +21,6 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 - [ ] **CORE-933** [light]🔧 | epic-audit-drift-line-restore-read — Blocked by decay-window depth: once 5 `.N` audit tasknotes archive after window-start `f2887f37` (CORE-927), check whether any missed cumulative doc-drift the Phase 4 sweep did not catch; if one did, restore the Acceptance line in `claude/skills/ft-close-epic/SKILL.md` and un-window `SPEC/epic.md`; otherwise close the window.
 - [ ] **FE-157** [moderate]🧩 | viz-typescript-7 — Retry TypeScript 7 when typescript-eslint supports it, resolve any compiler migration errors, and run the full visualizer gate.
-- [ ] **FE-166** [light] | banner-live-region — Check with VoiceOver that `DiagnosticBanner` is announced when it first appears, and that updates don’t re-read every raw PLAN.md line.
 
 ## Future Opportunities
 
@@ -29,6 +28,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Completed
 
+- [x] **FE-166** [light]🔧 | banner-live-region — Completed 2026-12-07. De-scoped: screen reader announcements not needed.
 - [x] **FE-168** [moderate]🧩 | review-findings-leftovers — Completed 2026-12-07.
 - [x] **FE-161** [light]🔧 | shared-control-classes — Completed 2026-12-07.
 - [x] **FE-162** [moderate]🧩 | retry-project-list — Completed 2026-12-07.

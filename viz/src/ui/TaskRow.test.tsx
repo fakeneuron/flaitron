@@ -231,6 +231,26 @@ describe('TaskRow — chip accessible names', () => {
     expect(last).toHaveClass(PHASE_DOT.active);
   });
 
+  it('names a completed task complete even when a phase has no boxes', () => {
+    const phases = [6, 0, 0, 5].map((n) => ({ total: n, done: n }));
+    const frontmatter = { ...tasknote.frontmatter!, status: 'completed' as const };
+    renderRow(task, { ...tasknote, frontmatter, phases });
+    const dots = screen.getByRole('img', { name: 'All 4 phases complete' });
+    for (const dot of dots.children) expect(dot).toHaveClass(PHASE_DOT.filled);
+  });
+
+  it('names a task checked in PLAN.md complete even before its tasknote is closed', () => {
+    const phases = [6, 0, 0, 5].map((n) => ({ total: n, done: n }));
+    renderRow({ ...task, completed: true }, { ...tasknote, phases });
+    expect(screen.getByRole('img', { name: 'All 4 phases complete' })).toBeInTheDocument();
+  });
+
+  it('keeps an empty phase active on an open task', () => {
+    const phases = [6, 0, 0, 5].map((n) => ({ total: n, done: n }));
+    renderRow(task, { ...tasknote, phases });
+    expect(screen.getByRole('img', { name: 'Phase 2 of 4 active' })).toBeInTheDocument();
+  });
+
   it('draws no phase dots for a tasknote without phase checklists', () => {
     const phases = Array.from({ length: 4 }, () => ({ total: 0, done: 0 }));
     renderRow(task, { ...tasknote, phases });

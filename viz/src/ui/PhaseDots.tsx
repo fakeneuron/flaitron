@@ -2,13 +2,18 @@ import React from 'react';
 import { activePhaseIndex, type ChecklistCounts } from '../tasknote';
 import { usePalette } from './VisibilityContext';
 
-export const PhaseDots: React.FC<{ phases: ChecklistCounts[] }> = ({ phases }) => {
+export const PhaseDots: React.FC<{ phases: ChecklistCounts[]; completed?: boolean }> = ({
+  phases,
+  completed = false,
+}) => {
   const activeIdx = activePhaseIndex(phases);
   const palette = usePalette();
   // A `--micro` tasknote has no phase checklists, so there is no phase to show.
   if (phases.every((p) => p.total === 0)) return null;
-  // activePhaseIndex stays on the last phase once everything is ticked.
-  const complete = phases.every((p) => p.total > 0 && p.done === p.total);
+  // activePhaseIndex stays on the last phase once everything is ticked. A closed
+  // task reads complete whatever its boxes say: older tasknotes left phases with
+  // no boxes, which activePhaseIndex would report as the active phase.
+  const complete = completed || phases.every((p) => p.total > 0 && p.done === p.total);
   const label = complete ? 'All 4 phases complete' : `Phase ${activeIdx + 1} of 4 active`;
   return (
     <div

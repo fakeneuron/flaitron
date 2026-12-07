@@ -227,6 +227,40 @@ describe('ProjectSelector', () => {
     }
   });
 
+  it('leaves Escape to the focused control when focus is outside the overflow', async () => {
+    const user = userEvent.setup();
+    const boardEscape = vi.fn();
+    document.addEventListener('keydown', boardEscape);
+    try {
+      render(
+        React.createElement('div', null, [
+          React.createElement(ProjectSelector, {
+            key: 'selector',
+            projects: ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'],
+            active: 'p1',
+            onSelect: () => {},
+          }),
+          React.createElement('input', { key: 'search', 'aria-label': 'Search' }),
+        ]),
+      );
+      await user.click(screen.getByRole('button', { name: '2 more projects' }));
+      // Keyboard focus moves (`/` shortcut) without a mousedown, so the overflow stays open.
+      const search = screen.getByRole('textbox', { name: 'Search' });
+      search.focus();
+
+      await user.keyboard('{Escape}');
+      expect(boardEscape).toHaveBeenCalledTimes(1);
+      expect(document.activeElement).toBe(search);
+      expect(screen.queryByRole('group', { name: 'More projects' })).toBeNull();
+      expect(screen.getByRole('button', { name: '2 more projects' })).toHaveAttribute(
+        'aria-expanded',
+        'false',
+      );
+    } finally {
+      document.removeEventListener('keydown', boardEscape);
+    }
+  });
+
   it('closes the overflow dropdown on outside click', async () => {
     const user = userEvent.setup();
     render(

@@ -33,8 +33,15 @@ export const ProjectSelector: React.FC<Props> = ({
     // (useKeyboardNav), so stopping it here closes only the overflow instead of
     // also clearing filters or collapsing detail. Window rather than the
     // container: Safari doesn't focus a clicked button, so focus may be on body.
+    // Focus elsewhere (the search box, a dialog) owns the key: close the
+    // overflow but let the key through and leave focus where it is.
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
+      const focused = document.activeElement;
+      if (focused && focused !== document.body && !containerRef.current?.contains(focused)) {
+        setOpen(false);
+        return;
+      }
       e.stopPropagation();
       setOpen(false);
       toggleRef.current?.focus();

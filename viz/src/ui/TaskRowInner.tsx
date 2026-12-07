@@ -66,7 +66,7 @@ export const TaskRowInner: React.FC<TaskRowInnerProps> = ({
       </button>
       <div className="grid shrink-0 grid-cols-[auto_auto_auto] items-center gap-x-4">
         <div className="flex items-center justify-end gap-1.5">
-          {tn && status !== 'starter' && <PhaseDots phases={tn.phases} />}
+          {tn && status !== 'starter' && <PhaseDots phases={tn.phases} completed={status === 'completed'} />}
           {tn && tn.subtasksProgress.total > 0 && (
             <SubtaskProgress counts={tn.subtasksProgress} />
           )}

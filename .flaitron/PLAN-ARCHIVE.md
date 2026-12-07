@@ -111,6 +111,32 @@ Contract: [`SPEC/plan-filing.md`](../SPEC/plan-filing.md)
 - [x] **CORE-866** [moderate] | handoff-row-drift-check — Completed 2026-11-08.
 - [x] **CORE-877** [moderate] | refactor-reconcile-gate — Completed 2026-11-08.
 - [x] **CORE-891** [moderate] | near-cap-small-unit-rows — Completed 2026-11-08.
+- [x] **CORE-EPIC-931** [moderate]🧩 | updater-modules — Completed 2026-11-24.
+  - [x] **CORE-931.2** [moderate]🧩 [unattended] | release-module — Completed 2026-11-24.
+  - [x] **CORE-931.3** [light]🔧 [unattended] | workspace-module — Completed 2026-11-24.
+  - [x] **CORE-931.4** [light]🔧 [unattended] | text-module — Completed 2026-11-24.
+  - [x] **CORE-931.5** [moderate]🧩 [unattended] | wiring-module — Completed 2026-11-24.
+  - [x] **CORE-931.6** [moderate]🧩 [unattended] | check-module — Completed 2026-11-24.
+  - [x] **CORE-931.7** [moderate]🧩 [unattended] | apply-module — Completed 2026-11-24.
+  - [x] **CORE-931.8** [moderate]🧩 | entry-docs — Completed 2026-11-24.
+  - [x] **CORE-931.N** [moderate]🧩 | updater-modules audit — Completed 2026-11-24.
+- [x] **CORE-927** [light]🔧 [unattended] | epic-audit-drift-line-window — Completed 2026-11-24.
+- [x] **CORE-921** [heavy]🧠 | updater-followthrough-owner — Completed 2026-11-24.
+- [x] **CORE-EPIC-918** [moderate]🧩 | closure-placeholder — Completed 2026-11-24.
+  - [x] **CORE-918.2** [light]🔧 [unattended] | closure-none-clause — Completed 2026-11-24.
+  - [x] **CORE-918.3** [moderate]🧩 [unattended] | plan-placeholder-check — Completed 2026-11-24.
+  - [x] **CORE-918.4** [light]🔧 | codex-closure-none — Completed 2026-11-24.
+  - [x] **CORE-918.N** [moderate]🧩 | closure-placeholder audit — Completed 2026-11-24.
+- [x] **CORE-926** [light]🔧 [unattended] | layout-flaitron-dirs — Completed 2026-11-24.
+- [x] **CORE-924** [moderate]🧩 [unattended] | mirror-parity-checks — Completed 2026-11-24.
+- [x] **CORE-923** [moderate]🧩 [unattended] | drift-flag-helper — Completed 2026-11-24.
+- [x] **CORE-922** [moderate]🧩 [unattended] | fence-cases — Completed 2026-11-24.
+- [x] **CORE-917** [moderate] | arch-health-refresh — Completed 2026-11-24.
+- [x] **CORE-916** [moderate] | ft-update-start-marker-stop — Completed 2026-11-24.
+- [x] **CORE-915** [heavy] | direct-edit-path — Completed 2026-11-17.
+- [x] **CORE-913** [moderate] | seed-grouped-stays — Completed 2026-11-17.
+- [x] **CORE-914** [heavy] | fleet-clean-line — Completed 2026-11-17.
+- [x] **CORE-912** [moderate]🧩 | release v8.5.0 — Completed 2026-11-14.
 
 ## Completed 2026-10
 

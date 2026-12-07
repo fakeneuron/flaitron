@@ -22,7 +22,7 @@ created: YYYY-MM-DD
 
 ## 🌱 Starter context
 
-_Captured YYYY-MM-DD during <design discussion / mid-flow discovery / etc.> — promote to full tasknote at `/ft-task` checkout._
+_Captured YYYY-MM-DD during <design discussion / mid-flow discovery / etc.> — promote to full tasknote at `/ft-task` checkout (epic-sized: `/ft-open-epic <ID>`)._
 
 ### Why this exists
 

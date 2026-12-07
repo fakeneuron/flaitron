@@ -177,7 +177,8 @@ Report the SHA as plain text; **no 🏁 marker** (reserved for closure commits �
   context (epic brief, design conclusion, multi-step plan) won't be consumed in
   this session — e.g., the user is about to `/clear` and run
   `/ft-open-epic` or `/ft-task` against an ID not yet filed — file a
-  starter **now** rather than burying the brief in a "(run `/ft-X` next and
+  starter **now** (the next session runs `/ft-open-epic <ID>` or
+  `/ft-task <ID>` on it, so an epic retires the starter) rather than burying the brief in a "(run `/ft-X` next and
   paste this above)" parenthetical. The filing is cheap; regenerating a lost
   brief is not. Trigger list: `SPEC/tasknote-selection.md` §"File a starter".
 - **Context-dependent:** draws from the current conversation — run in-session,

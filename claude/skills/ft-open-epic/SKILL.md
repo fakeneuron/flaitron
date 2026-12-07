@@ -1,14 +1,14 @@
 ---
 name: ft-open-epic
-description: File a new flaitron epic and drive its `.1` Discovery tasknote in one motion, filing parent, `.1`, and `.N` audit PLAN lines and scaffolding `.1` with tailored pre-fill. With `--deep`, stages a constitution-specify-clarify pre-pass for high-uncertainty epics before Phase 1 Discovery begins. `<AREA>-<N>.1` resumes a filed `.1` after a model-gate stop.
-argument-hint: '[<AREA>-<N>.1] [--deep]'
+description: File a new flaitron epic and drive its `.1` Discovery tasknote in one motion, filing parent, `.1`, and `.N` audit PLAN lines and scaffolding `.1` with tailored pre-fill. `<AREA>-<N>` opens the epic from that filed starter under its number and retires the starter. With `--deep`, stages a constitution-specify-clarify pre-pass for high-uncertainty epics before Phase 1 Discovery begins. `<AREA>-<N>.1` resumes a filed `.1` after a model-gate stop.
+argument-hint: '[<STARTER-ID> | <AREA>-<N>.1] [--deep]'
 ---
 
 # ft-open-epic — flaitron epic filing + Discovery driver
 
 You are filing a new epic and driving its `.1` Discovery tasknote in one motion. The full lifecycle contract lives in `<SPEC_DIR>/epic.md` — this skill is the executable interpretation of the lifecycle's filing-and-Discovery side, not a replacement. Treat `SPEC/epic.md` as authoritative when this file is silent or in tension.
 
-The skill takes two optional arguments: a filed `<AREA>-<N>.1`, which resumes its Discovery (Step 1.5 + Step 4.5), and `--deep`, which stages a `constitution → specify → clarify` pre-pass for high-uncertainty epics before Phase 1 Discovery begins (see Step 1.5 + Step 5.5). All other inputs (area, shortname, model, implementation-child count M) are collected via AskUserQuestion in Step 2; priority is AI-decided there and shown at Step 3.
+The skill takes three optional arguments: a filed starter's `<STARTER-ID>`, which opens the epic from it (Step 1.5), a filed `<AREA>-<N>.1`, which resumes its Discovery (Step 1.5 + Step 4.5), and `--deep`, which stages a `constitution → specify → clarify` pre-pass for high-uncertainty epics before Phase 1 Discovery begins (see Step 1.5 + Step 5.5). All other inputs (area, shortname, model, implementation-child count M) are collected via AskUserQuestion in Step 2; priority is AI-decided there and shown at Step 3.
 
 ## Step 0 — Resolve paths
 
@@ -23,8 +23,8 @@ If neither matches, bail.
 
 Paths this skill uses:
 - SPEC: `<root>SPEC.md` (always loaded core)
-- SPEC_DIR (lazy modules `epic.md` · `post-closure.md`): `<root>SPEC/`
-- SKILL_DIR (lazy fragments `step-4.5-model-gate.md` · `step-5.5-deep-prepass.md`): `<root>claude/skills/ft-open-epic/`
+- SPEC_DIR (lazy modules `epic.md` · `starter.md` · `post-closure.md`): `<root>SPEC/`
+- SKILL_DIR (lazy fragments `step-1.5-starter-source.md` · `step-4.5-model-gate.md` · `step-5.5-deep-prepass.md`): `<root>claude/skills/ft-open-epic/`
 - Template: `<root>templates/tasknote-template.md`
 - PLAN: `.flaitron/PLAN.md`, tasknote dir: `.flaitron/tasknote/` (always)
 
@@ -34,13 +34,14 @@ After resolving paths, Read `<SPEC_DIR>/epic.md` for the canonical lifecycle bef
 
 - `.flaitron/PLAN.md` must exist (cwd is a flaitron-adopting project or flaitron itself).
 - **Foreign-dirt gate (paper-complete guard).** Before PLAN writes / scaffold, run `git status --porcelain`. If non-empty: emit `🚧 DIRTY — commit, stash, or discard first:` then the dirt list, and stop. Do not auto-clean. See SPEC §"Paper-complete guard".
-- The conversation should already have surfaced enough context to motivate filing an epic: a problem worth bracketing with Discovery + Audit subtasks, not a single-task scope. If the conversation has only surfaced a single-task scope, surface to the user: "This looks like single-task scope rather than an epic — recommend `/ft-file-task [ID] --starter` or a one-line PLAN.md filing instead." Do not proceed unless the user confirms epic scope. Skipped when `$ARGUMENTS` names a `.1` (resume, Step 1.5).
+- The conversation should already have surfaced enough context to motivate filing an epic: a problem worth bracketing with Discovery + Audit subtasks, not a single-task scope. If the conversation has only surfaced a single-task scope, surface to the user: "This looks like single-task scope rather than an epic — recommend `/ft-file-task [ID] --starter` or a one-line PLAN.md filing instead." Do not proceed unless the user confirms epic scope. Skipped when `$ARGUMENTS` names a `.1` (resume) or a starter (Step 1.5).
 
 ## Step 1.5 — Parse `$ARGUMENTS`
 
 Branch on `$ARGUMENTS`:
 
 - **Empty `$ARGUMENTS`** → default flow. Set internal flag `deep-mode = false` and continue to Step 2.
+- **`<AREA>-<N>`** (plain, no `.<sub>` and no `EPIC-`: a filed starter; a trailing `--deep` also takes its bullet) → **Read `<SPEC_DIR>/starter.md` and `<SKILL_DIR>/step-1.5-starter-source.md` now** — its §"Entry" checks the starter, and its §"Step 2" through §"Step 5" amend the steps they name.
 - **`<AREA>-<N>.1`** (a filed, unstarted epic Discovery; a trailing `--deep` also takes its bullet) → set `resume-mode = true` and **Read `<SKILL_DIR>/step-4.5-model-gate.md` now** — its §"Resume entry" replaces Steps 2–4 and Step 1's single-task-scope check.
 - **`--deep`** → set `deep-mode = true` and **Read `<SKILL_DIR>/step-5.5-deep-prepass.md` now** — it carries the whole of deep mode: what the flag is for, the Step 5 scaffold injection, and the three Step 5.5 stages (constitution → specify → clarify) that run before Phase 1 Discovery begins.
 - **`--unattended`** → this skill does not accept it (`SPEC/gate-postures.md` §"`--unattended` operator posture"): filing an epic means having a scoping conversation, and there is none to have with nobody present. Terminate readably and write nothing — do not fall through to the "Any other arg" branch below:
@@ -49,7 +50,7 @@ Branch on `$ARGUMENTS`:
   ⏸ --unattended stop — unsupported-flag: `/ft-open-epic` requires an operator scoping conversation; it has no unattended mode. File the epic conversationally, or use a runner that accepts `--unattended` (`/ft-task`, `/ft-file-task`, `/ft-close-epic`).
   ```
 
-- **Any other arg** → surface a one-line usage notice ("Unknown arg `<arg>`. Usage: `/ft-open-epic [<AREA>-<N>.1] [--deep]`.") and ask via AskUserQuestion whether the user meant `--deep`, a resume, the default flow, or to abort. Do not proceed silently.
+- **Any other arg** → surface a one-line usage notice ("Unknown arg `<arg>`. Usage: `/ft-open-epic [<STARTER-ID> | <AREA>-<N>.1] [--deep]`.") and ask via AskUserQuestion whether the user meant `--deep`, a resume, opening from a starter, the default flow, or to abort. Do not proceed silently.
 
 ## Step 2 — Collect inputs
 
@@ -84,6 +85,8 @@ Confirm or override?
 The user may override the numeric suffix (e.g., to align with an externally-tracked ID) or the priority section, which then sets Step 4's `## <Priority>` heading. Once locked, use this `<TASK-ID>` shape throughout.
 
 ## Step 4 — File the PLAN.md lines
+
+**When `starter-mode = true`**, the fragment's §"Step 4" replaces the starter's row in place of the append below and retires its note in this filing.
 
 **Filing-commit pre-check.** Immediately before the append, run the pre-check in `SPEC/plan-filing.md` §"Filing commits": `git diff --cached --quiet` non-zero, or any PLAN.md change beyond earlier task-row filings → `auto-commit = false`; otherwise `auto-commit = true`, recording any accumulated-filing IDs. Not a gate — the foreign-dirt gate makes `true` the common case, but the Step 2–3 confirmation pauses can stale that reading, so run it here.
 
@@ -126,7 +129,7 @@ Copy `<template>` to `<tasknote dir>/<AREA>-<next-N>.1.md` and fill the frontmat
 - `title:` — `<shortname> discovery` (e.g., `expand-shipped-skills discovery`).
 - `status:` — `in-progress`.
 - `created:` — today's date (`YYYY-MM-DD`).
-- `related-tasks:` — `[<AREA>-EPIC-<next-N>]` plus any predecessor IDs the user surfaced in Step 2.
+- `related-tasks:` — `[<AREA>-EPIC-<next-N>]` plus any predecessor IDs the user surfaced in Step 2 (and, when `starter-mode = true`, the retired starter — fragment §"Step 5").
 
 Replace the H1 with `# <AREA>-<next-N>.1 | <shortname> discovery` and update the nav header `🔗` chip to `[[<AREA>-EPIC-<next-N>]]`.
 
@@ -263,4 +266,4 @@ Walk the closure steps in order under SPEC §"Paper-complete guard". **No banner
 - **One-motion contract.** This skill files the parent + `.1` + `.N` PLAN lines AND drives the `.1` Discovery tasknote through closure in a single invocation. The one seam is Step 4.5: a `.1` tagged above the active model can stop after the filing commit, and `/ft-open-epic <AREA>-<N>.1` resumes on the right model.
 - **M can shift during Discovery.** Step 7 then files a different number of numeric children; `.N` never renumbers.
 - **Auto-wired into adopters** via `claude/skills/ft-adopt/SKILL.md` Step 3 + `docs/MIGRATION.md` §1.2 + `claude/AGENTS-snippet.md`'s "One-time symlink wiring" section; existing adopters pick it up on their next flaitron bump.
-- **Siblings.** `/ft-close-epic` closes what this opens (drives the audit `.N`, whose closure flips the parent). `/ft-task <ID>` runs an existing PLAN.md entry. `/ft-file-task [ID] --starter` files a single-task starter, and also parks a fully formed epic brief across a `/clear` or model swap for this skill to read next session (`claude/skills/ft-file-task/starter-mode.md` §Notes "Proactive invocation on cross-session handoff").
+- **Siblings.** `/ft-close-epic` closes what this opens (drives the audit `.N`, whose closure flips the parent). `/ft-task <ID>` runs an existing PLAN.md entry. `/ft-file-task [ID] --starter` files a single-task starter, and also parks a fully formed epic brief across a `/clear` or model swap for `/ft-open-epic <STARTER-ID>` to open, and retire, next session (`claude/skills/ft-file-task/starter-mode.md` §Notes "Proactive invocation on cross-session handoff").

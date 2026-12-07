@@ -1,6 +1,6 @@
 # Starter tasknotes
 
-> Lazy-loaded SPEC module. Loaded by `/ft-task` Step 3a when an existing tasknote has `status: starter`, and by `/ft-file-task --starter` and `/ft-import-task` before they write one. See `SPEC.md` for the always-loaded core spec.
+> Lazy-loaded SPEC module. Loaded by `/ft-task` Step 3a when an existing tasknote has `status: starter`, by `/ft-open-epic <STARTER-ID>` before it opens one as an epic, and by `/ft-file-task --starter` and `/ft-import-task` before they write one. See `SPEC.md` for the always-loaded core spec.
 
 A **starter tasknote** is a lightweight, intentionally minimal tasknote shape
 for capturing rich AI-discovered context at task-filing time — when context
@@ -56,6 +56,19 @@ is surfaced to the user, never silently reworded.
    above a divider, then the four phase sections), and flips status to
    `in-progress`. The starter context informs the spec sections; it is not
    silently authoritative — Phase 1's drift check applies fully.
+4. **Epic promotion** at `/ft-open-epic <ID>`, for an epic-sized starter.
+   The epic keeps the starter's number (`<AREA>-<N>` → `<AREA>-EPIC-<N>`),
+   which is the link between them, so no field records it. The epic's rows
+   replace the starter's row, and the starter **retires in that same
+   filing**: it moves to `archive/<area>/<ID>.md` as its own note, with
+   `status: completed`, the nav line `🌱 Starter, promoted to
+   [[<AREA>-EPIC-<N>]] and retired <date> (filed <date>)`, and a trailing
+   `**Archived:** <date>`. The body stays as the record, and the `.1` links
+   it. Retiring at opening means a starter never outlives its row, and a
+   cancelled or abandoned epic needs no further step. Steps:
+   `claude/skills/ft-open-epic/step-1.5-starter-source.md`. (A starter that
+   `/ft-task` promotes and Phase 1 then re-scopes into an epic follows
+   step 3: its note becomes the `.1` or is archived at its own closure.)
 
 ## Importing a starter
 

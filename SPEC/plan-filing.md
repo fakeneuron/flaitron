@@ -27,7 +27,10 @@ suggested for review or auto-allocated, and what a collision does.
      and `.flaitron/sidequest/`.
 3. **One numeric space.** `<AREA>-<N>`, `<AREA>-EPIC-<N>`, and
    `<AREA>-<N>.<sub>` all claim `N` — an epic and its children share their
-   number, so a standalone must not reuse it.
+   number, so a standalone must not reuse it. The one reuse runs the other
+   way: `/ft-open-epic <AREA>-<N>` gives a filed starter's epic the
+   starter's own `N`, retiring the starter in the same filing
+   ([`SPEC/starter.md`](starter.md) §"Lifecycle" step 4).
 4. **Allocate `max + 1`**, compared as integers, zero-padded to the width
    the max ID is written in (`CORE-58` → `CORE-59`, `CORE-058` →
    `CORE-059`; the wider when that `N` is written both ways), so a mixed

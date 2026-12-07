@@ -33,7 +33,9 @@ stays valid — both forms parse.
 
 1. **File the epic** with a Discovery subtask (`.1`) and a placeholder Audit
    subtask at the end. Implementation children may be empty at filing — the
-   Discovery subtask populates them.
+   Discovery subtask populates them. An epic opened from a filed starter
+   (`/ft-open-epic <AREA>-<N>`) keeps its number and retires the starter in
+   the filing ([`SPEC/starter.md`](starter.md) §"Lifecycle" step 4).
 2. **Run Discovery** via `/ft-open-epic` (which also files the epic in
    step 1, and resumes a filed `.1` as `/ft-open-epic <AREA>-<N>.1` after
    its model gate stops) or `/ft-task <ID>.1` if filed manually. Deliverable: filed child

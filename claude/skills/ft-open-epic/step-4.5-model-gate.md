@@ -42,7 +42,7 @@ This never happens on a fresh run, because Step 4 always writes a token. On a re
    - **Audit present** — whether a `**<AREA>-<N>.N**` row exists.
    - **Priority** — the section heading the parent sits under.
    - **M** — from the `.1` row's concrete range (`.2..4` → M=3), which Step 4 writes as numbers. When the row carries the literal `(M+1)` or a hand-written description, ask M in one AskUserQuestion.
-   - **`related-tasks:`** — `[<AREA>-EPIC-<N>]` only. Step 2's predecessor IDs aren't recorded in the rows; the operator can add them in the note.
+   - **`related-tasks:`** — `[<AREA>-EPIC-<N>]`, plus `<AREA>-<N>` when `.flaitron/tasknote/archive/<area>/<AREA>-<N>.md` is the retired source starter (its nav line reads `promoted to [[<AREA>-EPIC-<N>]]`). That case also takes `step-1.5-starter-source.md` §"Step 5" and reads the archived starter as the Step 6 context. Step 2's predecessor IDs aren't recorded in the rows; the operator can add them in the note.
 5. **Continue at Step 4.5** (normally Satisfied now), then Step 5 onward unchanged, with two readings. Step 6's Relevance rationale comes from the parent row's description and the operator, since no Step 1 conversation ran. Step 10's commit message takes the plain `.1` form, since the filing is already committed.
 
 The resume cannot tell a post-STOP state from a hand-filed epic (parent, `.1` and `.N` rows written by hand), so it admits any filed, unstarted `.1`. `/ft-task <ID>.1` stays a valid way to run one too (`SPEC/epic.md` §"Epic lifecycle" step 2). It has none of this skill's `.1`-specific steps, and it applies only the advisory under-tier note.

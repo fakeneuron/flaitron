@@ -128,7 +128,7 @@ Alphabetized. 74 entries. Maintained via epic children and audits.
 
 **sidequest** — The lightest persistent mid-flow park, filed via `/ft-file-task --park`; writes a tiny stub at `.flaitron/sidequest/<ID>.md` plus one PLAN line. Priority via a flag, else the AI's best read (no question) (flags: [`SPEC/tasknote-selection.md`](../SPEC/tasknote-selection.md) §"When to use a tasknote (and when not to)"). Skips the review gate and the reconciliation scan; replies with priority + resume anchor, then continues the main session inline. Promote via `/ft-task` (`--micro` for a micro-sized stub; or expand the stub by hand into a starter), deleting the stub on promotion. (Filed via the retired `/ft-sidequest` skill before v5.15.0 — the artifact is unchanged, only the invocation moved.)
 
-**starter tasknote** — A tasknote whose YAML `status: starter`; a lightweight holding pen for work that is real but not yet ready for a full `/ft-task` invocation. Promoted through a special path (see SPEC/starter.md).
+**starter tasknote** — A tasknote whose YAML `status: starter`; a lightweight holding pen for work that is real but not yet ready for a full `/ft-task` invocation. Promoted through a special path (see SPEC/starter.md); an epic-sized one opens with `/ft-open-epic <ID>`, which keeps its number and retires the starter to the archive.
 
 **starter promotion** — The Step 3a path in `/ft-task` that converts a `status: starter` tasknote into a normal in-progress one and continues at Phase 1.
 

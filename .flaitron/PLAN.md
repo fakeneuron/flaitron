@@ -15,11 +15,12 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Medium
 
-- [ ] **CORE-945** [heavy] | retire-promoted-starters — A starter promoted through /ft-open-epic is never retired. Its file keeps status: starter after the epic closes. Decide where retirement lives (open-epic, close-epic, or a sweep) and how an archived starter is stamped. Filed with starter at `.flaitron/tasknote/CORE-945.md`.
+(none)
 
 ## Low
 
 - [ ] **CORE-933** [light]🔧 | epic-audit-drift-line-restore-read — Blocked by decay-window depth: once 5 `.N` audit tasknotes archive after window-start `f2887f37` (CORE-927), check whether any missed cumulative doc-drift the Phase 4 sweep did not catch; if one did, restore the Acceptance line in `claude/skills/ft-close-epic/SKILL.md` and un-window `SPEC/epic.md`; otherwise close the window.
+- [ ] **CORE-946** [light]🔧 | leaked-starter-check — Flag a `status: starter` note in `.flaitron/tasknote/` whose ID has no open PLAN.md row (the leak CORE-945 closed for `/ft-open-epic`). Decide the home: a `tools/drift-checks.sh` pair with a self-test seed for flaitron itself, or an `/ft-audit` pass so adopters' existing leftovers surface too.
 - [ ] **FE-157** [moderate]🧩 | viz-typescript-7 — Retry TypeScript 7 when typescript-eslint supports it, resolve any compiler migration errors, and run the full visualizer gate.
 
 ## Future Opportunities
@@ -28,6 +29,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Completed
 
+- [x] **CORE-945** [heavy] | retire-promoted-starters — Completed 2026-12-06.
 - [x] **FE-156** [moderate]🧩 | viz-majors-wave — Completed 2026-11-25.
 - [x] **CORE-944** [moderate]🧩 | release v8.6.0 — Completed 2026-11-25.
 - [x] **FE-155** [light] | time-out-board-fetches — Completed 2026-11-25.

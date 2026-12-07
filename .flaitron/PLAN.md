@@ -25,6 +25,8 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 - [ ] **FE-162** [moderate]🧩 | retry-project-list — Recover from a failed project-list load: `viz/src/ui/useProjects.ts` fetches `/api/projects` once, so after a timeout or HTTP failure the error banner stays until reload. Add a retry like the board's recovery, or a reload hint. Surfaced by FE-160's external review.
 - [ ] **FE-163** [moderate]🧩 | viz-suite-load-flake — Make two viz tests hold under CPU contention: at load average ~63 the `viz/src/sharedPure.test.ts` allow-list gate overran the 15s `testTimeout`, and the `viz/src/ui/App.test.tsx` wikilink-navigation test missed its button. Both passed at ~31. Surfaced by FE-160.
 - [ ] **FE-164** [light] | scroll-after-epic-expand — `navigateToTask` scrolls to a subtask mid-way through its epic's 200ms expand transition, so the row lands below centre; scroll after `transitionend`. Surfaced by FE-158's review.
+- [ ] **FE-165** [light] | status-names-leftovers — Expose `SubtaskProgress`’s name with `role="img"` and one `title`/label string; label `PhaseDots` as complete when every phase is ticked.
+- [ ] **FE-166** [light] | banner-live-region — Check with VoiceOver that `DiagnosticBanner` is announced when it first appears, and that updates don’t re-read every raw PLAN.md line.
 
 ## Future Opportunities
 

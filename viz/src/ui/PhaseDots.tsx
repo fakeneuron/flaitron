@@ -5,6 +5,8 @@ import { usePalette } from './VisibilityContext';
 export const PhaseDots: React.FC<{ phases: ChecklistCounts[] }> = ({ phases }) => {
   const activeIdx = activePhaseIndex(phases);
   const palette = usePalette();
+  // A `--micro` tasknote has no phase checklists, so there is no phase to show.
+  if (phases.every((p) => p.total === 0)) return null;
   // activePhaseIndex stays on the last phase once everything is ticked.
   const complete = phases.every((p) => p.total > 0 && p.done === p.total);
   const label = complete ? 'All 4 phases complete' : `Phase ${activeIdx + 1} of 4 active`;
@@ -16,7 +18,7 @@ export const PhaseDots: React.FC<{ phases: ChecklistCounts[] }> = ({ phases }) =
       aria-label={label}
     >
       {phases.map((_, i) => {
-        const filled = i < activeIdx;
+        const filled = complete || i < activeIdx;
         const active = i === activeIdx;
         const cls = filled
           ? palette.PHASE_DOT.filled

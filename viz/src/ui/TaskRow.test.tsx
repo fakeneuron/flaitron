@@ -8,6 +8,7 @@ import { SearchProvider } from './SearchContext';
 import { VisibilityProvider } from './VisibilityContext';
 import { TaskRow } from './TaskRow';
 import { makeTasknote } from '../test/fixtures';
+import { PALETTES } from './constants';
 
 afterEach(() => {
   cleanup();
@@ -174,12 +175,15 @@ describe('TaskRow — chip accessible names', () => {
     },
     closureDrift: { unticked: 1, total: 2 },
     subtasksProgress: { total: 5, done: 2 },
+    phases: Array.from({ length: 4 }, () => ({ total: 2, done: 0 })),
   });
 
   const prefs = {
     ...DEFAULT_PREFS,
     rowChips: { ...DEFAULT_PREFS.rowChips, related: true, blocked: true },
   };
+
+  const { PHASE_DOT } = PALETTES[prefs.palette];
 
   function renderRow(row: Task, note = tasknote) {
     render(
@@ -214,12 +218,24 @@ describe('TaskRow — chip accessible names', () => {
     renderRow(task, { ...tasknote, phases });
     const dots = screen.getByRole('img', { name: 'All 4 phases complete' });
     expect(dots).toHaveAttribute('title', 'All 4 phases complete');
+    expect(dots.children).toHaveLength(4);
+    for (const dot of dots.children) expect(dot).toHaveClass(PHASE_DOT.filled);
   });
 
-  it('keeps the active label while the last phase is partly ticked', () => {
+  it('keeps one active dot while the last phase is partly ticked', () => {
     const phases = [2, 2, 2, 1].map((done) => ({ total: 2, done }));
     renderRow(task, { ...tasknote, phases });
-    expect(screen.getByRole('img', { name: 'Phase 4 of 4 active' })).toBeInTheDocument();
+    const dots = screen.getByRole('img', { name: 'Phase 4 of 4 active' });
+    const [first, second, third, last] = [...dots.children];
+    for (const dot of [first, second, third]) expect(dot).toHaveClass(PHASE_DOT.filled);
+    expect(last).toHaveClass(PHASE_DOT.active);
+  });
+
+  it('draws no phase dots for a tasknote without phase checklists', () => {
+    const phases = Array.from({ length: 4 }, () => ({ total: 0, done: 0 }));
+    renderRow(task, { ...tasknote, phases });
+    expect(screen.queryByRole('img', { name: /phase/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /^Status: / })).toBeInTheDocument();
   });
 
   it('prefixes related and blocking IDs for screen readers only', () => {

@@ -15,7 +15,9 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Medium
 
-(none)
+- [ ] **CORE-EPIC-948** [heavy]🧠 | cursor-support-status — Decide whether flaitron keeps Cursor as a supported agent after its v8.7.0 dogfood skip and an operator-reported Grok/Cursor merger, then apply keep, deprecate or fold across the `cursor/` bundle, compatibility docs, installer, updater and drift checks (filed via /ft-open-epic; refined at .1 closure).
+  - [ ] **CORE-948.1** [frontier]💎 | cursor-support-status discovery — Scope shared design and file children .2..3 per SPEC/epic.md.
+  - [ ] **CORE-948.N** [heavy]🧠 | cursor-support-status audit — Final-subtask audit per SPEC/epic.md (cumulative doc-drift sweep). Filed now with the reserved terminal `.N` suffix (never renumbers as children are added).
 
 ## Low
 

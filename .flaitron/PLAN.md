@@ -15,9 +15,11 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Medium
 
-- [ ] **CORE-EPIC-948** [heavy]🧠 | cursor-support-status — Decide whether flaitron keeps Cursor as a supported agent after its v8.7.0 dogfood skip and an operator-reported Grok/Cursor merger, then apply keep, deprecate or fold across the `cursor/` bundle, compatibility docs, installer, updater and drift checks (filed via /ft-open-epic; refined at .1 closure).
-  - [ ] **CORE-948.1** [frontier]💎 | cursor-support-status discovery — Scope shared design and file children .2..3 per SPEC/epic.md.
-  - [ ] **CORE-948.N** [heavy]🧠 | cursor-support-status audit — Final-subtask audit per SPEC/epic.md (cumulative doc-drift sweep). Filed now with the reserved terminal `.N` suffix (never renumbers as children are added).
+- [ ] **CORE-EPIC-948** [heavy]🧠 | cursor-support-status — Remove Cursor support from flaitron. Support Claude Code, Codex CLI, and Grok Build across installation, updates, documentation, and release verification. Preserve historical release receipts and leave user-owned directories untouched.
+  - [x] **CORE-948.1** [frontier]💎 | cursor-support-status discovery — Completed 2026-12-08.
+  - [ ] **CORE-948.2** [moderate]🧩 [unattended] | remove-cursor-selection — Remove Cursor from installer selection, detection, global lookup, updater reconciliation, and adopt/update instructions. Verify Claude, Codex, and Grok wiring, unknown-agent handling, and Grok detection beside an untouched `.cursor/` directory. Retain the internal path mappings until bundle removal.
+  - [ ] **CORE-948.3** [heavy]🧠 | remove-cursor-bundle — Remove the Cursor bundle and its remaining installer mappings together. Align shipped snippets, guides, templates, release dogfood, and drift checks with the three supported agents. Preserve historical receipts. Verify snippet parity and installer anchors and account for residual platform references.
+  - [ ] **CORE-948.N** [heavy]🧠 | cursor-support-status audit — Verify the three supported agents across installation, updater wiring, release dogfood, and documentation. Check that current tooling neither provisions nor requires Cursor, and complete the cumulative doc-drift sweep.
 
 ## Low
 

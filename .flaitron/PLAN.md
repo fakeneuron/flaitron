@@ -28,6 +28,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Completed
 
+- [x] **CORE-947** [moderate]🧩 | release v8.7.0 — Completed 2026-12-08.
 - [x] **FE-166** [light]🔧 | banner-live-region — Completed 2026-12-07. De-scoped: screen reader announcements not needed.
 - [x] **FE-168** [moderate]🧩 | review-findings-leftovers — Completed 2026-12-07.
 - [x] **FE-161** [light]🔧 | shared-control-classes — Completed 2026-12-07.

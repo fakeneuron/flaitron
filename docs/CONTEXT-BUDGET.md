@@ -145,7 +145,7 @@ its cap.
 
 ## Ledger
 
-Measured 2026-11-25 at v8.6.0, refreshed by [[CORE-944]] — the release cut,
+Measured 2026-12-08 at v8.7.0, refreshed by [[CORE-947]] — the release cut,
 which re-measured the four command-covered subsections. The large-reference
 figures are hand-refreshed and carry their own date in that subsection. Refreshed by
 `/ft-release` §7.1 in the same cut that reads it — if these numbers are stale,
@@ -154,9 +154,9 @@ the cut that made them stale skipped its own standing check.
 **Default-path cold start.** A ledger row, not a budget — nothing here is
 CI-enforced; it sums the surfaces a flagless `/ft-task <ID>.<sub>` reads before
 any Phase 1 write: `claude/skills/ft-task/SKILL.md`
-(23,824) + `claude/skills/ft-task/preamble.md` (8,477) + `SPEC.md` (43,991) +
+(23,824) + `claude/skills/ft-task/preamble.md` (8,477) + `SPEC.md` (44,205) +
 `.flaitron/tasknote/README.md` (6,573) + `templates/tasknote-template.md`
-(4,119) + `SPEC/gates.md` (13,710) + `SPEC/epic.md` (6,458) = **107,152 chars**
+(4,119) + `SPEC/gates.md` (13,710) + `SPEC/epic.md` (6,640) = **107,548 chars**
 (≈27k tokens; `.flaitron/PLAN.md`'s own band, below, is excluded since it isn't
 a flaitron-shipped surface). Re-measured at [[CORE-674]] — the −231 since [[CORE-664]]'s 121,840 is `gates.md` losing
 464 (unrelated trims) against `ft-task/SKILL.md` +218 (CORE-656's review-probe
@@ -250,6 +250,9 @@ Re-measured at [[CORE-944]]: `SPEC.md` 43,842 → 43,991 and the template 3,993 
 `preamble.md` 8,524 → 8,477 (the direct-edit path, [[CORE-915]]); the other three
 summed rows held. Sum **107,152** (+495). `AGENTS.md` 9,835 → 10,091 (the
 updater module `node --check` lines, [[CORE-932]]), outside the sum.
+Re-measured at [[CORE-947]]: `SPEC.md` 43,991 → 44,205 (the epic-promotion
+lifecycle write, [[CORE-947]]), `epic.md` 6,458 → 6,640 ([[CORE-945]]); the
+other five summed rows held. Sum **107,548** (+396).
 
 [[CORE-664]] re-measured every row rather than differencing one against the
 v5.32.0 snapshot, and found the snapshot had gone stale on three of them —
@@ -272,7 +275,7 @@ stamped to this task rather than to v5.32.0.
 
 | Surface | Chars |
 |---|---|
-| `SPEC.md` | 43,991 |
+| `SPEC.md` | 44,205 |
 | `claude/skills/ft-task/SKILL.md` | 23,824 |
 | `claude/skills/ft-task/preamble.md` | 8,477 |
 | `AGENTS.md` (`CLAUDE.md` is a symlink to it) | 10,091 |
@@ -300,13 +303,13 @@ not ship.
 
 ### Lazy `SPEC/` modules
 
-`unattended-candidacy.md` 37,114 · `plan-filing.md` 27,324 ·
+`unattended-candidacy.md` 37,114 · `plan-filing.md` 27,542 ·
 `procedures/ft-task.md` 23,667 · `model.md` 21,385 · `gate-postures.md` 20,879 ·
 `cue-vocabulary.md` 18,098 · `blocked.md` 15,916 · `gates.md` 13,710 ·
 `tasknote-selection.md` 11,161 · `plan-parser.md` 10,021 ·
 `post-closure.md` 8,911 · `loop.md` 8,688 · `layout.md` 7,746 ·
-`scope-boundaries.md` 6,919 · `task-line-segments.md` 6,517 · `epic.md` 6,458 ·
-`starter.md` 5,933 · `procedures/README.md` 5,119 · `tasknote-inserts.md` 4,026 ·
+`starter.md` 6,932 · `scope-boundaries.md` 6,919 · `epic.md` 6,640 ·
+`task-line-segments.md` 6,517 · `procedures/README.md` 5,119 · `tasknote-inserts.md` 4,026 ·
 `superseded-claims.md` 2,947 · `versioning.md` 1,356.
 Re-measured 2026-10-02 at v5.34.0 ([[CORE-684]]). Deltas since the v5.33.0
 stamp: `gates.md` 20,332 → 20,444 and `SPEC.md` 46,923 → 47,007 ([[CORE-660]],
@@ -411,6 +414,9 @@ Re-measured 2026-11-25 at v8.6.0 ([[CORE-944]]). Deltas since that stamp:
 6,919 ([[CORE-931.8]]), `plan-filing.md` 27,293 → 27,324 and
 `tasknote-selection.md` 11,199 → 11,161 ([[CORE-915]], [[CORE-920.2]]). The
 rest held.
+Re-measured 2026-12-08 at v8.7.0 ([[CORE-947]]). Deltas since that stamp:
+`starter.md` 5,933 → 6,932, `plan-filing.md` 27,324 → 27,542 and `epic.md`
+6,458 → 6,640 (starter promotion, [[CORE-945]]). The rest held.
 
 `gates.md` and `tasknote-selection.md` are lazy by declaration and
 near-universal in practice; `plan-filing.md` was too until [[CORE-605]]
@@ -442,10 +448,12 @@ moved bytes widen the core's headroom.
 
 ### Skill bodies (`SKILL.md` only)
 
-ft-release 31,264 · ft-update 31,116 · ft-open-epic 30,737 ·
+ft-open-epic 31,590 · ft-release 31,264 · ft-update 31,116 ·
 ft-seed-unattended 28,230 · ft-file-task 25,407 · ft-close-epic 25,359 ·
 ft-task 23,824 · ft-audit 23,205 · ft-import-task 17,354 · ft-refactor 17,099 ·
 ft-adopt 16,381 · ft-audit-repo 11,776.
+Re-measured 2026-12-08 at v8.7.0 ([[CORE-947]]): ft-open-epic 30,737 → 31,590
+(the starter-source step, [[CORE-945]]); the rest held.
 Re-measured 2026-11-25 at v8.6.0 ([[CORE-944]]): ft-release 38,018 → 31,264 (the
 headroom trims, [[CORE-920.4]], net of the overlay-pin bump, [[CORE-919.3]]),
 ft-update 30,715 → 31,116 ([[CORE-916]], [[CORE-921]], [[CORE-930]] /
@@ -509,7 +517,7 @@ which is why it carries its own §"Budgets" row.
 
 ### Adopter-side always-loaded
 
-`claude/AGENTS-snippet.md` 11,579 (pasted into the adopter's `AGENTS.md`) ·
+`claude/AGENTS-snippet.md` 11,584 (pasted into the adopter's `AGENTS.md`) ·
 `templates/tasknote-README.md` 4,920 · `templates/PLAN.md` 3,071.
 
 ### Large reference docs

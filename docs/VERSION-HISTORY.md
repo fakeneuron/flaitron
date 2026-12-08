@@ -22,6 +22,14 @@ unless correcting a factual error.
 
 ---
 
+## v8.7.0 — starters promote into epics, a leaked-starter audit check
+
+- `/ft-open-epic <AREA>-<N>` opens an epic from a filed starter under the starter's own number and retires the starter to the archive in the same filing commit.
+- `/ft-audit`'s `context` domain reports starter notes left with no open PLAN.md row, and says whether to retire each one or restore its row.
+- The visualizer's board handles keyboard focus and assistive tech better, and its project list times out and retries instead of hanging.
+
+Also: a visualizer test-suite load flake fixed; viz dependency upgrades.
+
 ## v8.6.0 — a defined direct-edit path, safer bumps and installs, three new drift checks
 
 - Skipping the tasknote is now a defined direct-edit path with its own isolate → diff → check → commit protocol. `/ft-task` offers it for open standalone rows, and `/ft-audit`'s inline fixes follow it, with a failing fix backed out.

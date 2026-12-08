@@ -1,6 +1,6 @@
 # flaitron — Workflow Specification
 
-**Version:** v8.6.0
+**Version:** v8.7.0
 **Status:** Stable
 
 ## What is flaitron
@@ -109,9 +109,11 @@ edits — reaching back into an already-archived note because the spec moved on.
 It does not reach the `status:` transitions the lifecycle itself performs
 (`starter` → `in-progress` at promotion, `in-progress` → `blocked` at a park,
 `blocked` → `in-progress` at a resume, `in-progress` → `completed` at Phase 4
-closure). Each of those writes happens while the tasknote is **active**, before
-any archive move. Do not cite write-once to justify leaving `status:` stale at
-closure.
+closure, `starter` → `completed` when `/ft-open-epic` promotes a starter to an
+epic). Each of those writes happens while the tasknote is **active**, before
+any archive move — except epic promotion, which moves the starter and then
+edits it in the same filing commit (`SPEC/starter.md` §"Lifecycle" step 4). Do
+not cite write-once to justify leaving `status:` stale at closure.
 
 **Write-once does not cover factual corrections.** A task that proves a
 **factual** claim in an archived tasknote false appends an append-only

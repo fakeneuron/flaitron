@@ -57,8 +57,8 @@ Record both before proceeding. If the user picks `main`, set the variable but sk
 
 **Select the wiring surface.** An explicit operator platform choice wins;
 otherwise use the invocation platform: Codex → `.agents/skills`, Claude →
-`.claude/skills`. Cursor uses existing Claude wiring or its Cursor-only
-snippet; Grok uses an existing compatible surface or its Grok-only snippet.
+`.claude/skills`. Grok uses an existing compatible surface or its Grok-only
+snippet.
 If the caller platform is unknown, ask. Record the selected snippet as
 `<wiring-snippet>`; install multiple surfaces only on an explicit request
 (or when the Step 0 installer exception applies: the installer wires every
@@ -94,11 +94,9 @@ preserves custom destinations and stops on conflicts. For other selections,
 run their snippet block. Relative targets survive cloning and follow the
 project pin; do not substitute absolute targets.
 
-**Cursor note:** Cursor loads `.claude/skills/` as a documented compatibility surface, so this Claude wiring already serves Cursor sessions. For a Cursor-only project (no `.claude/`), follow `.flaitron/core/cursor/AGENTS-snippet.md` §"One-time symlink wiring" instead — see `docs/MIGRATION.md` §1.2.
+**Grok note:** Grok loads `.claude/skills/` and `.agents/skills/` as documented compatibility surfaces, so this Claude wiring already serves Grok sessions. For a Grok-only project (no `.claude/`, no `.agents/skills/`), follow `.flaitron/core/grok/AGENTS-snippet.md` §"One-time symlink wiring" instead — see `docs/MIGRATION.md` §1.2.
 
-**Grok note:** Grok loads `.claude/skills/`, `.agents/skills/`, and `.cursor/skills/` as documented compatibility surfaces, so this Claude wiring already serves Grok sessions. For a Grok-only project (no `.claude/`, no `.agents/skills/`, no `.cursor/skills/`), follow `.flaitron/core/grok/AGENTS-snippet.md` §"One-time symlink wiring" instead — see `docs/MIGRATION.md` §1.2.
-
-Reference: `claude/AGENTS-snippet.md` §"One-time symlink wiring" (canonical) · `cursor/AGENTS-snippet.md` (Cursor-only variant) · `grok/AGENTS-snippet.md` (Grok-only variant) · `docs/MIGRATION.md` §1.2 (adopter doc, points to the snippets).
+Reference: `claude/AGENTS-snippet.md` §"One-time symlink wiring" (canonical) · `grok/AGENTS-snippet.md` (Grok-only variant) · `docs/MIGRATION.md` §1.2 (adopter doc, points to the snippets).
 
 ## Step 3b — Fence the submodule's dogfood archive
 
@@ -106,7 +104,6 @@ Reference: `claude/AGENTS-snippet.md` §"One-time symlink wiring" (canonical) ·
 
 1. `.claude/settings.json` — when the project uses Claude Code, add `Read(./.flaitron/core/.flaitron/**)` to `permissions.deny`. Create the file with just that key if it is absent; if it exists, merge the rule into the existing `deny` array and change nothing else. Claude Code applies the rule to its file tools, Grep/Glob, and `@file` mentions.
 2. `.ignore` at the project root — append the line `.flaitron/core/.flaitron/` (create if absent). Covers ripgrep-based greps; `.gitignore` is the wrong file, the path is tracked content.
-3. `.cursorignore` — the same line, when the file already exists or the project is Cursor-only (Step 3's Cursor note). Otherwise skip.
 
 Tell the user the deny rule's one cost: it also fences the per-release tasknote `docs/MIGRATION.md` §"Pinning and bumping" names for major bumps; the annotated tag message (`git -C .flaitron/core show vX.Y.Z`) stays readable.
 
@@ -167,8 +164,7 @@ grep '^ln -s' <wiring-snippet> | awk '{print $NF}' | xargs git add
 Add `CLAUDE.md` to the first line when Step 4 created or modified it (the
 symlink, or the `@AGENTS.md` import appended to an existing file). Skip it when
 Step 4 left an existing `CLAUDE.md` untouched. Likewise add whichever exclusion
-files Step 3b created or edited (`.claude/settings.json`, `.ignore`,
-`.cursorignore`).
+files Step 3b created or edited (`.claude/settings.json`, `.ignore`).
 
 The second line stages exactly the symlinks Step 3 created, read back from the
 snippet that created them — no roster is restated here, so a skill added
@@ -210,7 +206,7 @@ Then surface to the user, in one short message:
 - **Next steps for them** (the skill leaves these as placeholders):
   - Edit `.flaitron/PLAN.md` — fill in the vision paragraph and initial task list.
   - Edit `.flaitron/tasknote/README.md` — declare any project-specific area prefixes; replace the "Project quick commands" section with real commands; extend `## AI-referenced docs` (seeded with `README.md` / `AGENTS.md` / `CLAUDE.md` / `.flaitron/PLAN.md`) as the architecture matures (architecture notes, API specs, DB schema docs, ADRs, inventories).
-- **To verify the wiring:** restart the selected agent in the project root. In Codex, inspect `/skills` or type `$ft-task`; in Claude/Cursor/Grok, invoke `/ft-task`. The selected skill should appear with its description. Static link checks alone are not runtime discovery evidence.
+- **To verify the wiring:** restart the selected agent in the project root. In Codex, inspect `/skills` or type `$ft-task`; in Claude/Grok, invoke `/ft-task`. The selected skill should appear with its description. Static link checks alone are not runtime discovery evidence.
 - **Recommended follow-up.** Suggest auditing the context surfaces now with `/ft-audit context` — the `context` domain of the audit scaffold (`docs/MIGRATION.md` §1.2.1; before a fork exists, run `.flaitron/core/claude/skills/ft-audit/SKILL.md` with `context` as the domain — no forker placeholders, so it runs unforked). It scans the freshly-bootstrapped `CLAUDE.md`, `AGENTS.md`, and `.claude/{commands,skills}` for context bloat, redundancy with the just-pasted `AGENTS.md` block, `ft-*` namespace conflicts, and lean-context drift; findings land as PLAN tickets on the write-step confirmation. Catches first-day context-surface issues before they ossify.
 
 Reference: `docs/MIGRATION.md` §1.7.

@@ -13,7 +13,7 @@
 # Environment:
 #   FLAITRON_VERSION=vX.Y.Z   pin a release tag (branches such as main are refused)
 #   FLAITRON_SHA=<sha>        abort, with nothing changed, unless the tag is this commit
-#   FLAITRON_AGENTS=claude,codex,cursor,grok   wire these instead of detecting
+#   FLAITRON_AGENTS=claude,codex,grok   wire these instead of detecting
 #   FLAITRON_NO_GLOBAL=1      skip the machine-side clone and global ft-adopt link
 #   FLAITRON_HOME=<dir>       machine-side clone location (default ~/code/flaitron)
 #
@@ -127,32 +127,27 @@ detect_agents() {
   if [ -n "${FLAITRON_AGENTS:-}" ]; then
     AGENTS=$(printf '%s\n' "$FLAITRON_AGENTS" | tr ',' ' ')
     for a in $AGENTS; do
-      case $a in claude | codex | cursor | grok) ;; *) die "unknown agent in FLAITRON_AGENTS: $a (use claude, codex, cursor, grok)" ;; esac
+      case $a in claude | codex | grok) ;; *) die "unknown agent in FLAITRON_AGENTS: $a (use claude, codex, grok)" ;; esac
     done
-    [ -n "$(printf '%s' "$AGENTS" | tr -d ' ')" ] || die "FLAITRON_AGENTS names no agent (use claude, codex, cursor, grok)"
+    [ -n "$(printf '%s' "$AGENTS" | tr -d ' ')" ] || die "FLAITRON_AGENTS names no agent (use claude, codex, grok)"
     AGENTS_SOURCE='FLAITRON_AGENTS'
     return 0
   fi
   AGENTS=''
-  # Project directories first. Cursor and Grok also load .claude/skills (and
-  # Grok .agents/ and .cursor/), so they get their own dir only when alone.
+  # Project directories first. Grok also loads .claude/skills and .agents/,
+  # so it gets its own dir only when alone.
   [ -d .claude ] && AGENTS="$AGENTS claude"
   [ -d .agents ] && AGENTS="$AGENTS codex"
-  [ -d .cursor ] && [ ! -d .claude ] && AGENTS="$AGENTS cursor"
-  [ -d .grok ] && [ ! -d .claude ] && [ ! -d .agents ] && [ ! -d .cursor ] && AGENTS="$AGENTS grok"
+  [ -d .grok ] && [ ! -d .claude ] && [ ! -d .agents ] && AGENTS="$AGENTS grok"
   if [ -n "$AGENTS" ]; then
     AGENTS_SOURCE='project directories'
     return 0
   fi
   # Then installed CLIs and home directories.
-  has_claude='' has_codex='' has_cursor=''
+  has_claude='' has_codex=''
   if command -v claude >/dev/null 2>&1 || [ -d "$HOME/.claude" ]; then has_claude=1; AGENTS="$AGENTS claude"; fi
   if command -v codex >/dev/null 2>&1 || [ -d "$HOME/.codex" ]; then has_codex=1; AGENTS="$AGENTS codex"; fi
-  if [ -z "$has_claude" ] && { command -v cursor-agent >/dev/null 2>&1 || [ -d "$HOME/.cursor" ]; }; then
-    has_cursor=1
-    AGENTS="$AGENTS cursor"
-  fi
-  if [ -z "$has_claude$has_codex$has_cursor" ] && { command -v grok >/dev/null 2>&1 || [ -d "$HOME/.grok" ]; }; then
+  if [ -z "$has_claude$has_codex" ] && { command -v grok >/dev/null 2>&1 || [ -d "$HOME/.grok" ]; }; then
     AGENTS="$AGENTS grok"
   fi
   if [ -n "$AGENTS" ]; then
@@ -340,7 +335,7 @@ install_global() {
   gdir="$HOME/$(agent_dir "$a")"
   # An ft-adopt already in any agent home is the machine's one copy; adding
   # another, even from a later project with a different agent, would shadow it.
-  for d in .claude/skills .agents/skills .cursor/skills .grok/skills; do
+  for d in .claude/skills .agents/skills .grok/skills; do
     if [ "$HOME/$d" != "$gdir" ] && { [ -e "$HOME/$d/ft-adopt" ] || [ -L "$HOME/$d/ft-adopt" ]; }; then
       say "global ft-adopt already at $HOME/$d/ft-adopt; not adding a second agent-home copy (docs/PLATFORMS.md)"
       gdir=''

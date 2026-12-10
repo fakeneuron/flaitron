@@ -2,7 +2,7 @@
 //
 // Skill wiring (CORE-852.5, the /ft-update Step 4 rules): on each wiring
 // surface the adopter already has as a real directory (.claude/,
-// .agents/skills, .cursor/skills, .grok/skills — none is ever bootstrapped),
+// .agents/skills, .grok/skills — none is ever bootstrapped),
 // applyBump first removes each tracked dangling link on that surface whose
 // target points into the submodule (a skill retired or renamed upstream — the
 // new name is a missing link, so a rename needs no special case), then creates
@@ -46,7 +46,6 @@ import { pathKind } from './workspace.mjs';
 const WIRING_SURFACES = [
   { platform: 'claude', root: '.claude', skillsDir: '.claude/skills', snippetPath: 'claude/AGENTS-snippet.md' },
   { platform: 'codex', root: '.agents/skills', skillsDir: '.agents/skills', snippetPath: 'codex/AGENTS-snippet.md' },
-  { platform: 'cursor', root: '.cursor/skills', skillsDir: '.cursor/skills', snippetPath: 'cursor/AGENTS-snippet.md' },
   { platform: 'grok', root: '.grok/skills', skillsDir: '.grok/skills', snippetPath: 'grok/AGENTS-snippet.md' },
 ];
 const PRUNE_SKIP = new Set([join('.claude', 'worktrees')]);

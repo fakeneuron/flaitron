@@ -3,7 +3,7 @@
 
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { copyFile, lstat, mkdtemp, mkdir, readFile, readlink, realpath, rm, symlink, unlink, writeFile } from 'node:fs/promises';
+import { copyFile, lstat, mkdtemp, mkdir, readFile, readdir, readlink, realpath, rm, symlink, unlink, writeFile } from 'node:fs/promises';
 import { availableParallelism, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { after, before, describe, it } from 'node:test';
@@ -1493,7 +1493,7 @@ describe('skill wiring and audit forks (CORE-852.5)', { concurrency: GROUP_CONCU
     const root = await mkdtemp(join(tmpdir(), 'ft-upd-wire-'));
     const adopter = await makeAdopter(root, 'wire', previous);
     // .claude has one correct link already and one custom directory; .agents/skills
-    // and .grok/skills exist empty; .cursor/skills does not exist.
+    // and .grok/skills exist empty; a leftover .cursor/skills is not a surface.
     const [kept, custom] = claudeLinks;
     await commitLinks(adopter.repo, { [kept.dst]: kept.target });
     await mkdir(join(adopter.repo, custom.dst), { recursive: true });
@@ -1502,6 +1502,7 @@ describe('skill wiring and audit forks (CORE-852.5)', { concurrency: GROUP_CONCU
     await gitQuiet(adopter.repo, 'commit', '-q', '-m', 'custom');
     await mkdir(join(adopter.repo, '.agents', 'skills'), { recursive: true });
     await mkdir(join(adopter.repo, '.grok', 'skills'), { recursive: true });
+    await mkdir(join(adopter.repo, '.cursor', 'skills'), { recursive: true });
 
     const { stdout } = await runCli(['--apply', '--root', root], { env: { FLAITRON_UPDATE_LATEST: latest } });
     assert.match(stdout, /⬆ wire: bumped .*, committed — /);
@@ -1518,7 +1519,8 @@ describe('skill wiring and audit forks (CORE-852.5)', { concurrency: GROUP_CONCU
     }
     assert.equal(await readlink(join(adopter.repo, kept.dst)), kept.target);
     assert.equal(await readFile(join(adopter.repo, custom.dst, 'SKILL.md'), 'utf8'), 'mine\n');
-    await assert.rejects(() => lstat(join(adopter.repo, '.cursor')), /ENOENT/);
+    assert.deepEqual(await readdir(join(adopter.repo, '.cursor', 'skills')), []);
+    assert.doesNotMatch(stdout, /\.cursor/);
     assert.deepEqual(await headFiles(adopter.repo), [SUBMODULE_PATH, ...created.map((l) => l.dst)].sort());
     assert.equal((await git(adopter.repo, 'status', '--porcelain', '--untracked-files=no')).trim(), '');
 

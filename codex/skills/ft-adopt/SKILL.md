@@ -16,4 +16,4 @@ Keep the agent-neutral `AGENTS.md` block
 from the canonical Claude snippet. Codex reads `AGENTS.md` directly: perform
 Step 3b's Claude settings rule and Step 4's `CLAUDE.md` wiring only when the
 project also uses Claude Code, preserving existing files. The root `.ignore`
-fence still applies; retain the source's conditional Cursor fence.
+fence still applies.

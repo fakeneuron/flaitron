@@ -207,17 +207,26 @@ check "grok links resolve" links_ok "$P8/.grok/skills"
 check "no .claude dir" [ ! -e "$P8/.claude" ]
 check "skip global printed" out_has "skip global: FLAITRON_NO_GLOBAL=1"
 
-say "7 Cursor-only detection + dirty global clone left alone"
+say "7 Grok detection beside a leftover .cursor/ + dirty global clone left alone"
 git -C "$HOME/code/flaitron" switch -q --detach "$LATEST"
 echo dirt >>"$HOME/code/flaitron/README.md"
-P10="$W/p10"; mkproj "$P10"; mkdir -p "$P10/.cursor"
+P10="$W/p10"; mkproj "$P10"; mkdir -p "$P10/.grok" "$P10/.cursor"
 run "$P10"
 check "exit 0" [ "$(rc)" = 0 ]
-check "detected cursor from project dir" out_has "^agents: cursor (source: project directories)$"
-check "cursor links resolve" links_ok "$P10/.cursor/skills"
+check "detected grok from project dir" out_has "^agents: grok (source: project directories)$"
+check "grok links resolve" links_ok "$P10/.grok/skills"
+check ".cursor left untouched" [ -z "$(ls -A "$P10/.cursor")" ]
 check "dirty clone left alone" out_has "code/flaitron alone (uncommitted changes)"
-check "no second agent-home copy" [ ! -e "$HOME/.cursor/skills/ft-adopt" ]
+check "no second agent-home copy" [ ! -e "$HOME/.grok/skills/ft-adopt" ]
 check "names the existing copy" out_has "^global ft-adopt already at $HOME/.claude/skills/ft-adopt"
+
+say "7a FLAITRON_AGENTS=cursor is an unknown agent"
+P11="$W/p11"; mkproj "$P11"
+run "$P11" FLAITRON_AGENTS=cursor FLAITRON_NO_GLOBAL=1
+check "refused" [ "$(rc)" != 0 ]
+check "standard unknown-agent error" out_has "^flaitron-install: error: unknown agent in FLAITRON_AGENTS: cursor (use claude, codex, grok)$"
+check "no submodule written" [ ! -e "$P11/.flaitron" ]
+check "no .cursor written" [ ! -e "$P11/.cursor" ]
 
 printf '\nfirst run output:\n'; cat "$W/out.1"
 rm -rf "$W"

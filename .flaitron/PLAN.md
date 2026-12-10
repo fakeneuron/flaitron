@@ -17,9 +17,10 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 - [ ] **CORE-EPIC-948** [heavy]🧠 | cursor-support-status — Remove Cursor support from flaitron. Support Claude Code, Codex CLI, and Grok Build across installation, updates, documentation, and release verification. Preserve historical release receipts and leave user-owned directories untouched.
   - [x] **CORE-948.1** [frontier]💎 | cursor-support-status discovery — Completed 2026-12-08.
-  - [ ] **CORE-948.2** [moderate]🧩 [unattended] | remove-cursor-selection — Remove Cursor from installer selection, detection, global lookup, updater reconciliation, and adopt/update instructions. Verify Claude, Codex, and Grok wiring, unknown-agent handling, and Grok detection beside an untouched `.cursor/` directory. Retain the internal path mappings until bundle removal.
+  - [x] **CORE-948.2** [moderate]🧩 [unattended] | remove-cursor-selection — Completed 2026-12-10.
   - [ ] **CORE-948.3** [heavy]🧠 | remove-cursor-bundle — Remove the Cursor bundle and its remaining installer mappings together. Align shipped snippets, guides, templates, release dogfood, and drift checks with the three supported agents. Preserve historical receipts. Verify snippet parity and installer anchors and account for residual platform references.
   - [ ] **CORE-948.N** [heavy]🧠 | cursor-support-status audit — Verify the three supported agents across installation, updater wiring, release dogfood, and documentation. Check that current tooling neither provisions nor requires Cursor, and complete the cumulative doc-drift sweep.
+- [ ] **CORE-949** [moderate]🧩 | cursor-legacy-followups — Correct the Cursor installer, updater, and Grok-only claims [[CORE-948.2]] left in README.md, docs/MIGRATION.md, docs/PLATFORMS.md, grok/AGENTS-snippet.md and cursor/AGENTS-snippet.md unless [[CORE-948.3]] absorbs them. Decide whether legacy `~/.cursor/skills` stays read-only probed for Grok shadowing. Details: `.flaitron/tasknote/archive/core/CORE-948.2.md`.
 
 ## Low
 

@@ -43,9 +43,8 @@ Record entry submodule HEAD (`git -C <FT> rev-parse HEAD`) and index gitlink
 
 **Select the wiring surface.** An explicit operator platform choice wins;
 otherwise use the invocation platform. Codex selects `.agents/skills`, even
-when absent; Claude selects `.claude/skills`. Cursor uses existing Claude
-wiring or its native surface; Grok uses an existing compatible surface or
-its native one. Unknown caller → ask. Record the selection. Step 4 also
+when absent; Claude selects `.claude/skills`. Grok uses an existing
+compatible surface or its native one. Unknown caller → ask. Record the selection. Step 4 also
 maintains already-present surfaces; never bootstrap an unselected platform.
 When Codex is selected or `.agents/skills` exists (including a dangling
 symlink), read the executing
@@ -225,8 +224,8 @@ non-Codex rules.
 **Tracked dangling-link prune (after an approved Step 3 checkout only, Step
 3.5 item 1).** The fleet updater's rule, so both paths
 remove the same links. On each present surface root — `.claude/` (its whole
-tree, `.claude/worktrees/` left out), `.agents/skills`, `.cursor/skills`,
-`.grok/skills` — walk without following symlinks and collect each link whose
+tree, `.claude/worktrees/` left out), `.agents/skills`, `.grok/skills` —
+walk without following symlinks and collect each link whose
 target is missing (a path component absent or not a directory; a link loop or
 an unreadable directory is not dangling). A surface whose root or skills
 directory is a symlink, or is present but not a directory, is left out of the
@@ -242,7 +241,6 @@ Handle each platform wiring surface independently:
 
 - **Claude Code:** authoritative list is the `ln -s … .claude/skills/<name>` block in the current `<FT>/claude/AGENTS-snippet.md` §"One-time symlink wiring". If selected or `.claude/` exists, create missing symlinks in `.claude/skills` with the same relative form (substituting the resolved `<FT>`). Otherwise report "Claude wiring not selected or present; skipped `.claude/` symlink check."
 - **Codex:** authoritative list is the derived literal block in the current `<FT>/codex/AGENTS-snippet.md` §"One-time skill wiring". If selected or `.agents/skills` exists (including a dangling root symlink), run the retained `codex/reconcile-skills.md` block with `FT_DIR=<FT>`. It creates an absent selected root, adds missing subset links, keeps correct links, prunes only exact-owned absent-body retired links, and reports conflicts without overwriting custom entries. A conflict stops the run (after a bump, through Step 3.5's undo). Otherwise report "Codex wiring not selected or present; skipped `.agents/skills` check."
-- **Cursor:** authoritative list is the Cursor-only `ln -s … .cursor/skills/<name>` block in the current `<FT>/cursor/AGENTS-snippet.md` §"One-time symlink wiring" (targets are canonical `claude/skills/` bodies). If selected or `.cursor/skills/` exists, create missing symlinks with the snippet's relative form (substituting `<FT>`). Otherwise skip. Projects using Claude compatibility need no native Cursor root.
 - **Grok:** authoritative list is the Grok-only block in the current `<FT>/grok/AGENTS-snippet.md` §"One-time symlink wiring" (canonical `claude/skills` targets). If selected or `.grok/skills/` exists, create missing links with the snippet's relative form (substituting `<FT>`). Otherwise skip. Projects using an existing compatibility surface need no native Grok root.
 
 For non-Codex roots, never create a link whose `SKILL.md` body the pinned
@@ -330,7 +328,6 @@ For each wiring surface confirmed present in Step 4:
 ```sh
 find .claude -type l ! -exec test -e {} \; -print          # if .claude/ is present
 find .agents/skills -type l ! -exec test -e {} \; -print   # if .agents/skills/ is present
-find .cursor/skills -type l ! -exec test -e {} \; -print   # if .cursor/skills/ is present
 find .grok/skills -type l ! -exec test -e {} \; -print      # if .grok/skills/ is present
 ```
 
@@ -347,10 +344,10 @@ If all present-surface commands print nothing, report "No dangling symlinks foun
 
 ## Step 4.7 — Agent-home shadow check
 
-An agent-home copy of an adopter-subset slug shadows this project's repo-scoped wiring, so its body runs instead of the pin just recorded. A copy carrying the skill/pin guard stops the run wherever the runtime names its base directory, and an older or unnamed copy runs silently (`<FT>/docs/PLATFORMS.md` §"One canonical install path per project"). Agent homes lie outside the project, so **ask before probing**: one AskUserQuestion (default Skip) naming `~/.claude/skills`, `~/.claude/commands`, `~/.agents/skills`, `~/.codex/skills`, `~/.cursor/skills` and `~/.grok/skills`. On approval, probe only the slugs in Step 4's Claude list. Never list an agent home, since its other entries are the user's:
+An agent-home copy of an adopter-subset slug shadows this project's repo-scoped wiring, so its body runs instead of the pin just recorded. A copy carrying the skill/pin guard stops the run wherever the runtime names its base directory, and an older or unnamed copy runs silently (`<FT>/docs/PLATFORMS.md` §"One canonical install path per project"). Agent homes lie outside the project, so **ask before probing**: one AskUserQuestion (default Skip) naming `~/.claude/skills`, `~/.claude/commands`, `~/.agents/skills`, `~/.codex/skills` and `~/.grok/skills`. On approval, probe only the slugs in Step 4's Claude list. Never list an agent home, since its other entries are the user's:
 
 ```sh
-for d in ~/.claude/skills ~/.agents/skills ~/.codex/skills ~/.cursor/skills ~/.grok/skills; do
+for d in ~/.claude/skills ~/.agents/skills ~/.codex/skills ~/.grok/skills; do
   for s in <slugs from Step 4's Claude list>; do [ -e "$d/$s" ] && echo "$d/$s"; done
 done
 for s in <slugs from Step 4's Claude list>; do [ -e ~/.claude/commands/$s.md ] && echo ~/.claude/commands/$s.md; done
@@ -375,7 +372,6 @@ unknown/grouped links the bounded Codex retirement procedure preserved.
 - **Symlink resolve check:** for each wiring surface present, verify one canonical link resolves into `<FT>`:
   - Claude: `readlink .claude/skills/ft-task` resolves into `<FT>/claude/skills/ft-task`.
   - Codex: `readlink .agents/skills/ft-task` resolves into `<FT>/codex/skills/ft-task`.
-  - Cursor: `readlink .cursor/skills/ft-task` resolves into `<FT>/claude/skills/ft-task` (thin bundle — targets are Claude bodies).
   - Grok: `readlink .grok/skills/ft-task` resolves into `<FT>/claude/skills/ft-task` (thin bundle — targets are Claude bodies).
   A broken link means the submodule isn't checked out or the symlink target is stale — surface it.
   For Codex, verify **all** pinned roster links' exact targets and readable

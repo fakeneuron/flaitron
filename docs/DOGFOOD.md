@@ -187,7 +187,7 @@ together** (per `docs/AGENT-COMPAT.md` §"Reading the cells"):
 
 - **Claude Code** → `docs/AGENT-COMPAT.md` matrix row +
   `claude/CAPABILITIES.md` §"Last verified"
-- **Grok Build / Codex CLI / Cursor** → `docs/AGENT-COMPAT.md` matrix row
+- **Grok Build / Codex CLI** → `docs/AGENT-COMPAT.md` matrix row
   + their `docs/PLATFORMS.md` per-agent footers
 - **Other agents** → `docs/AGENT-COMPAT.md` matrix row only (no
   separate trigger-reference file yet)
@@ -210,5 +210,5 @@ hand before this was made report-only).
 - [`SPEC/cue-vocabulary.md`](../SPEC/cue-vocabulary.md) §"Operator-cue vocabulary" —
   the authoritative source for the Step 2 cue vocabulary
 - [`docs/PLATFORMS.md`](PLATFORMS.md) — per-agent structural notes;
-  per-agent footers receive stamp updates from the §"Reporting the result" receipt for Grok/Codex/Cursor
+  per-agent footers receive stamp updates from the §"Reporting the result" receipt for Grok/Codex
 - [[CORE-269]] — the task that produced this document

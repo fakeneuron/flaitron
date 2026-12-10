@@ -79,7 +79,7 @@ that drifts belongs on this list; an always-loaded doc that never
 drifts need not.
 
 - `README.md` — project overview, current shipped feature surface
-- `AGENTS.md` — assistant-facing project guide; includes the flaitron paste-block (read by Claude Code, Codex, Cursor, Amp, Aider, Grok)
+- `AGENTS.md` — assistant-facing project guide; includes the flaitron paste-block (read by Claude Code, Codex, Amp, Aider, Grok)
 - `CLAUDE.md` — optional Claude-specific directives that don't belong in `AGENTS.md` (delete entry if not used)
 - `.flaitron/PLAN.md` — roadmap and active task queue
 

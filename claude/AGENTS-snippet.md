@@ -50,7 +50,7 @@ flaitron's per-file byte budgets for its own shipped surfaces are in [`docs/CONT
 Two limits worth knowing before you move anything:
 
 - **Do not move the paste-block.** It is the workflow contract and applies to every file in the project, so it is always relevant and belongs in `AGENTS.md`.
-- **`.claude/rules/` is Claude Code only.** Codex, Cursor, Grok and other agents reading `AGENTS.md` will not see it. Anything a non-Claude agent must obey stays in `AGENTS.md`, even at the cost of bytes.
+- **`.claude/rules/` is Claude Code only.** Codex, Grok and other agents reading `AGENTS.md` will not see it. Anything a non-Claude agent must obey stays in `AGENTS.md`, even at the cost of bytes.
 
 ---
 
@@ -58,12 +58,11 @@ Two limits worth knowing before you move anything:
 
 **This block is the single source of truth for the adopter-wiring roster.** The
 set of skills an adopting project installs is defined here and nowhere else.
-Five surfaces are *derived* from it and must never be edited independently:
+Four surfaces are *derived* from it and must never be edited independently:
 
 | Derived surface | Derivation |
 |---|---|
 | [`codex/AGENTS-snippet.md`](../codex/AGENTS-snippet.md) §"One-time skill wiring" | source `claude/skills/` → `codex/skills/`; dest `.claude/skills/` → `.agents/skills/` |
-| [`cursor/AGENTS-snippet.md`](../cursor/AGENTS-snippet.md) §"One-time symlink wiring" | dest `.claude/skills/` → `.cursor/skills/`; source unchanged |
 | [`grok/AGENTS-snippet.md`](../grok/AGENTS-snippet.md) §"One-time symlink wiring" | dest `.claude/skills/` → `.grok/skills/`; source unchanged |
 | [`docs/MIGRATION.md`](../docs/MIGRATION.md) §1.6 | stages the destination paths this block creates |
 | [`claude/skills/ft-adopt/SKILL.md`](skills/ft-adopt/SKILL.md) Steps 7–8 | stages and verifies the destination paths this block creates |
@@ -98,7 +97,7 @@ The submodule also brings flaitron's own tasknote archive at `.flaitron/core/.fl
 
 This snippet wires the adopter-installed subset: tasknote family, `/ft-import-task`, `/ft-seed-unattended`, and `/ft-update`. Global utilities live in the user's agent home when desired; `/ft-release` is flaitron-self-only. Never also install the adopter subset in `~/.claude/skills/`: a user-scope copy shadows this project's pinned wiring and runs against the pin (`⛔ skill/pin mismatch`) — [`docs/PLATFORMS.md`](../docs/PLATFORMS.md) §"One canonical install path per project".
 
-To verify Claude Code wiring: invoke `/ft-task` in a fresh Claude Code session; it should appear in the menu with the other wired skills. Codex wires from [`codex/AGENTS-snippet.md`](../codex/AGENTS-snippet.md). Cursor and Grok load `.claude/skills/` as a compatibility surface, so this wiring already serves them; Cursor-only or Grok-only projects use [`cursor/AGENTS-snippet.md`](../cursor/AGENTS-snippet.md) or [`grok/AGENTS-snippet.md`](../grok/AGENTS-snippet.md) ([`docs/MIGRATION.md`](../docs/MIGRATION.md) §1.2).
+To verify Claude Code wiring: invoke `/ft-task` in a fresh Claude Code session; it should appear in the menu with the other wired skills. Codex wires from [`codex/AGENTS-snippet.md`](../codex/AGENTS-snippet.md). Grok loads `.claude/skills/` as a compatibility surface, so this wiring already serves it; Grok-only projects use [`grok/AGENTS-snippet.md`](../grok/AGENTS-snippet.md) ([`docs/MIGRATION.md`](../docs/MIGRATION.md) §1.2).
 
 ## Bumping the pinned flaitron version
 

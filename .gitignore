@@ -9,13 +9,13 @@ coverage/
 .playwright-mcp/
 SCRATCH*.md
 
-# Personal Claude Code / Codex / Cursor / Grok wiring for this checkout.
-# Repo-scoped `ln -s ../../claude/...`, `ln -s ../../codex/...`,
-# Cursor-only `ln -s ../../claude/...` into `.cursor/skills/`, and
+# Personal Claude Code / Codex / Grok wiring for this checkout.
+# Repo-scoped `ln -s ../../claude/...`, `ln -s ../../codex/...`, and
 # Grok-only `ln -s ../../claude/...` into `.grok/skills/` are the
-# canonical install (see docs/MIGRATION.md §1.2 / cursor/AGENTS-snippet.md /
-# grok/AGENTS-snippet.md); the agent home carries only the global-only
-# utilities. Never commit per-machine state.
+# canonical install (see docs/MIGRATION.md §1.2 / grok/AGENTS-snippet.md);
+# the agent home carries only the global-only utilities. Never commit
+# per-machine state. `.cursor/` is no longer wired (CORE-EPIC-948); a
+# leftover user-owned one stays ignored.
 # One link under `.claude/skills/` points into tracked `.flaitron/` instead of
 # `claude/`: flaitron-self's `/audit` overlay body is versioned at
 # `.flaitron/audit-overlay/`, so it survives this rule rather than excepting it

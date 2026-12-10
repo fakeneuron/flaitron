@@ -310,11 +310,11 @@ const CASES = {
     finding: [/^CHECK DRIFT /m, /^-node --check tools\/update-adopters\.mjs$/m],
   },
   snippet_roster_parity: {
-    // One grok line keeps its slug but wires into cursor's directory, as a
+    // One grok line keeps its slug but wires into claude's directory, as a
     // block copied across platforms would: a bad line, and a slug gone.
-    seed: () => edit('grok/AGENTS-snippet.md', (s) => s.replace(' .grok/skills/ft-refactor\n', ' .cursor/skills/ft-refactor\n')),
+    seed: () => edit('grok/AGENTS-snippet.md', (s) => s.replace(' .grok/skills/ft-refactor\n', ' .claude/skills/ft-refactor\n')),
     finding: [
-      /^BAD WIRING {2}grok\/AGENTS-snippet\.md :: ln -s \.\.\/\.\.\/\.flaitron\/core\/claude\/skills\/ft-refactor \.cursor\/skills\/ft-refactor$/m,
+      /^BAD WIRING {2}grok\/AGENTS-snippet\.md :: ln -s \.\.\/\.\.\/\.flaitron\/core\/claude\/skills\/ft-refactor \.claude\/skills\/ft-refactor$/m,
       /^ROSTER DRIFT {2}grok\/AGENTS-snippet\.md$/m,
       /^-ft-refactor$/m,
     ],
@@ -630,7 +630,7 @@ describe('context_budget near-cap report', () => {
 describe('installer anchor matching', () => {
   let fixture;
   const source = readFileSync(join(REPO, SCRIPT), 'utf8');
-  const AGENTS = { claude: '.claude/skills', codex: '.agents/skills', cursor: '.cursor/skills', grok: '.grok/skills' };
+  const AGENTS = { claude: '.claude/skills', codex: '.agents/skills', grok: '.grok/skills' };
   const run = () => execFileSync('bash', [SCRIPT, 'installer_anchors'], { cwd: fixture, encoding: 'utf8', stdio: 'pipe' });
   const fails = (out) => (e) => e.status === 1 && e.stdout === `${out}\ninstaller_anchors FAILED\n`;
   const put = (rel, text) => {
@@ -649,7 +649,7 @@ describe('installer anchor matching', () => {
   });
   afterEach(() => { if (fixture) rmSync(fixture, { recursive: true, force: true }); });
 
-  it('accepts both heading casings, four rosters and the marker', () => {
+  it('accepts both heading casings, three rosters and the marker', () => {
     assert.equal(run(), 'installer_anchors ok\n');
     put('SPEC.md', '# Flaitron — Workflow Specification\n'); // a pre-CORE-863 pin
     assert.equal(run(), 'installer_anchors ok\n');

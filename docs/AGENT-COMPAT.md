@@ -34,9 +34,8 @@ for its Grok Build notes. The agent-neutral workflow contract itself
 | Agent | Consume mode | Context entry-point | Skill / command primitive | Last verified |
 |---|---|---|---|---|
 | **Claude Code** | Wiring + contract | `AGENTS.md` (+ optional `CLAUDE.md`) | `.claude/skills/` slash-invocable skills — full `ft-*` bundle shipped; adopter repos wire the policy subset | `v8.7.0 · 2026-12-08 (dogfooded)` |
-| **Grok Build** | Wiring + contract (thin, Cursor-shaped) | `AGENTS.md` | Thin `grok/` bundle — `AGENTS-snippet.md` + `procedures/ft-task.md`; no skill wrappers. Discovers `.claude/skills/` and `.agents/skills/` (and `.cursor/skills/`) as compat surfaces plus native `.grok/skills/`; auto-wired as `/<name>`. Adopters reuse what is already wired (stop if Claude/Codex/Cursor already wired; Grok-only follows `grok/AGENTS-snippet.md`): canonical `claude/skills/` bodies via `.claude/skills/` or `.cursor/skills/`, or the `codex/skills/` wrappers via `.agents/skills/` in a Codex-wired repo. Those skills' operator flags come with them ([`PLATFORMS.md` §"Non-Claude capability triggers"](PLATFORMS.md#non-claude-capability-triggers)) | `v8.7.0 · 2026-12-08 (dogfooded)` |
+| **Grok Build** | Wiring + contract (thin) | `AGENTS.md` | Thin `grok/` bundle — `AGENTS-snippet.md` + `procedures/ft-task.md`; no skill wrappers. Discovers `.claude/skills/` and `.agents/skills/` as compat surfaces plus native `.grok/skills/`; auto-wired as `/<name>`. Adopters reuse what is already wired (stop if Claude/Codex already wired; Grok-only follows `grok/AGENTS-snippet.md`): canonical `claude/skills/` bodies via `.claude/skills/`, or the `codex/skills/` wrappers via `.agents/skills/` in a Codex-wired repo. Those skills' operator flags come with them ([`PLATFORMS.md` §"Non-Claude capability triggers"](PLATFORMS.md#non-claude-capability-triggers)) | `v8.7.0 · 2026-12-08 (dogfooded)` |
 | **Codex CLI** | Wiring + contract | `AGENTS.md` | `.agents/skills/` repo-scoped skills — full `ft-*` bundle shipped under `codex/skills/`, adopter repos wire the policy subset; `codex/procedures/ft-task.md` pointer wrapper retained. `ft-task` enters `SPEC/procedures/ft-task.md` with canonical-body fallback; other wrappers enter the canonical `claude/skills/` bodies. Their operator flags come with them ([`PLATFORMS.md` §"Non-Claude capability triggers"](PLATFORMS.md#non-claude-capability-triggers)) | `v8.7.0 · 2026-12-08 (dogfooded)` |
-| **Cursor** | Wiring + contract (thin) | `AGENTS.md` | Thin `cursor/` bundle — `AGENTS-snippet.md` + `procedures/ft-task.md`; no skill wrappers. Adopters wire canonical `claude/skills/` bodies (reuse `.claude/` when already present, or `.cursor/skills/` for Cursor-only). Those bodies' operator flags come with them ([`PLATFORMS.md` §"Non-Claude capability triggers"](PLATFORMS.md#non-claude-capability-triggers)) | `v8.5.0 · 2026-11-14 (dogfooded; skipped @ v8.7.0)` |
 | **Gemini CLI** | Contract only | `AGENTS.md` | Native primitive exists; no flaitron bundle | unverified |
 | **Aider** | Contract only | `AGENTS.md` | Native primitive exists; no flaitron bundle | unverified |
 | **Sourcegraph Amp** | Contract only | `AGENTS.md` | Native primitive exists; no flaitron bundle | unverified |
@@ -45,16 +44,16 @@ for its Grok Build notes. The agent-neutral workflow contract itself
 
 - **Consume mode** — `Wiring + contract` means the agent has a shipped
   skill/command bundle that drives the 4-phase workflow inline;
-  `Wiring + contract (thin)` / `(thin, Cursor-shaped)` means the agent
+  `Wiring + contract (thin)` means the agent
   loads the canonical `claude/skills/` bodies via a documented compat or
-  native scan (Cursor, Grok) without its own wrappers (Grok also scans
+  native scan (Grok) without its own wrappers (Grok also scans
   `.agents/skills/`, where a Codex-wired repo's `codex/skills/` wrappers sit);
   `Contract only` means the agent reads `AGENTS.md` and drives the
   contract conversationally with no flaitron-specific machinery. Mirrors
   PLATFORMS.md §"Today's surface".
 - **Context entry-point** — flaitron's content reaches every agent through
   the open-standard `AGENTS.md` paste-block. Several agents also read a
-  native context file (`CLAUDE.md`, `GROK.md`, `GEMINI.md`, `.cursorrules`,
+  native context file (`CLAUDE.md`, `GROK.md`, `GEMINI.md`,
   Aider's `CONVENTIONS.md`); those are orthogonal to flaitron, which
   targets `AGENTS.md` so one paste-block serves all agents. Orthogonal in
   *content* — an agent that turns out not to load `AGENTS.md` is pointed at
@@ -62,12 +61,11 @@ for its Grok Build notes. The agent-neutral workflow contract itself
   [`MIGRATION.md`](MIGRATION.md) §1.3.
 - **Skill / command primitive** — whether the agent exposes a slash-command
   or skill mechanism, and whether flaitron ships a bundle for it. Claude Code
-  and Codex CLI have full shipped inventories today; Cursor and Grok are
-  thin/Cursor-shaped: they reuse whatever skills the project already wires —
-  canonical `claude/skills/` bodies via `.claude/skills/` (and Cursor's
-  `.cursor/skills/`, Grok's `.grok/skills/`), or, for Grok in a Codex-wired
-  repo, the `codex/skills/` wrappers via `.agents/skills/` — with no
-  platform-specific wrappers of their own. Adopter
+  and Codex CLI have full shipped inventories today; Grok is thin: it
+  reuses whatever skills the project already wires — canonical
+  `claude/skills/` bodies via `.claude/skills/` (or its own `.grok/skills/`),
+  or, in a Codex-wired repo, the `codex/skills/` wrappers via
+  `.agents/skills/` — with no platform-specific wrappers of its own. Adopter
   projects wire only the subset in PLATFORMS.md §"Installed-surface policy".
   The remaining contract-only rows note only that a native primitive exists
   — their per-agent detail is a stub in PLATFORMS.md §"Non-Claude capability
@@ -89,7 +87,7 @@ for its Grok Build notes. The agent-neutral workflow contract itself
   release the row is skipped again.
 
   Update obligation — **release gate (dogfood-or-explicit-skip).** Each row that
-  carries a `dogfooded` history (today: Claude / Grok / Codex / Cursor) must be *resolved*
+  carries a `dogfooded` history (today: Claude / Grok / Codex) must be *resolved*
   at every release — either refreshed from a real verification run at the new
   version, or recorded as `skipped @ vX.Y.Z`. Leaving a stale stamp silently
   untouched is not a valid release state: the skip must be a deliberate, recorded
@@ -138,14 +136,14 @@ for its Grok Build notes. The agent-neutral workflow contract itself
 
 ## Pre-adoption verification
 
-Claude Code is verified by continuous dogfooding; Grok, Codex, and Cursor carry
+Claude Code is verified by continuous dogfooding; Grok and Codex carry
 dogfooded history but are refreshed or explicitly skipped per release.
 Contract-only rows start from vendor documentation and launch coverage until a
-live flaitron session is run under that agent. Grok Build, Codex CLI, and Cursor
-have all been dogfooded; Gemini CLI, Aider, and Sourcegraph Amp remain
+live flaitron session is run under that agent. Grok Build and Codex CLI
+have both been dogfooded; Gemini CLI, Aider, and Sourcegraph Amp remain
 pre-adoption expectations. flaitron ships full Claude/Codex inventories and
-thin Cursor and Grok siblings (snippet + procedure pointer; Grok also loads
-`.claude/skills/` / `.agents/skills/` / `.cursor/skills/` as compat surfaces);
+a thin Grok sibling (snippet + procedure pointer; Grok also loads
+`.claude/skills/` / `.agents/skills/` as compat surfaces);
 the remaining contract-only agents have no wiring bundle. Update a row on
 first-use observation if anything diverges. This mirrors
 the per-agent footers in [`PLATFORMS.md`](PLATFORMS.md) §"Non-Claude capability

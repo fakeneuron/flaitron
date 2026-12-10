@@ -104,7 +104,6 @@ agent_snippet() {
   case $1 in
     claude) say claude/AGENTS-snippet.md ;;
     codex) say codex/AGENTS-snippet.md ;;
-    cursor) say cursor/AGENTS-snippet.md ;;
     grok) say grok/AGENTS-snippet.md ;;
   esac
 }
@@ -112,7 +111,6 @@ agent_dir() {
   case $1 in
     claude) say .claude/skills ;;
     codex) say .agents/skills ;;
-    cursor) say .cursor/skills ;;
     grok) say .grok/skills ;;
   esac
 }

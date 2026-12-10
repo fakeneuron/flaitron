@@ -6,8 +6,8 @@ owns only the Grok wiring commands and notes.
 
 Grok's bundle is deliberately **thin**: no skill wrappers ship under
 `grok/`. Grok discovers skills from `.grok/skills/` (native) and, by default,
-from `.claude/skills/` (+ `.claude/commands/`), `.cursor/skills/`, and
-`.agents/skills/` at each tier (cwd walk-up), so adopters wire the canonical
+from `.claude/skills/` (+ `.claude/commands/`) and `.agents/skills/` at
+each tier (cwd walk-up), so adopters wire the canonical
 `claude/skills/` bodies. There is no second copy of the `ft-*` inventory to
 keep in sync, and no Grok-specific translation layer — Grok auto-exposes
 skills as `/<skill-name>` slash commands, so the canonical bodies run as
@@ -21,17 +21,16 @@ with no configuration.
 
 ## One-time symlink wiring
 
-**If the project is already wired for Claude Code, Codex, or Cursor, it is
-already wired for Grok.** Grok loads `.claude/skills/` / `.claude/commands/`
-(Claude compat, default on), `.agents/skills/` (at each tier), and
-`.cursor/skills/` (Cursor compat, default on) as documented compatibility
-surfaces, so the symlinks from `../claude/AGENTS-snippet.md` §"One-time
-symlink wiring" (or the Codex / Cursor-only siblings) already serve Grok
+**If the project is already wired for Claude Code or Codex, it is already
+wired for Grok.** Grok loads `.claude/skills/` / `.claude/commands/` (Claude
+compat, default on) and `.agents/skills/` (at each tier) as documented
+compatibility surfaces, so the symlinks from `../claude/AGENTS-snippet.md`
+§"One-time symlink wiring" (or the Codex sibling) already serve Grok
 sessions. Which bodies Grok then runs follows the wiring: the canonical
-`claude/skills/` bodies under `.claude/skills/` or `.cursor/skills/`, or the
-`codex/skills/` wrappers under `.agents/skills/` in a Codex-wired repo. Run
-that block and stop there — a second parallel install into
-`.grok/skills/` adds no skills and no capability.
+`claude/skills/` bodies under `.claude/skills/`, or the `codex/skills/`
+wrappers under `.agents/skills/` in a Codex-wired repo. Run that block and
+stop there — a second parallel install into `.grok/skills/` adds no skills
+and no capability.
 
 **Derived surface.** The roster is not decided here. It is defined once in
 [`../claude/AGENTS-snippet.md`](../claude/AGENTS-snippet.md) §"One-time symlink
@@ -43,8 +42,8 @@ because adopters copy-paste it and `tools/update-adopters.mjs` and
 `install.sh` parse it;
 `/ft-release` §7.1 diffs it against the SSOT as a set.
 
-For a **Grok-only project** — one with no `.claude/`, no `.agents/skills/`,
-and no `.cursor/skills/` wiring — install the same adopter subset under
+For a **Grok-only project** — one with no `.claude/` and no `.agents/skills/`
+wiring — install the same adopter subset under
 Grok's own directory instead. Run from the project root after adding the
 flaitron submodule at `.flaitron/core`:
 
@@ -102,7 +101,7 @@ adds. It also adds missing subset links at the current pin, even on a
 same-version, offline, or declined-bump run. A bump that renames or retires a skill (v7.0.0, v7.3.0) leaves dangling links: after an approved bump `/ft-update` removes the tracked ones into the submodule and reports the rest (Step 4.6) — `docs/MIGRATION.md` §"Retired skills leave dangling symlinks".
 
 Do **not** glob the skill inventory into an agent home (`~/.grok/skills/`,
-`~/.agents/skills/`, `~/.cursor/skills/`, or `~/.claude/skills/`). Project
+`~/.agents/skills/`, or `~/.claude/skills/`). Project
 scope and user scope enumerate separately, so a globally installed copy
 doubles flaitron's footprint in every session before any work starts; and
 user-scope collisions resolve by slug without regard to which platform
@@ -110,3 +109,10 @@ authored the body, so a globally installed Codex wrapper can be served to a
 Grok session it was not written for. The agent home carries only the
 global-only utilities. Canonical rule:
 `../docs/PLATFORMS.md` §"One canonical install path per project".
+
+**Leftover Cursor wiring.** flaitron no longer wires or supports Cursor, but
+Grok still scans `.cursor/skills/` and `~/.cursor/skills/` (Cursor compat,
+default on). Links an earlier Cursor install left there keep loading in Grok
+sessions and duplicate the skills wired above, and neither `install.sh` nor
+`/ft-update` looks there any more. Remove flaitron's own links from those
+directories by hand. Anything else in them is yours.

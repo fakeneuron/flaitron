@@ -40,7 +40,7 @@ curl -fsSL https://raw.githubusercontent.com/fakeneuron/flaitron/v8.7.0/install.
 [`install.sh`](install.sh) does five things, and commits nothing:
 - **Pins.** Adds the flaitron submodule at the latest release, printing the tag and where it came from.
 - **Verifies.** Checks the checkout against the commit GitHub reports for that tag.
-- **Wires the project.** Links the adopter skill subset for every agent it detects (Claude Code, Codex, Cursor-only, Grok-only). That's the tasknote family, `/ft-import-task`, `/ft-seed-unattended` and `/ft-update`; the exact roster is the `ln -s` block in [`claude/AGENTS-snippet.md`](claude/AGENTS-snippet.md) §"One-time symlink wiring".
+- **Wires the project.** Links the adopter skill subset for every agent it detects (Claude Code, Codex, Grok-only). That's the tasknote family, `/ft-import-task`, `/ft-seed-unattended` and `/ft-update`; the exact roster is the `ln -s` block in [`claude/AGENTS-snippet.md`](claude/AGENTS-snippet.md) §"One-time symlink wiring".
 - **Touches your machine.** Clones flaitron to `~/code/flaitron` at that tag (if it isn't there already) and links the global `/ft-adopt` into your agent's skill directory (`FLAITRON_NO_GLOBAL=1` skips both; `FLAITRON_HOME` moves the clone).
 - **Hands off.** Ends by telling you to run `/ft-adopt` (Codex: `$ft-adopt`), which writes the AGENTS.md block and the `.flaitron/` skeleton and stages the adoption commit for your go.
 
@@ -72,10 +72,9 @@ Either way, `/ft-adopt` leaves the project adopted. Then file a task in
 
 Prefer to wire it by hand, or not using Claude Code?
 [docs/MIGRATION.md](docs/MIGRATION.md) carries the manual path (§1.1–1.7), the
-full one-time global-install table (§1.0), and Codex / Cursor / Grok wiring (§1.2).
-Grok is Cursor-shaped — it scans `.claude/skills/`, `.agents/skills/`, and
-`.cursor/skills/`, so existing Claude, Codex, or Cursor wiring already
-serves it; Grok-only projects follow [`grok/AGENTS-snippet.md`](grok/AGENTS-snippet.md).
+full one-time global-install table (§1.0), and Codex / Grok wiring (§1.2).
+Grok scans `.claude/skills/` and `.agents/skills/`, so existing Claude or
+Codex wiring already serves it; Grok-only projects follow [`grok/AGENTS-snippet.md`](grok/AGENTS-snippet.md).
 
 <details>
 <summary><b>All documentation</b></summary>
@@ -107,9 +106,9 @@ serves it; Grok-only projects follow [`grok/AGENTS-snippet.md`](grok/AGENTS-snip
 - [docs/PLATFORMS.md](docs/PLATFORMS.md) — multi-platform wiring pattern:
   the two-layer model (agent-neutral contract / per-platform wiring) and
   the symmetric plug-in shape by which platforms plug in (Claude Code and
-  Codex CLI full wiring; Cursor and Grok thin siblings (Grok is
-  Cursor-shaped: `.claude/skills/` / `.agents/skills/` / `.cursor/skills/`
-  compat plus Grok-only `.grok/skills/`); others conversational)
+  Codex CLI full wiring; a thin Grok sibling (`.claude/skills/` /
+  `.agents/skills/` compat plus Grok-only `.grok/skills/`); others
+  conversational)
 - [docs/AGENT-COMPAT.md](docs/AGENT-COMPAT.md) — living agent-compatibility
   matrix: which AI coding agents flaitron supports, their contract
   entry-points, skill primitives, and last-verified currency
@@ -320,7 +319,6 @@ runtime lives in the runner; the contract lives in flaitron.
 - `templates/` — canonical markdown templates and seed files (roster: `SPEC/layout.md` §"Working in the flaitron repo itself")
 - `claude/` — Claude Code skills (adopter-facing snippet plus the full shipped `ft-*` inventory; adopter projects wire the policy subset, while flaitron-self-only skills like `/ft-release` stay upstream-only)
 - `codex/` — Codex skill wrappers for the full `ft-*` inventory plus Codex-specific wiring notes
-- `cursor/` — Cursor thin wiring (`AGENTS-snippet.md` + `procedures/ft-task.md` pointer; no skill wrappers — adopters wire canonical `claude/skills/` bodies)
 - `grok/` — Grok thin wiring (`AGENTS-snippet.md` + `procedures/ft-task.md` pointer; no skill wrappers — adopters wire canonical `claude/skills/` bodies)
 - `docs/` — philosophy, vision, glossary, migration, upgrading, conventions, version history, agent-neutrality, platforms, agent-compat, dogfood, worktrees, gate-discipline, external-agents, harness-survey, codex-verification, context-budget, and doc-drift-sweep docs
 - `.flaitron/` — flaitron's own roadmap and tasknotes (self-hosted)

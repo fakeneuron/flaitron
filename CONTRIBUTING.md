@@ -88,7 +88,7 @@ mkdir -p ~/.claude/skills
 ln -s ~/code/flaitron/claude/skills/<skill>  ~/.claude/skills/<skill>
 ```
 
-Globally installing a slug the repo-scoped wiring above already provides can make it enumerate twice in a session's skill roster. Some runtimes collapse identical targets instead; the bounded Codex observation is in [docs/CODEX-VERIFICATION.md](docs/CODEX-VERIFICATION.md#before-and-after). The rule and its second failure mode — cross-agent slug shadowing in `~/.agents/skills/`, which is read by Codex, Claude Code, Cursor, and Grok alike — are canonical in [`docs/PLATFORMS.md`](docs/PLATFORMS.md) §"One canonical install path per project".
+Globally installing a slug the repo-scoped wiring above already provides can make it enumerate twice in a session's skill roster. Some runtimes collapse identical targets instead; the bounded Codex observation is in [docs/CODEX-VERIFICATION.md](docs/CODEX-VERIFICATION.md#before-and-after). The rule and its second failure mode — cross-agent slug shadowing in `~/.agents/skills/`, which is read by Codex, Claude Code, and Grok alike — are canonical in [`docs/PLATFORMS.md`](docs/PLATFORMS.md) §"One canonical install path per project".
 
 ## Where conventions live
 

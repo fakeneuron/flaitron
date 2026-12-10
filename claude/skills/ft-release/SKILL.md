@@ -150,7 +150,7 @@ Acceptance (parameterized):
 - [ ] SECURITY.md release-tag example pin bumped `vX.Y.Z` → `vA.B.C`
 - [ ] README.md Quickstart installer URL tag bumped `vX.Y.Z` → `vA.B.C`
 - [ ] `.flaitron/audit-overlay/SKILL.md` `flaitron-reconciled:` → `vA.B.C` (§5 scaffold-diff triage)
-- [ ] Dogfood gate resolved — every dogfooded row (Claude / Grok / Codex / Cursor) refreshed from a real verification run at `vA.B.C`, or recorded `skipped @ vA.B.C` (per `docs/AGENT-COMPAT.md` §"Reading the cells")
+- [ ] Dogfood gate resolved — every dogfooded row (Claude / Grok / Codex) refreshed from a real verification run at `vA.B.C`, or recorded `skipped @ vA.B.C` (per `docs/AGENT-COMPAT.md` §"Reading the cells")
 - [ ] SOP-currency check run — `SPEC/procedures/*.md` reported clean, or drift candidates adjudicated and a follow-up filed (stamps left un-bumped either way)
 - [ ] Phase 4 doc-drift sweep run across all `.flaitron/tasknote/README.md` §"AI-referenced docs" entries
 - [ ] Single `feat: <TASK-ID> — flaitron vA.B.C (...)` commit lands
@@ -323,7 +323,6 @@ Surface the bundled 📦 ready-to-commit gate per SPEC/gates.md §"Operator-gate
     Claude  refreshed → vA.B.C
     Grok    skipped @ vA.B.C
     Codex   skipped @ vA.B.C
-    Cursor  skipped @ vA.B.C
   ```
 
   This is a hard gate: **do not surface commit-go while any dogfooded row is unresolved** (stale prefix carrying no `; skipped @ vA.B.C` suffix for this release); an unresolved row sends you back to §5 to refresh-or-skip it.

@@ -69,7 +69,7 @@ the fuller map; `ls` covers the rest. Know these before editing:
   the tracked body of flaitron-self's `/audit` thin overlay, which
   `.claude/skills/audit` symlinks to (`.claude/` is wholly gitignored, so the
   overlay's deltas would be unversionable there — `SPEC/layout.md`).
-- `claude/`, `codex/`, `cursor/`, `grok/` — per-agent wiring; `claude/` holds
+- `claude/`, `codex/`, `grok/` — per-agent wiring; `claude/` holds
   the skills and the adopter snippet (`claude/AGENTS-snippet.md`).
 - `docs/` — supporting docs; `docs/CONTEXT-BUDGET.md` holds per-file byte
   budgets, enforced in CI and at release.
@@ -168,11 +168,9 @@ The visualizer dev server is pinned to port `5120` with `strictPort`.
 
 Claude Code has shipped wiring under `claude/`. Codex CLI has first-class
 skill wrappers under `codex/` for the full `ft-*` inventory; `ft-task` routes
-through `SPEC/procedures/`. Cursor has a thin sibling under `cursor/`
-(`AGENTS-snippet.md` + procedure pointer; adopters wire canonical
-`claude/skills/` bodies into `.cursor/skills/` or reuse `.claude/`). Grok
+through `SPEC/procedures/`. Grok
 has a thin sibling under `grok/` (`AGENTS-snippet.md` + procedure pointer;
-adopters reuse Claude/Codex/Cursor wiring or symlink canonical
+adopters reuse Claude/Codex wiring or symlink canonical
 `claude/skills/` bodies into `.grok/skills/`). Other agents consume the
 contract conversationally through this file and `SPEC.md`.
 

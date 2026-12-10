@@ -60,8 +60,7 @@ CORE-194.1 Q3's correct lazy-loading decision (settled by CORE-491).
 - `docs/MIGRATION.md` — adoption + bump procedures for adopting projects
 - `claude/AGENTS-snippet.md` — block adopters paste into their AGENTS.md (defines adopters' assistant-facing surface; agent-neutral)
 - `codex/AGENTS-snippet.md` — Codex-specific `.agents/skills` wiring commands and invocation notes
-- `cursor/AGENTS-snippet.md` — Cursor thin wiring (`.cursor/skills/` Cursor-only path; primary path reuses Claude `.claude/` wiring)
-- `grok/AGENTS-snippet.md` — Grok thin wiring (`.grok/skills/` Grok-only path; primary path reuses Claude / Codex / Cursor wiring)
+- `grok/AGENTS-snippet.md` — Grok thin wiring (`.grok/skills/` Grok-only path; primary path reuses Claude / Codex wiring)
 - `docs/CONVENTIONS.md` — conventions flaitron adheres to and declines (commits, versioning, formatting, CHANGELOG, ADRs) with rationale
 - `CONTRIBUTING.md` — solo-maintenance model; how to file issues; when PRs make sense; maintainer wiring for developing skills in this checkout
 - `SECURITY.md` — prompt-injection and supply-chain threat model; informs how skills handle contributor-authored content and submodule bumps

@@ -13,7 +13,7 @@
 # Every function IS the shell for its check (CORE-734.4); nothing else
 # carries a copy. SPEC/layout.md and step-7.1-standing-checks.md state the
 # rule for skill_name_invariant, shipped_skill_parity and context_budget
-# and point here; cursor/AGENTS-snippet.md does the same for
+# and point here; docs/MIGRATION.md §1.2.1 does the same for
 # skill_frontmatter_yaml (CORE-744). Each `pair_*` function has a §7.1 catalogue entry in
 # step-7.1-mirror-pairs.md that names it and says what a finding means.
 # Design notes sit as `#` comments inside the body, next to the line they
@@ -648,10 +648,11 @@ done
 [ -z "$bad" ] || exit 1
 }
 
-# Skill frontmatter YAML (cursor/AGENTS-snippet.md §"Forking skills — the description must be valid YAML")
+# Skill frontmatter YAML (docs/MIGRATION.md §1.2.1 "Forked skill frontmatter must be valid YAML")
 skill_frontmatter_yaml() {
-# Cursor drops a skill's description when its frontmatter fails to parse,
-# and Claude Code does not, so nothing local shows it; five blocks shipped
+# A strict YAML parser (Cursor's, when CORE-744 found it) drops a skill's
+# description when its frontmatter fails to parse, and Claude Code does not,
+# so nothing local shows it; five blocks shipped
 # broken while the snippet called the defect repaired, and ft-epic-discovery's (now ft-open-epic)
 # `argument-hint: [--deep]` parsed but loaded as a list (CORE-744). A line
 # check, not a parser — this file is zero-dependency — and sound only
@@ -1253,10 +1254,10 @@ if [ "$recipe" != "$want" ]; then
 fi
 }
 
-# Snippet roster parity — four */AGENTS-snippet.md wiring blocks
+# Snippet roster parity — three */AGENTS-snippet.md wiring blocks
 snippet_roster_parity() {
 # CORE-924. claude/AGENTS-snippet.md §"One-time symlink wiring" is the
-# roster; the codex, cursor and grok blocks are its derived surfaces. This
+# roster; the codex and grok blocks are its derived surfaces. This
 # is their set comparison at every push; the release skill's §7.1
 # installed-surface check runs this function too and adds the expected-set diff. A wiring line is a column-0
 # `ln -s ../../.flaitron/core/` line, so inline prose, codex's
@@ -1293,7 +1294,6 @@ while read -r f src dest; do
 done <<'ROSTERS'
 claude/AGENTS-snippet.md claude .claude/skills
 codex/AGENTS-snippet.md codex .agents/skills
-cursor/AGENTS-snippet.md claude .cursor/skills
 grok/AGENTS-snippet.md claude .grok/skills
 ROSTERS
 [ "$n" -gt 0 ] || { echo "VACUOUS snippet_roster_parity  no snippet examined"; exit 1; }

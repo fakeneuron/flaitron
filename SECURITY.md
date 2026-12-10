@@ -19,14 +19,14 @@ we agree on a path.
 
 flaitron's bundled execution surfaces — Claude Code skills
 (`/ft-task`, `/ft-audit`, `/ft-release`, `/ft-audit-repo`, and others),
-Codex skill wrappers under `codex/skills/`, and Cursor / Grok thin wiring
-under `cursor/` and `grok/` (snippet + procedure pointer; skills are the
+Codex skill wrappers under `codex/skills/`, and Grok thin wiring
+under `grok/` (snippet + procedure pointer; skills are the
 canonical `claude/skills/` bodies) — read content the user authored:
 tasknotes, `PLAN.md`, `SPEC.md`, and `/ft-audit`'s
 `.flaitron/audit-decisions/*.md`. In an adopter project, "the user" may
 include contributors who open pull requests. The threat model below applies
 to any AI assistant reading the same files; runtime-specific mitigations
-name `.claude/`, `.agents/skills/`, `.cursor/skills/`, and `.grok/skills/`
+name `.claude/`, `.agents/skills/`, and `.grok/skills/`
 surfaces where relevant.
 
 A contributor PR that adds a tasknote (or edits `PLAN.md`) can attempt

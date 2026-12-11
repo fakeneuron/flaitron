@@ -13,7 +13,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 - [ ] **CORE-EPIC-949** [heavy]🧠 | gate-loop-hygiene — Lint the drift gate itself and bring the full local check loop under two minutes. Discovery supplied by audit-repo 2026-12-11. Surfaced by audit-repo 2026-12-11 (Theme: The guards now cost more to maintain than anything else)
   - [x] **CORE-949.2** [light]🔧 | shellcheck-drift-checks — Completed 2026-12-11.
-  - [ ] **CORE-949.3** [heavy]🧠 | updater-suite-wall-time — Profile `tools/update-adopters.test.mjs` (126 tests, 142 s) and share historical-tag fixture clones per suite instead of per test, with no assertion changes; `just check` ≤ 2 min.
+  - [ ] **CORE-949.3** [heavy]🧠 | updater-suite-wall-time — Profile `tools/update-adopters.test.mjs` (126 tests, 142 s) and repack its shared fixture mirror once per suite, so each per-test `--no-hardlinks` clone stops copying ~2,600 loose objects, with no assertion changes; `just check` ≤ 2 min.
   - [ ] **CORE-949.N** [moderate]🧩 | gate-loop-hygiene audit
 
 ## Medium

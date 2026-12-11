@@ -125,6 +125,10 @@ before(async () => {
     FLAITRON_REPO,
     join(mirrorDir, 'core'),
   ]);
+  // The clone carries over the source's loose objects (thousands between
+  // auto-gc runs), and every `--no-hardlinks` fixture clone below copies
+  // them file by file. One pack makes each clone a few files (CORE-949.3).
+  await gitQuiet(join(mirrorDir, 'core'), 'repack', '-a', '-d', '-q');
 });
 
 after(async () => {

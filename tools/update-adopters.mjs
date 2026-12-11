@@ -57,7 +57,8 @@
 // are reported outcomes, not failures; 1 = at least one adopter failed its
 // check or bump (the ✗ lines, which go to stderr), or a pre-flight guard
 // aborted; 2 = usage error (bad CLI args, a --target or --accept-migration tag
-// that fails validation, or FLAITRON_UPDATE_LATEST set to a non-semver value).
+// that fails validation, or FLAITRON_UPDATE_LATEST set to a non-semver value
+// or to a tag FLAITRON_REPO lacks).
 // A failure never aborts the sweep, so the exit status is what a wrapper script
 // has to read.
 //
@@ -271,6 +272,12 @@ async function main(argv = process.argv.slice(2)) {
   }
   if (args.target !== null && !(await isReleaseTag(latest))) {
     usageError(`Unknown --target tag in ${FLAITRON_REPO}: ${latest}`, true);
+  }
+  // The seam's value must name a real tag too (SECURITY.md §"Fleet updater"),
+  // or a dry run would report bumps to a release that does not exist.
+  if (args.target === null && override !== undefined && !(await isReleaseTag(latest))) {
+    console.error(`FLAITRON_UPDATE_LATEST names no tag in ${FLAITRON_REPO} (got ${JSON.stringify(override)})`);
+    process.exit(2);
   }
   for (const tag of args.acceptMigrations) {
     const why = await acceptMigrationError(tag, latest);

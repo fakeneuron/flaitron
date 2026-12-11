@@ -929,6 +929,18 @@ describe('FLAITRON_UPDATE_LATEST seam validation (CORE-432.4)', () => {
     assert.match(stderr, /not-a-tag/);
     await rmTree(root);
   });
+
+  it('exits 2 naming the env var when set to a semver tag FLAITRON_REPO lacks', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'ft-upd-env-unknown-'));
+    const { code, stderr } = await runCli(['--root', root], {
+      expectFail: true,
+      env: { FLAITRON_UPDATE_LATEST: 'v0.0.1' },
+    });
+    assert.equal(code, 2);
+    assert.match(stderr, /FLAITRON_UPDATE_LATEST names no tag/);
+    assert.match(stderr, /v0\.0\.1/);
+    await rmTree(root);
+  });
 });
 
 describe('dry-run CLI (--root fixture)', { concurrency: GROUP_CONCURRENCY }, () => {

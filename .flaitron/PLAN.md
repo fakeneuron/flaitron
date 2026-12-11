@@ -27,6 +27,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Completed
 
+- [x] **CORE-961** [light]🔧 | updater-env-latest-tag — update-adopters.mjs exits 2 when `FLAITRON_UPDATE_LATEST` names a semver tag `FLAITRON_REPO` lacks, matching SECURITY.md §"Fleet updater (`tools/`)"; header exit-code line updated; regression test added. Surfaced by audit 2026-12-11 (Finding #1, Low), fixed inline.
 - [x] **CORE-958** [light]🔧 | cue-inventory-drift — added 🚧/📭 to gates.md's non-command cue list and ⛔ to cue-vocabulary.md's non-cue residual, and corrected the 🎯 blurb's scope reason; no tasknote. Completed 2026-12-11.
 - [x] **CORE-959** [light]🔧 [unattended] | ft-task-sop-reverify — Completed 2026-12-11.
 - [x] **CORE-957** [light]🔧 | ft-audit-fork-shape — Completed 2026-12-11.

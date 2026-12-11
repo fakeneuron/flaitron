@@ -11,7 +11,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## High
 
-(none)
+- [ ] **CORE-962** [moderate]🧩 | installer-backup-symlink — `install.sh` refuses, before anything changes, a symlinked `.flaitron`, `.flaitron/backup`, or per-agent backup dir below it, so a repo-tracked link cannot steer `backup()`'s `mkdir -p` + `mv` outside the project (reproduced: a planted skill landed in the home skills dir with `FLAITRON_NO_GLOBAL=1`); adds a `tools/install.test.sh` refusal case with an unchanged snapshot. Surfaced by audit-security 2026-12-11 (Finding #1, High)
 
 ## Medium
 

@@ -144,7 +144,8 @@ your own writes, not the checkout's state — an empty listing passes, and
 so does one that lists only pre-existing dirt you did not create. In
 particular, a receipt produced mid-cut in the release session's own
 checkout will always see that cut's uncommitted version-pin edits
-(`SPEC.md`, `docs/MIGRATION.md`, `SECURITY.md`): those are the only
+(`SPEC.md`, `docs/MIGRATION.md`, `SECURITY.md`, `README.md`,
+`.flaitron/audit-overlay/SKILL.md`): those are the only
 way the receipt can read the *new* version, they are not yours, and
 they do not fail the step or the receipt (CORE-614). A path you did
 write fails the step — revert it before reporting.

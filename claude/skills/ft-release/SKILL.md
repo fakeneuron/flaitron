@@ -1,6 +1,6 @@
 ---
 name: ft-release
-description: Cut a flaitron release — version bump, doc-currency shifts, doc-drift sweep, single `feat:` commit, annotated tag, VERSION-HISTORY prepend, push. Use when the user asks to cut or ship a flaitron release. flaitron-self only (repo-scoped in flaitron's own checkout); never installed in adopter projects or agent homes. Encodes the CORE-048 / CORE-046 / CORE-043 release recipe.
+description: Cut a flaitron release — version bump, doc-drift sweep, single `feat:` commit, annotated tag, VERSION-HISTORY prepend, push. Use when the user asks to cut or ship a flaitron release. flaitron-self only (repo-scoped in flaitron's own checkout); never installed in adopter projects or agent homes. Encodes the CORE-048 / CORE-046 / CORE-043 release recipe.
 ---
 
 # release — flaitron self-host release skill
@@ -120,10 +120,10 @@ Before scaffolding the tasknote (Step 3), self-assess whether the **remaining co
 - **Comfortable** → proceed to Step 3 and drive the cut inline. This is the default — the skill drives the whole release in one session; the escape hatch never fires.
 - **Tight** → do **not** scaffold. Surface an **offer** and let the operator decide (self-assess + offer; the assistant flags, the human chooses):
   - **Drive inline now** — proceed to Step 3 anyway (operator accepts the tight budget).
-  - **Defer to a fresh chat** — nothing is scaffolded; the pending `release v*` line from Step 1 is the only prerequisite. Tell the user to `/clear` and re-run `/ft-release` in a fresh session: it re-scans PLAN, picks up the same pending line, and self-assesses again with a full budget. Emit the re-entry as the canonical copy-paste cue (🧠 label line, then the invocation alone on its own line as inline-code with no trailing punctuation; `/ft-release` takes no args):
+  - **Defer to a fresh chat** — nothing is scaffolded; the pending `release v*` line from Step 1 is the only prerequisite. Tell the user to `/clear` and re-run `/ft-release` in a fresh session: it re-scans PLAN, picks up the same pending line, and self-assesses again with a full budget. Emit the re-entry as the canonical copy-paste cue (label line led by the pending line's `[model]` glyph per `SPEC/model.md`, then the invocation alone on its own line as inline-code with no trailing punctuation; `/ft-release` takes no args):
 
     ```markdown
-    🧠 Clear your session, then run on <model @ effort>:
+    <glyph> Clear your session, then run on <model @ effort>:
     `/ft-release`
     ```
 
@@ -140,7 +140,7 @@ Copy `templates/tasknote-template.md` to `.flaitron/tasknote/<TASK-ID>.md` and p
 
 🎯 Goal — one sentence drafted from the PLAN-line long description.
 
-Pre-populate `## ✅ Acceptance` and `## 🧩 Subtasks` with the canonical 7-step recipe parameterized to `vX.Y.Z` (current) and `vA.B.C` (new). Mirror CORE-048's archived tasknote shape — the Acceptance and Subtasks sections there are the canonical template.
+Pre-populate `## ✅ Acceptance` and `## 🧩 Subtasks` with the canonical 7-step recipe parameterized to `vX.Y.Z` (current) and `vA.B.C` (new). The Acceptance block below is the canonical template.
 
 Acceptance (parameterized):
 
@@ -161,7 +161,7 @@ Acceptance (parameterized):
 - [ ] Tasknote archived to `.flaitron/tasknote/archive/core/<TASK-ID>.md`
 ```
 
-Subtasks (parameterized): mirror CORE-048's 6-line subtask list with the same shape — line-numbered references will need re-resolution via grep at execution time (they drift between releases).
+Subtasks (parameterized): mirror the latest archived `release v*` tasknote's Subtasks list — line-numbered references will need re-resolution via grep at execution time (they drift between releases).
 
 ## Step 4 — Drive Phase 1: Discovery
 

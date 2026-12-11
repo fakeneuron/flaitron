@@ -53,6 +53,11 @@
 #   counter; pair_p and
 #   plan_placeholder count inside their awk.
 # - bash 3.2 compatible: the §7.1 walk runs on the operator's machine.
+# - shellcheck -s bash clean: the CI `drift` job lints this file at a pinned
+#   version before running it (CORE-949.2). A deliberate literal takes a
+#   `# shellcheck disable=` naming why, on the narrowest command shellcheck
+#   scopes it to (a finding in a `done < <(…)` redirect means the whole
+#   loop); a real finding gets fixed.
 # - Each check needs one seeded-drift case in tools/drift-checks.test.mjs
 #   (CORE-739.3); its coverage test fails on a check without one.
 
@@ -111,11 +116,13 @@ bad=
 # ft-release at 34641 failed the 33000 glob while staying under its own
 # 40000 row).
 n=0
+# shellcheck disable=SC2016  # backticks are literal regex text
 exact=$(awk '/^## Budgets$/,/^## Known over budget/' docs/CONTEXT-BUDGET.md \
         | grep -E '^\| `[^`]+` \| [0-9,]+ \|' \
         | sed -E 's/^\| `([^`]+)` \|.*/\1/' \
         | grep -v '\*' \
         | tr '\n' ' ')
+# shellcheck disable=SC2016  # backticks are literal regex text
 while IFS='|' read -r surface budget why; do
   budget=${budget//,/}
   near=95
@@ -797,6 +804,7 @@ bad=
 n=0
 for f in claude/skills/ft-*/SKILL.md; do
   s=$(basename "$(dirname "$f")")
+  # shellcheck disable=SC2016  # backticks are literal regex text
   own=$( { _description_flags "$f"
            grep -o '`[^`]*`' "$f" | grep -E -- "/${s}[^a-z-]" \
              | grep -oE -e '--[a-z][a-z-]+' ; } \
@@ -850,11 +858,11 @@ n=0
 for d in claude/skills/ft-*/SKILL.md; do
   s=$(basename "$(dirname "$d")")
   df=" $(_description_flags "$d" | tr '\n' ' ')"
-  for fl in $(grep -m1 '^argument-hint:' "$d" | grep -oE '\-\-[a-z][a-z-]+' | sort -u); do
+  while IFS= read -r fl; do
     case "$fl" in --low|--med|--fut|--high) continue ;; esac
     n=$((n+1))
     case "$df" in *" $fl "*) ;; *) echo "UNDOCUMENTED FLAG $s $fl"; bad=1 ;; esac
-  done
+  done < <(grep -m1 '^argument-hint:' "$d" | grep -oE '\-\-[a-z][a-z-]+' | sort -u)
 done
 [ "$n" -gt 0 ] || { echo "VACUOUS pair_m  no argument-hint flag checked"; exit 1; }
 [ -z "$bad" ] || exit 1
@@ -877,11 +885,12 @@ pair_n() {
 # and that its citation is *labeled* as a mirror.
 bad=
 n=0
-for f in $(grep -rl 'SPEC/unattended-candidacy\.md' claude/skills --include='*.md' | grep -v '^claude/skills/ft-release/'); do
+while IFS= read -r f; do
   n=$((n+1))
   grep -q 'unattended-candidates:' "$f" || { echo "NO CANDIDATES LITERAL  $f"; bad=1; }
+  # shellcheck disable=SC2016  # backticks are literal regex text
   grep -qE 'mirror of `SPEC/unattended-candidacy\.md` §"[^"]+"' "$f" || { echo "NO LABELED MIRROR  $f"; bad=1; }
-done
+done < <(grep -rl 'SPEC/unattended-candidacy\.md' claude/skills --include='*.md' | grep -v '^claude/skills/ft-release/')
 [ "$n" -gt 0 ] || { echo "VACUOUS pair_n  no filer naming SPEC/unattended-candidacy.md"; exit 1; }
 [ -z "$bad" ] || exit 1
 }
@@ -910,11 +919,11 @@ pair_o() {
 #   same citation against a heading-or-bold-lead prefix instead.
 bad=
 n=0
-for f in $(grep -rl 'auto-commit = ' claude/skills --include='*.md' | grep -v '^claude/skills/ft-release/'); do
+while IFS= read -r f; do
   n=$((n+1))
   grep -e 'git diff --cached' "$f" | grep -qv -e '--quiet' || { echo "NO POST-STAGE DIFF  $f"; bad=1; }
   grep -qE 'SPEC/[A-Za-z0-9_.-]+\.md[`)]? §"Filing commits"' "$f" || { echo "NO RESOLVING CITATION  $f"; bad=1; }
-done
+done < <(grep -rl 'auto-commit = ' claude/skills --include='*.md' | grep -v '^claude/skills/ft-release/')
 [ "$n" -gt 0 ] || { echo "VACUOUS pair_o  no runner setting auto-commit"; exit 1; }
 [ -z "$bad" ] || exit 1
 }
@@ -1041,7 +1050,9 @@ while IFS= read -r f; do
         print s
       }
     }' "$f")
+  # shellcheck disable=SC2016  # backticks are literal regex text
   while IFS='|' read -r path sec; do
+    # shellcheck disable=SC1003,SC2088  # a literal backslash; a literal ~/ prefix, skipped unresolved
     case "$path$sec" in ''|*'<'*|*'…'*|*'\'*|/*|'~/'*) continue ;; esac
     n=$((n+1))
     path=${path#.flowtron/core/}; path=${path#.flaitron/core/}
@@ -1397,7 +1408,7 @@ done
 fail=''
 for fn in $fns; do
   for pat in "$@"; do
-    # shellcheck disable=SC2254
+    # shellcheck disable=SC2254  # an unquoted glob is the point
     case "$fn" in $pat)
       if bash -e "$self" --run "$fn"; then echo "$fn ok"; else echo "$fn FAILED"; fail=1; fi
       break ;;

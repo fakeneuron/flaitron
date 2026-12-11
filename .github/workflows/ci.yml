@@ -91,11 +91,30 @@ jobs:
   # `grep -E '^      - run: '` and diffs them against AGENTS.md §"Validation",
   # so a single-line `- run:` here would leak into that extraction and break
   # the release gate.
+  #
+  # The shellcheck step lints the gate itself before it runs (CORE-949.2).
+  # It fetches shellcheck rather than taking the runner image's, for the
+  # reason install-test.yml's shellcheck job gives; same version and digest
+  # as that job, so bump both together.
   drift:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: shellcheck (bash, tools/drift-checks.sh)
+        env:
+          SHELLCHECK_VERSION: '0.11.0'
+          SHELLCHECK_SHA256: '8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198'
+        run: |
+          set -euo pipefail
+          txz="$RUNNER_TEMP/shellcheck.tar.xz"
+          bindir="$RUNNER_TEMP/shellcheck-bin"
+          curl -fsSL --retry 3 --retry-all-errors -o "$txz" "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
+          echo "${SHELLCHECK_SHA256}  $txz" | sha256sum -c -
+          mkdir -p "$bindir"
+          tar -xJf "$txz" -C "$bindir" --strip-components=1 "shellcheck-v${SHELLCHECK_VERSION}/shellcheck"
+          "$bindir/shellcheck" -s bash tools/drift-checks.sh
 
       - name: Drift checks (tools/drift-checks.sh)
         run: bash tools/drift-checks.sh

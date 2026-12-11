@@ -16,7 +16,7 @@ Otherwise, capture:
 - The optional `| shortname` segment
 - The one-line long description (everything after ` — `; may be empty)
 - The section heading the line lives under (`High` / `Medium` / `Low` / `Future Opportunities`) — this is the task's **Priority**
-- The optional `[!critical]` segment — the urgency flag (orthogonal to priority; legacy `## Critical` sections soft-migrate to `High` with the flag implicit, per `SPEC/task-line-segments.md`).
+- The optional `[!critical]` segment — the urgency flag (orthogonal to priority; legacy `## Critical` sections soft-migrate to `High` with the flag implicit, per `SPEC/plan-parser.md`).
 - The optional `[unattended]` marker (after `[model]`). **When present and no `--fast` / `--unattended` flag was passed**, set `fast-mode = true` and emit `⚡ --fast implied by the [unattended] row marker — same suppressions as --fast; the --unattended posture is not implied.` Then **Read `<root>SPEC/gate-postures.md` now** — Step 0's flag walk did not load it. The marker never sets `unattended-mode`; under an explicit `--unattended` it changes nothing. Contract: SPEC/gate-postures.md §"`--fast` operator override" → "Implied by the `[unattended]` row marker".
 
 The full grammar is `- [ ] **TASK-ID** [!critical] [model] [unattended] [handoff] | shortname — long description`, every segment but the ID optional (SPEC §"Task-line format"). `[handoff]` changes nothing on an attended run — capture nothing from it.

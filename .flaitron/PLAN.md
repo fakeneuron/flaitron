@@ -15,10 +15,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Medium
 
-- [ ] **CORE-EPIC-950** [heavy]🧠 | budget-ledger-diet — Cut the release-time budget ledger to its current rationale and clear the live NEAR CAP. Discovery supplied by audit-repo 2026-12-11. Surfaced by audit-repo 2026-12-11 (Theme: Release-time docs carry their own history inline)
-  - [x] **CORE-950.2** [moderate]🧩 [unattended] | open-epic-headroom — Completed 2026-12-11.
-  - [x] **CORE-950.3** [heavy]🧠 | context-budget-why-cells — Completed 2026-12-11.
-  - [ ] **CORE-950.N** [moderate]🧩 | budget-ledger-diet audit
+(none)
 
 ## Low
 
@@ -33,6 +30,10 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Completed
 
+- [x] **CORE-EPIC-950** [heavy]🧠 | budget-ledger-diet — Completed 2026-12-11.
+  - [x] **CORE-950.2** [moderate]🧩 [unattended] | open-epic-headroom — Completed 2026-12-11.
+  - [x] **CORE-950.3** [heavy]🧠 | context-budget-why-cells — Completed 2026-12-11.
+  - [x] **CORE-950.N** [moderate]🧩 | budget-ledger-diet audit — Completed 2026-12-11.
 - [x] **CORE-EPIC-949** [heavy]🧠 | gate-loop-hygiene — Completed 2026-12-11.
   - [x] **CORE-949.2** [light]🔧 | shellcheck-drift-checks — Completed 2026-12-11.
   - [x] **CORE-949.3** [heavy]🧠 | updater-suite-wall-time — Completed 2026-12-11.

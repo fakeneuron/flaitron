@@ -208,7 +208,7 @@ The Phase 2 deliverable is the filed child lines. Walk the Phase 2 checklist:
 
 Capture in Implementation Notes: the count of lines written, word-count per line, any change to the implementation-child count M from the filing-time estimate (the audit's `.N` suffix is unaffected — it never renumbers), any reconcile edits applied to existing entries (or "no downstream impact"), the candidacy result — rows proposed, confirmed, and cascaded (or "no candidates") — and each child whose `[model]` departs from its seed (or "uniform").
 
-**Fan-out fill (when M>1).** Read `<SKILL_DIR>/fan-out.md` (unless loaded) and populate `## 🌳 Fan-out` per its §"Fan-out fill (Step 7)".
+**Fan-out fill (when M>1 now or at Step 5).** Read `<SKILL_DIR>/fan-out.md` (unless loaded), apply its §"M shift between Step 5 and Step 7", and populate `## 🌳 Fan-out` per its §"Fan-out fill (Step 7)".
 
 Phase 2 flows continuously into the Step 8 markdown mental-pass and Step 9 closure ops without an intermediate gate; the next operator-gate cue is the 📦 ready-to-commit banner in Step 10.
 

@@ -20,7 +20,6 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 ## Low
 
 - [ ] **FE-157** [moderate]🧩 | viz-typescript-7 — Retry TypeScript 7 when typescript-eslint supports it, resolve any compiler migration errors, and run the full visualizer gate.
-- [ ] **CORE-952** [moderate]🧩 | open-epic-fanout-m-shift — In `claude/skills/ft-open-epic/fan-out.md`, handle M crossing 1 between Step 5 and Step 7: when M grew past 1, inject the `## 🌳 Fan-out` placeholder before filling it; when M fell to 1, remove the empty placeholder Step 8 forbids. Surfaced by the [[CORE-950.2]] review.
 - [ ] **CORE-951** [moderate]🧩 | audit-repo-audited-head — `/ft-audit-repo` hands back only the filing commit, so an adopter that keeps a register of audits cannot record which commit the audit actually read; a 2026-12-11 multi-repo audit found adopter runs it could not stamp for that reason. Record the audited HEAD SHA in the skill's closing summary and in any register row it proposes.
 
 ## Future Opportunities
@@ -29,6 +28,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Completed
 
+- [x] **CORE-952** [moderate]🧩 | open-epic-fanout-m-shift — Completed 2026-12-11.
 - [x] **CORE-933** [light]🔧 | epic-audit-drift-line-restore-read — Completed 2026-12-11.
 - [x] **CORE-EPIC-950** [heavy]🧠 | budget-ledger-diet — Completed 2026-12-11.
   - [x] **CORE-950.2** [moderate]🧩 [unattended] | open-epic-headroom — Completed 2026-12-11.

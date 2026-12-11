@@ -2,7 +2,7 @@
 procedure: ft-task
 source: claude/skills/ft-task/ templates/tasknote-template.md
 restates: SPEC.md
-last-verified: v8.3.0 · 2026-11-07
+last-verified: v8.7.0 · 2026-12-11
 ---
 
 # Procedure SOP — `ft-task`

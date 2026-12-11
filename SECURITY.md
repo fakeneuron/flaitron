@@ -189,8 +189,8 @@ same posture: `permissions: contents: read` and the same SHA-pinned checkout.
 
 The realistic compromise paths are (1) a mutable action tag silently
 moving to malicious code, (2) a workflow that grants the job more
-`GITHUB_TOKEN` scope than it needs, (3) a tampered gitleaks release
-tarball substituted for the real binary, and (4) a tampered `diff-cover`
+`GITHUB_TOKEN` scope than it needs, (3) a tampered gitleaks or shellcheck
+release tarball substituted for the real binary, and (4) a tampered `diff-cover`
 package, which the `coverage` job fetches from PyPI at run time (also on
 PR runs) and executes against the PR's tree. Exposure is low — the workflow
 uses `pull_request`, not `pull_request_target`, so fork runs get a
@@ -221,7 +221,8 @@ vulnerability.
   the release's own checksums file was swapped with it. The step runs in
   its own `secret-scan` job on a clean checkout, before any npm install or
   build, so no dependency code has run in that job and `node_modules` and
-  `dist` are not scanned.
+  `dist` are not scanned. The `drift` job's shellcheck tarball gets the
+  same check (`SHELLCHECK_SHA256`, the digest `install-test.yml` pins).
 - The `drift` job's `supply_chain` check holds every workflow step that
   fetches a `releases/download` URL to that shape: the same step must carry
   a literal 64-hex `*_SHA256` env and a `sha256sum -c`, so dropping a pin or

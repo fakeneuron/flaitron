@@ -14,7 +14,8 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 - [ ] **CORE-EPIC-949** [heavy]🧠 | gate-loop-hygiene — Lint the drift gate itself and bring the full local check loop under two minutes. Discovery supplied by audit-repo 2026-12-11. Surfaced by audit-repo 2026-12-11 (Theme: The guards now cost more to maintain than anything else)
   - [x] **CORE-949.2** [light]🔧 | shellcheck-drift-checks — Completed 2026-12-11.
   - [x] **CORE-949.3** [heavy]🧠 | updater-suite-wall-time — Completed 2026-12-11.
-  - [ ] **CORE-949.N** [moderate]🧩 | gate-loop-hygiene audit
+  - [ ] **CORE-949.4** [light]🔧 | shellcheck-pin-binding — Add a `shellcheck_pin` drift check, modeled on `coverage_pin`, that fails when `SHELLCHECK_VERSION` or `SHELLCHECK_SHA256` differ between `.github/workflows/ci.yml` and `install-test.yml`; seed a self-test case and name it in `docs/CONVENTIONS.md`. Surfaced by the [[CORE-949.N]] audit.
+  - [x] **CORE-949.N** [moderate]🧩 | gate-loop-hygiene audit — Completed 2026-12-11.
 
 ## Medium
 

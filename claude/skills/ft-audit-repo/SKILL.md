@@ -12,9 +12,10 @@ Principal-engineer first look at an unfamiliar repo: map before judging, synthes
 ## 1. Scope & ground rules (do this first, always)
 
 1. **Resolve scope** from `$ARGUMENTS`: `all`/empty → the whole repo; a path → that subtree (still map the whole repo briefly in §2 — the milestone plan needs whole-repo context — but sweep and synthesize only the subtree). If ambiguous, **stop and ask** via `AskUserQuestion`.
-2. **Run verification gates** — discover the project's own commands (`package.json` scripts, `Makefile`, `pyproject.toml`, CI config) and run lint / type-check / test. Missing or failing gates are not noise to route around: they are prime Milestone-0 material (§6).
-3. **Read-only on source, no exceptions.** The one write is the confirmed `.flaitron/PLAN.md` filing and its commit (§6). No source edits, no formatters, no fixes of any size. First contact carries **no trivial-fix carve-out** — a finding small enough to fix inline still lands in the plan, not the working tree.
-4. If anything's unclear, stop and ask. Don't guess intent.
+2. **Capture the audited HEAD** before the gates or any other read: `git rev-parse --short HEAD`, suffixed `-dirty` when `git status --porcelain` is non-empty (the tree then differs from that commit). This is `<audited-sha>` in the §6 Summary, the Discovery stamp, and the hand-off; the filing commit moves HEAD, so never re-read it later.
+3. **Run verification gates** — discover the project's own commands (`package.json` scripts, `Makefile`, `pyproject.toml`, CI config) and run lint / type-check / test. Missing or failing gates are not noise to route around: they are prime Milestone-0 material (§6).
+4. **Read-only on source, no exceptions.** The one write is the confirmed `.flaitron/PLAN.md` filing and its commit (§6). No source edits, no formatters, no fixes of any size. First contact carries **no trivial-fix carve-out** — a finding small enough to fix inline still lands in the plan, not the working tree.
+5. If anything's unclear, stop and ask. Don't guess intent.
 
 ## 2. Phase 1 — Repo Map (read before judging)
 
@@ -24,7 +25,7 @@ Build the map before forming any opinion. No findings in this phase — observat
 - **Stack** — languages, frameworks, key dependencies, toolchain, deploy target.
 - **Architecture sketch** — major modules, entry points, and data flow, as a short text sketch.
 - **Conventions** — naming, layout, test culture, error-handling idioms, and the project's own stated rules (`CLAUDE.md` / `AGENTS.md` / contributing docs).
-- **Vital signs** — repo size, test count, CI presence, recency of activity, and the gate results from §1 step 2.
+- **Vital signs** — repo size, test count, CI presence, recency of activity, and the gate results from §1 step 3.
 
 Present the map to the user. If purpose or architecture remains genuinely unclear after reading, resolve it via `AskUserQuestion` before judging anything.
 
@@ -61,7 +62,7 @@ Based on what the map revealed, recommend which `/ft-audit <domain>` runs deserv
 
 Present, in order:
 
-1. **Summary** — health score 1–10 with one-sentence justification + top 3 issues (by severity).
+1. **Summary** — `audited <audited-sha>` (§1 step 2), health score 1–10 with one-sentence justification + top 3 issues (by severity).
 2. **Themes** — the §4 synthesis.
 3. **Milestone-sequenced plan** — **Milestone 0 is the safety net**: whatever §1–§3 showed is needed to make change safe (verification gates, CI, test baseline, branch hygiene) before feature work. Subsequent milestones in dependency order. Each milestone maps to one `<AREA>-EPIC-<N>` with concrete implementation children. Present the proposed epic + child lines inline for review before anything is written — a child the candidacy paragraph below admits is shown with `[unattended]` already in place.
 4. **Recommended focused audits** — the §5 table.
@@ -73,7 +74,7 @@ Present, in order:
 
 **After** the user confirms, write the plan into `.flaitron/PLAN.md` using flaitron's task-line grammar:
 
-- One `- [ ] **<AREA>-EPIC-<N>**` parent per milestone, plus its implementation children and a closing `.N` audit placeholder. **Skip the `.1` Discovery child** — this run supplied the epic-level discovery; note it on the parent line (`Discovery supplied by audit-repo YYYY-MM-DD.`).
+- One `- [ ] **<AREA>-EPIC-<N>**` parent per milestone, plus its implementation children and a closing `.N` audit placeholder. **Skip the `.1` Discovery child** — this run supplied the epic-level discovery; note it on the parent line (`Discovery supplied by audit-repo YYYY-MM-DD at <audited-sha>.`).
 - **2-space indent every child and the `.N` placeholder under their parent** — same convention as `ft-open-epic` and `ft-refactor` (SPEC/epic.md §"Child placement invariant"). Never file a cohort flat.
 - Tag effort per line: `[heavy]🧠` (design, ambiguity, cross-module) / `[light]🔧` (mechanical, clear-diff); `[moderate]🧩` where it genuinely fits; `[frontier]💎` only on a `SPEC/model.md` §"When to choose `[frontier]`" trigger. Never `[xheavy]` — manual-only, never auto-filed here.
 - A child carrying a confirmed `[unattended]` candidate writes the token immediately after `[model]`; a child the user drops or reshapes loses it. Parents and `.N` placeholders never carry it.
@@ -93,7 +94,7 @@ git commit -m "chore: audit-repo file epics — <count> milestones"
 
 **Post-stage verification.** Recognized hunks: the epic parents, children, and `.N` placeholders, any replaced `(none)`, and the accumulated filings the pre-check recorded (their IDs go in the body line that section names). Anything else → `git restore --staged .flaitron/PLAN.md`, skip the commit, and say so as for `auto-commit = false`. `auto-commit = false` → skip with one line (`left uncommitted (PLAN.md or the index already carried other changes)`). Explicit pathspecs, the whole-index read, commit-never-push, and plain-text `committed <sha>` with no 🏁: `SPEC/plan-filing.md` §"Filing commits".
 
-A genuinely healthy repo can yield zero milestones — say so explicitly, keep the delegation recommendations, and skip the write and the commit.
+A genuinely healthy repo can yield zero milestones — say so explicitly, keep the delegation recommendations, and skip the write and the commit; hand off with `audited <audited-sha>`.
 
 ## 7. Hard rules
 
@@ -103,4 +104,4 @@ A genuinely healthy repo can yield zero milestones — say so explicitly, keep t
 - **Breadth here, depth there.** This skill never replaces a focused audit — it decides which ones are worth running.
 - **Don't repeat the gates.** If lint/tests already flagged it, count it once as gate output (and Milestone-0 evidence), not as enumerated findings.
 - **One epic per milestone**, children per work item — not one epic per finding.
-- **No final summary of what you just did.** The report + the committed `.flaitron/PLAN.md` diff *are* the deliverable — hand off with `committed <sha>` or the skip note.
+- **No final summary of what you just did.** The report + the committed `.flaitron/PLAN.md` diff *are* the deliverable — hand off with `audited <audited-sha> · committed <sha>`, or `audited <audited-sha>` plus the skip note.

@@ -1,7 +1,6 @@
 ---
 title: updater-suite-wall-time
-status: blocked
-park-reason: dependency — needs a quiet host (load ≤ 8 on 8 cores) to re-time 3 `just check` runs against the ≤120 s criterion, then tick or annotate it and close
+status: completed
 tags: [tooling, tests, performance]
 created: 2026-12-11
 due:
@@ -12,7 +11,7 @@ touches:
 
 # CORE-949.3 | updater-suite-wall-time
 
-[← PLAN.md](../PLAN.md) · ⏸ Blocked · 🔗 [[CORE-EPIC-949]]
+[← PLAN.md](../PLAN.md) · ✅ Completed · 🔗 [[CORE-EPIC-949]]
 
 ## 🎯 Goal
 
@@ -22,7 +21,7 @@ Cut `tools/update-adopters.test.mjs` wall time by removing its dominant fixture 
 
 - [x] Suite passes with no test dropped (126/126) — `node --test tools/update-adopters.test.mjs`
 - [x] No assertion changed: the test-file diff adds only the mirror repack and its comment — `git diff -U0 tools/update-adopters.test.mjs | grep -E '^[-+][^-+]' | grep -c assert` prints `0`
-- [ ] `just check` wall time ≤ 120 s — `time just check` (exit 0)
+- [x] `just check` wall time ≤ 120 s — `time just check` (exit 0)
 - [x] Syntax and drift checks clean — `node --check tools/update-adopters.test.mjs && bash tools/drift-checks.sh`
 
 ## 🧩 Subtasks
@@ -30,7 +29,7 @@ Cut `tools/update-adopters.test.mjs` wall time by removing its dominant fixture 
 - [x] Profile the baseline suite per group (TAP `duration_ms`)
 - [x] Profile one `makeAdopter`: clone vs checkout vs copy, before and after repacking the mirror
 - [x] Repack the shared mirror once in the root `before()` hook, with a comment naming why
-- [ ] Re-time the suite and `just check`; confirm 126/126
+- [x] Re-time the suite and `just check`; confirm 126/126
 
 ## 🔗 Related
 
@@ -91,7 +90,7 @@ Cut `tools/update-adopters.test.mjs` wall time by removing its dominant fixture 
 
 - [x] Ran lint/type-check on changed code
 
-- [ ] **Verification receipt** — each Acceptance verify command in Testing Notes as `command → exit code` (+ first failure line); changed code free of duplication, dead code, and stale docs (otherwise `N/A` with reason)
+- [x] **Verification receipt** — each Acceptance verify command in Testing Notes as `command → exit code` (+ first failure line); changed code free of duplication, dead code, and stale docs (otherwise `N/A` with reason)
 
 - [x] **External review** — a non-author context graded the diff against `## ✅ Acceptance`; findings recorded below (**blocker** → back to Phase 2; **note** → fixed or filed), or `N/A` with reason
 
@@ -107,19 +106,28 @@ Cut `tools/update-adopters.test.mjs` wall time by removing its dominant fixture 
   - `node --check tools/update-adopters.test.mjs && bash tools/drift-checks.sh` → exit 0 (drift checks ran inside each `just check`; the one NEAR CAP line is the existing `ft-open-epic/SKILL.md` advisory CORE-950.2 owns).
   - `time just check` → exit 0 each run, **122 / 101 / 129 s** (median 122 s) at load 9–21 on 8 cores. **Not met yet.** The prototype (same code, no comment) ran 74 s at load 10–13. The updater suite took 41–59 s against the 133 s baseline. The overrun is contention: `tools/drift-checks.test.mjs` swung 13.5–33.8 s across runs with no change to it.
 - **Parked** at the operator's choice (CORE-716.3 precedent): on resume, re-time 3 `just check` runs at load ≤ 8 and tick or annotate the ≤120 s criterion, then close.
+- **Resumed 2026-12-11 (load 2.0–6.2 on 8 cores), final receipt:**
+  - `time just check` → exit 0, **55 / 55 / 57 s**. Met (≤ 120 s).
+  - `node --test tools/update-adopters.test.mjs` (inside each run) → 126/126, `duration_ms` 28.5 / 28.1 / 28.6 s (baseline 133 s); `drift-checks.test.mjs` 51/51 at 11.8–12.4 s.
+  - `git diff -U0 75a51478~1 75a51478 -- tools/update-adopters.test.mjs | grep -E '^[-+][^-+]' | grep -c assert` → `0` (the change is committed in the park commit, so the check diffs that commit, not the working tree).
+  - `bash tools/drift-checks.sh` (inside each run) → exit 0, every pair `ok`.
 - **Structural quality:** no duplication or dead code; no public-surface growth (test file only); no doc cites the suite runtime (`grep` of `docs/ SPEC/ README.md CONTRIBUTING.md` for `142 s` / wall-time terms → none).
 - **External review:** `N/A` — the diff is one `git repack` call plus a comment, too small to grade. Its one risk, a repack reaching `FLAITRON_REPO`, is ruled out by the call's explicit `join(mirrorDir, 'core')` path and guarded by the existing `after()` source-refs assertion.
 
 ## 🚀 Phase 4: Closure
 
-- [ ] **Doc-drift sweep** — per `.flaitron/tasknote/README.md` §"AI-referenced docs" entry: "no change" or the update
+- [x] **Doc-drift sweep** — per `.flaitron/tasknote/README.md` §"AI-referenced docs" entry: "no change" or the update
 
-- [ ] Closed — Acceptance ticked or annotated (`N/A` / not met + reason), YAML `status: completed`, PLAN.md line → `Completed YYYY-MM-DD.` stub (standalone → top of `## Completed`; epic child → stays nested under its parent); a section this move leaves empty gets its `(none)` back (see `SPEC/plan-filing.md` §"Empty-section placeholder" if unclear), then tasknote moved to `.flaitron/tasknote/archive/<area>/`
+- [x] Closed — Acceptance ticked or annotated (`N/A` / not met + reason), YAML `status: completed`, PLAN.md line → `Completed YYYY-MM-DD.` stub (standalone → top of `## Completed`; epic child → stays nested under its parent); a section this move leaves empty gets its `(none)` back (see `SPEC/plan-filing.md` §"Empty-section placeholder" if unclear), then tasknote moved to `.flaitron/tasknote/archive/<area>/`
 
-- [ ] **Evidence-based recap** drafted — changed files, verification results, refactors, doc verdict, `touches:` reconciliation (`git diff --name-only` vs declared), maintainability effect
+- [x] **Evidence-based recap** drafted — changed files, verification results, refactors, doc verdict, `touches:` reconciliation (`git diff --name-only` vs declared), maintainability effect
 
-- [ ] **Learnings** — anything the always-loaded layer (AGENTS.md / README §AI-referenced docs) should carry? `N/A` or the line
+- [x] **Learnings** — anything the always-loaded layer (AGENTS.md / README §AI-referenced docs) should carry? `N/A` or the line
 
 **Final Summary:**
 
-**Archived:** YYYY-MM-DD
+- **Doc-drift sweep:** no change. `grep` of `docs/ SPEC/ README.md CONTRIBUTING.md AGENTS.md justfile` for runtime claims (`142 s`, `133 s`, `2 min`, `two minutes`, `wall time`) → no hits.
+- **Recap:** one file changed, `tools/update-adopters.test.mjs`: a `git repack -a -d -q` of the temp mirror in the root `before()`, plus a 3-line comment (landed in park commit `75a51478`). Updater suite 133 → ~28 s, `just check` 55–57 s on a quiet host (122 s median under load 9–21). 126/126, no assertion changed. No refactors. `touches:` reconciliation: declared `tools/update-adopters.test.mjs` = changed `tools/update-adopters.test.mjs`. Maintainability: neutral. One line, guarded by the existing `after()` source-refs assertion.
+- **Learnings:** N/A. The why (a `--no-hardlinks` clone copies the source's loose objects file by file) lives in the code comment where the next editor meets it, and nothing in the always-loaded layer needs it.
+
+**Archived:** 2026-12-11

@@ -1,6 +1,6 @@
 # Loop tasks
 
-> Lazy-loaded SPEC module. Loaded by `/ft-task --loop` at its Step 0 (and by a resume of a tasknote carrying `loop: true`), and consulted whenever a task is run under an iteration loop. See `SPEC.md` for the always-loaded core spec.
+> Lazy-loaded SPEC module. Loaded by `/ft-task --loop` at its Step 0 — a parked loop tasknote resumes under the same flag (`/ft-task <ID> --loop`), since no runner reads its `loop: true` key — and consulted whenever a task is run under an iteration loop. See `SPEC.md` for the always-loaded core spec.
 
 A **loop task** is a normal tasknote run under an iteration loop: the
 assistant repeats Phase 2 → Phase 3 (execute → verify) against a fixed
@@ -141,7 +141,7 @@ legacy and non-loop tasknotes omit them, and tools ignore them when absent.
 
 | Key | Value | Meaning |
 |---|---|---|
-| `loop:` | `true` \| `false` | Marks the tasknote as a loop task; the content trigger that loads this module |
+| `loop:` | `true` \| `false` | Marks the tasknote as a loop task — a record, not a trigger: resume it with `--loop` |
 | `loop-max:` | integer | Hard iteration ceiling (the budget above) |
 | `loop-last-run:` | `YYYY-MM-DD` | Date of the most recent cycle — staleness signal for heartbeats (a long-stale `loop-last-run` means the loop stopped being re-invoked) |
 

@@ -23,7 +23,7 @@ If neither matches, bail.
 
 Paths this skill uses:
 - SPEC: `<root>SPEC.md` (always loaded core)
-- SPEC_DIR (lazy modules `epic.md` · `starter.md` · `blocked.md` · `model.md` · `loop.md` · `versioning.md` · `gate-postures.md` · `post-closure.md`): `<root>SPEC/`
+- SPEC_DIR (lazy modules `epic.md` · `starter.md` · `blocked.md` · `model.md` · `loop.md` · `gate-postures.md` · `post-closure.md`): `<root>SPEC/`
 - SKILL_DIR (`preamble.md` — **every-run**; lazy fragments `step-0-flags.md` · `step-1.5-model-edge.md` · `unattended-mode.md` (shared, also loaded by `/ft-close-epic`) · `step-3a-promote-starter.md` · `step-3c-resume-blocked.md` · `step-4-debug-mode.md` · `step-5-loop-mode.md` · `micro-mode.md`): `<root>claude/skills/ft-task/`
 - Template: `<root>templates/tasknote-template.md` (`--micro`: `<root>templates/tasknote-micro-template.md`)
 - PLAN: `.flaitron/PLAN.md`, tasknote dir: `.flaitron/tasknote/` (always)

@@ -1,6 +1,6 @@
 # Model field
 
-> Lazy-loaded SPEC module. Loaded by the Step 1.5 model gate of `/ft-task`, only on the gate's edge cases (a category tag the active model is under-tier for, a concrete tag that mismatches the active model, or a PLAN line lacking a `[model]` segment). Consulted, not force-Read, by the filing and choosing skills (`/ft-file-task`, `/ft-open-epic`, `/ft-audit`, `/ft-audit-repo`, `/ft-refactor`, `/ft-import-task`, `/ft-seed-unattended`) when they pick a `[model]` token. See `SPEC.md` for the always-loaded core spec.
+> Lazy-loaded SPEC module. Loaded by the Step 1.5 model gate of `/ft-task`, only on the gate's edge cases (a category tag the active model is under-tier for, a concrete tag that mismatches the active model, or a PLAN line lacking a `[model]` segment). `/ft-open-epic`'s Step 4.5 `.1` gate matches by the same ladder but blocks where `/ft-task` advises (§"Category-vs-concrete matching"). Consulted, not force-Read, by the filing and choosing skills (`/ft-file-task`, `/ft-open-epic`, `/ft-audit`, `/ft-audit-repo`, `/ft-refactor`, `/ft-import-task`, `/ft-seed-unattended`) when they pick a `[model]` token. See `SPEC.md` for the always-loaded core spec.
 
 The model assignment lives on the PLAN.md task line — the `[model]` segment
 of §"Task-line format". PLAN.md is the source of truth. The token is a short
@@ -133,6 +133,8 @@ The match compares the active model's tier against the tag's tier:
 | active **heavier** than tag (`[light]` on a heavy- or moderate-tier model) | proceed — overkill is harmless, no flag |
 | active **lighter** than tag (`[heavy]` on a lower-tier model, e.g. `grok`; `[frontier]` on `opus`) | ⚠️ inline advisory note, then proceed — operator decides whether to escalate; **not** a block |
 | tag is `[xheavy]` (any active model) | **always** the ⚠️ inline advisory — no roster model bands at `xheavy` by default, so the tag is above every active tier; note-then-proceed, expected rather than exceptional (see "The `xheavy` rung is manual-only" above) |
+
+The table is `/ft-task`'s gate. `/ft-open-epic` Step 4.5 reads the same ladder for the `.1` it just filed, but **stops** on the two lighter-than-tag rows and offers stop-and-switch or proceed: Step 2 chose that `.1` tag by rule, not the operator (`claude/skills/ft-open-epic/step-4.5-model-gate.md`).
 
 ## Effort axis (orthogonal to model choice)
 

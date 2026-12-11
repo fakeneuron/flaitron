@@ -1,6 +1,6 @@
 # Versioning
 
-> Lazy-loaded SPEC module. Loaded by `/ft-task` only for explicit version-bump tasks. See `SPEC.md` for the always-loaded core spec.
+> Reference SPEC module — no runner step Reads it. Consulted, not force-Read, for a version-bump task or a bump-tier question. See `SPEC.md` for the always-loaded core spec.
 
 flaitron uses semver tags. Each tagged release is consumable by adopting
 projects via submodule checkout.

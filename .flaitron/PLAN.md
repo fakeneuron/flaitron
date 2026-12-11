@@ -15,7 +15,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Medium
 
-(none)
+- [ ] **CORE-963** [moderate]🧩 | next-move-skip-blocked — `SPEC/post-closure.md` step 2's candidate check drops a row whose `.flaitron/tasknote/<ID>.md` is `status: blocked`, so a parked task stops surfacing as a next move, and the 📭 PLAN-exhausted form fires when only blocked rows remain. Surfaced parking FE-157 (2026-12-11).
 
 ## Low
 

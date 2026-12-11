@@ -76,7 +76,8 @@ the blurb *is* the Goal, spoken instead of filed.
 **Non-cue glyphs.** A small residual sits outside all three layers — ⚡
 (`--fast` active), 🔬 (`--debug` active), 🪶 (`--micro` active), 🧭 (deep
 pre-pass), 🌳 (worktree / `## 🌳 Fan-out` heading), 🔁 (`## 🔁 Iterations` log), 🔄 (`## 🔄 Handoff`),
-📌 (sidequest), 📋 (spec template), ⚠️ (inline advisory). These are
+📌 (sidequest), 📋 (spec template), ⚠️ (inline advisory), ⛔ (skill/pin-mismatch
+stop). These are
 **legitimate and bounded**: each is scoped to one skill or template, none
 collides with a cue, and none carries operator-gate meaning. They are not
 governed by this table and do not need to be. Adding to this residual is a
@@ -105,9 +106,11 @@ of the fresh-scaffold / starter-promotion / blocked-resume branch, so no path
 carries its own variant. A path holding state the blurb could not know — the
 `park-reason:` a resume clears, a goal loop's `loop-max` budget — states it as
 ordinary prose when it reads it; that is not a second blurb.
-`/ft-open-epic` and `/ft-close-epic` are out of scope deliberately: the
-test is whether the invocation could arrive cold with nothing but an ID, and
-both run with the scoping conversation still live.
+`/ft-open-epic` and `/ft-close-epic` are out of scope deliberately, and the
+scope stays the ID-invoked `/ft-task` runner: only `/ft-open-epic`'s new-epic
+form still runs with the scoping conversation live, while its ID forms (a
+starter, a `.1` resume) and `/ft-close-epic` can arrive cold with nothing but
+an ID, yet sit outside the blurb all the same.
 
 **Bounds — not a cue and not a gate.** It bears no obligation, accepts no
 reply, and blocks nothing; the runner emits it and continues in the same turn.

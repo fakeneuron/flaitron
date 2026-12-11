@@ -137,6 +137,27 @@ Contract: [`SPEC/plan-filing.md`](../SPEC/plan-filing.md)
 - [x] **CORE-913** [moderate] | seed-grouped-stays — Completed 2026-11-17.
 - [x] **CORE-914** [heavy] | fleet-clean-line — Completed 2026-11-17.
 - [x] **CORE-912** [moderate]🧩 | release v8.5.0 — Completed 2026-11-14.
+- [x] **CORE-940** [light] | reconciled-pin-source-rule — Completed 2026-11-24.
+- [x] **CORE-939** [light] | ft-update-fence-close-prose — Completed 2026-11-24.
+- [x] **CORE-EPIC-920** [heavy]🧠 | near-cap-trims-2 — Completed 2026-11-24.
+  - [x] **CORE-920.2** [heavy]🧠 | headroom-spec-modules — Completed 2026-11-24.
+  - [x] **CORE-920.3** [heavy]🧠 | headroom-runner-bodies — Completed 2026-11-24.
+  - [x] **CORE-920.4** [heavy]🧠 | headroom-release-skill — Completed 2026-11-24.
+  - [x] **CORE-920.N** [heavy]🧠 | near-cap-trims-2 audit — Completed 2026-11-24.
+- [x] **CORE-EPIC-919** [moderate]🧩 | derived-figures — Completed 2026-11-24.
+  - [x] **CORE-919.2** [light]🔧 [unattended] | overlay-figures-to-commands — Completed 2026-11-24.
+  - [x] **CORE-919.3** [heavy]🧠 | reconciled-pin-guard — Completed 2026-11-24.
+  - [x] **CORE-919.4** [light]🔧 | overlay-markdown-counts — Completed 2026-11-24.
+  - [x] **CORE-919.N** [moderate]🧩 | derived-figures audit — Completed 2026-11-24.
+- [x] **CORE-938** [light] | paste-block-heading-anchor — Completed 2026-11-24.
+- [x] **CORE-937** [light] | paste-block-opener-strict — Completed 2026-11-24.
+- [x] **CORE-930** [light] | paste-block-fence-crlf — Completed 2026-11-24.
+- [x] **CORE-934** [light] | fixed-drift-labels — Completed 2026-11-24.
+- [x] **CORE-925** [light]🔧 | just-wire — Completed 2026-11-24.
+- [x] **CORE-929** [light]🔧 | roster-pin-check-docs — Completed 2026-11-24.
+- [x] **CORE-928** [light]🔧 | conventions-check-roster — Added `plan_placeholder` to the "no source rule nor catalogue entry" list in `docs/CONVENTIONS.md` and made it seven; no tasknote. Completed 2026-11-24.
+- [x] **CORE-936** [light] | roster-covers-modules — Completed 2026-11-24.
+- [x] **CORE-932** [light] | check-updater-modules — Completed 2026-11-24.
 
 ## Completed 2026-10
 

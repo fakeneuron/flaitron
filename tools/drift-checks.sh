@@ -21,10 +21,11 @@
 # sidequest_orphan (CORE-742.2), plan_placeholder (CORE-918.3), handoff_rows
 # (CORE-866), installer_anchors (CORE-868.2), supply_chain (CORE-904) and
 # updater_roster (CORE-936) have neither a source rule nor a catalogue entry.
-# snippet_roster_parity and coverage_pin (CORE-924) and reconciled_pin
-# (CORE-919.3) automate a rule stated elsewhere — the snippet roster's §7.1
-# installed-surface check, the "bump both together" comments in justfile and
-# ci.yml, and /ft-release Step 5's overlay-pin bump.
+# snippet_roster_parity and coverage_pin (CORE-924), reconciled_pin
+# (CORE-919.3) and shellcheck_pin (CORE-949.4) automate a rule stated
+# elsewhere — the snippet roster's §7.1 installed-surface check, the "bump
+# both together" comments in justfile, ci.yml and install-test.yml, and
+# /ft-release Step 5's overlay-pin bump.
 #
 # Shape rules — the dispatcher below reads them:
 # - One check per top-level function, `name() {` and its closing `}` each at
@@ -1334,6 +1335,29 @@ for pair in "diff-cover|$jv|$cv" "coverage-min|$jm|$cm"; do
   [ "$a" = "$b" ] || { echo "PIN DRIFT  $what  justfile $a vs ci.yml $b"; bad=1; }
 done
 [ "$n" -gt 0 ] || { echo "VACUOUS coverage_pin  no pin compared"; exit 1; }
+[ -z "$bad" ] || exit 1
+}
+
+# Shellcheck pin — ci.yml `drift` job ↔ install-test.yml `shellcheck` job
+shellcheck_pin() {
+# CORE-949.4. Both workflows fetch shellcheck under the same version and
+# tarball digest, and install-test.yml's comment says "bump both together"
+# with nothing comparing them (CORE-949.2 added the second). Each read takes
+# the sorted-unique set of that file's values, so a pin split inside one
+# file differs from the other file's single value instead of the first match
+# winning; plain sed, as coverage_pin reads without a YAML parser.
+bad=
+n=0
+for var in SHELLCHECK_VERSION SHELLCHECK_SHA256; do
+  a=$(sed -nE "s/^[[:space:]]*$var: '([^']+)'.*/\1/p" .github/workflows/ci.yml | sort -u | paste -sd, -)
+  b=$(sed -nE "s/^[[:space:]]*$var: '([^']+)'.*/\1/p" .github/workflows/install-test.yml | sort -u | paste -sd, -)
+  if [ -z "$a" ] || [ -z "$b" ]; then
+    echo "VACUOUS shellcheck_pin  $var not read as a single-quoted value (ci.yml '$a', install-test.yml '$b')"; exit 1
+  fi
+  n=$((n+1))
+  [ "$a" = "$b" ] || { echo "PIN DRIFT  $var  ci.yml $a vs install-test.yml $b"; bad=1; }
+done
+[ "$n" -gt 0 ] || { echo "VACUOUS shellcheck_pin  no pin compared"; exit 1; }
 [ -z "$bad" ] || exit 1
 }
 

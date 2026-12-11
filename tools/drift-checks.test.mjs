@@ -343,6 +343,16 @@ const CASES = {
       /^PIN DRIFT {2}coverage-min {2}justfile [0-9]+ vs ci\.yml 999$/m,
     ],
   },
+  shellcheck_pin: {
+    // Moves install-test.yml's pin and digest without ci.yml, whatever they read.
+    seed: () => edit('.github/workflows/install-test.yml', (s) => s
+      .replace(/SHELLCHECK_VERSION: '[^']+'/, "SHELLCHECK_VERSION: '0.0.0-zz'")
+      .replace(/SHELLCHECK_SHA256: '[^']+'/, "SHELLCHECK_SHA256: 'zz'")),
+    finding: [
+      /^PIN DRIFT {2}SHELLCHECK_VERSION {2}ci\.yml \S+ vs install-test\.yml 0\.0\.0-zz$/m,
+      /^PIN DRIFT {2}SHELLCHECK_SHA256 {2}ci\.yml \S+ vs install-test\.yml zz$/m,
+    ],
+  },
   reconciled_pin: {
     // A cut bumps SPEC.md and leaves the overlay pin behind.
     seed: () => edit('SPEC.md', (s) => s.replace(/^\*\*Version:\*\* v[0-9.]+$/m, '**Version:** v999.0.0')),

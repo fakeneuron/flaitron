@@ -36,7 +36,8 @@ jobs:
   # floats, and a new image's shellcheck changes its findings (natabula
   # STACK-TENDENCIES §"Runner image", NAT-458; hash pin NAT-461).
   # SHELLCHECK_SHA256 is the linux x86_64 tarball's GitHub digest (shellcheck
-  # publishes no checksums file); bump both together.
+  # publishes no checksums file); bump both together, with ci.yml's `drift`
+  # job pin (the `shellcheck_pin` drift check fails CI when they differ).
   shellcheck:
     runs-on: ubuntu-latest
     timeout-minutes: 15

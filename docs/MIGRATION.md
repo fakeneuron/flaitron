@@ -5,7 +5,7 @@ This is the procedural guide for putting flaitron into a project. For the "why,"
 There are two starting points:
 
 - **Section 1 — Fresh adoption.** The project has no prior workflow tooling, or its workflow is informal enough to discard.
-- **Section 2 — Migrating from a prior workflow system.** The project already has a `plan.json`, helper scripts, a `WORKFLOW.md`, or another structured workflow. Do Section 1 first, then continue into Section 2.
+- **Section 2 — Migrating from a prior workflow system.** The project already has a `plan.json`, helper scripts, a `WORKFLOW.md`, or another structured workflow. Walk §3.1's pre-flight collision check and §3.2's legacy freeze first, then Section 1, then continue into Section 2.
 
 Both paths assume the project has its own git repo — the project can live anywhere on your local machine. (The `/ft-adopt` Quick path in §1.0 additionally checks for `AGENTS.md` or `CLAUDE.md` as a project-validity heuristic; the manual §1.1–1.7 path does not require it.)
 
@@ -13,7 +13,7 @@ Both paths assume the project has its own git repo — the project can live anyw
 
 ### 1.0 Quick path: `/ft-adopt`
 
-**Fastest: the one-line installer.** From the project root, run the README §"Quickstart" one-liner (`curl -fsSL https://raw.githubusercontent.com/fakeneuron/flaitron/<tag>/install.sh | sh`). It does §1.1's submodule add (at a verified release tag, without the sparse-checkout step) and §1.2's links for every detected agent. It also does the once-per-machine clone and the global `ft-adopt` link below, so you can then run `/ft-adopt`, which continues from there (its Step 0 installer exception). Anything it had to move aside lands in `.flaitron/backup/`; add that path to `.gitignore` (`/ft-adopt` does this when the directory exists). It commits nothing, and it refuses a project that already has `.flaitron/PLAN.md` — bump those with `/ft-update`.
+**Fastest: the one-line installer.** From the project root, run the README §"Quickstart" one-liner (`curl -fsSL https://raw.githubusercontent.com/fakeneuron/flaitron/<tag>/install.sh | sh`). It does §1.1's submodule add (at a verified release tag, without the sparse-checkout step) and §1.2's links for every detected agent. It also does the once-per-machine clone and the global `ft-adopt` link below, so you can then run `/ft-adopt`, which continues from there (its Step 0 installer exception). Anything it had to move aside lands in `.flaitron/backup/`; add that path to `.gitignore` (`/ft-adopt` does this when the directory exists). A global `ft-adopt` it had to replace is backed up outside the project, in `~/.local/state/flaitron/backup/`. It commits nothing, and it refuses a project that already has `.flaitron/PLAN.md` — bump those with `/ft-update`.
 
 If you have flaitron's `/ft-adopt` skill installed globally (one-time setup below), the manual steps in §1.1–1.7 are wrapped in a single command:
 
@@ -67,7 +67,7 @@ git -C .flaitron/core sparse-checkout set --no-cone '/*' '!/.flaitron/'   # drop
 
 The `checkout` step is what pins the project to a specific flaitron version. Without it, the submodule tracks `main` and updates would be undeliberate.
 
-**The `sparse-checkout` step leaves the submodule's dogfood archive out of your working tree.** The submodule brings flaitron's own plan and tasknote archive at `.flaitron/core/.flaitron/`. That is roughly 17 MB across ~1,300 files, most of the checkout by bytes, and it grows with every flaitron release. It is flaitron's proof of use, not your project's context: a grep, an `@`-file pick, or an index that walks it returns flaitron's history where you wanted yours. Sparse-checkout cuts the working tree from ~20.7 MB to ~3.2 MB. Every file an adopter runs (`SPEC.md`, `SPEC/`, `claude/`, `codex/`, `templates/`, …) stays. It needs git 2.35 or newer, the first release whose `sparse-checkout` docs list `set --no-cone`. On older git, skip it; the fallback below covers the path. Skip it too if `.flaitron/core` is a symlink to a local flaitron checkout ([SECURITY.md](../SECURITY.md)'s local-dev link, `test -L .flaitron/core`): the line would trim that checkout's own `.flaitron/` (PLAN and tasknote archive vanish from its working tree; `git -C <checkout> sparse-checkout disable` restores them). Git's docs mark non-cone mode deprecated but state no current plan to remove it, and cone mode cannot say "everything except one directory." The command is idempotent, survives later tag checkouts, and leaves `git status` clean. Two limits:
+**The `sparse-checkout` step leaves the submodule's dogfood archive out of your working tree.** The submodule brings flaitron's own plan and tasknote archive at `.flaitron/core/.flaitron/`. That is roughly 17.5 MB across ~1,400 files (measured at v8.7.0), most of the checkout by bytes, and it grows with every flaitron release. It is flaitron's proof of use, not your project's context: a grep, an `@`-file pick, or an index that walks it returns flaitron's history where you wanted yours. Sparse-checkout cuts the working tree from ~20.8 MB to ~3.3 MB at that tag. Every file an adopter runs (`SPEC.md`, `SPEC/`, `claude/`, `codex/`, `templates/`, …) stays. It needs git 2.35 or newer, the first release whose `sparse-checkout` docs list `set --no-cone`. On older git, skip it; the fallback below covers the path. Skip it too if `.flaitron/core` is a symlink to a local flaitron checkout ([SECURITY.md](../SECURITY.md)'s local-dev link, `test -L .flaitron/core`): the line would trim that checkout's own `.flaitron/` (PLAN and tasknote archive vanish from its working tree; `git -C <checkout> sparse-checkout disable` restores them). Git's docs mark non-cone mode deprecated but state no current plan to remove it, and cone mode cannot say "everything except one directory." The command is idempotent, survives later tag checkouts, and leaves `git status` clean. Two limits:
 
 - The sparse config lives in the submodule's git dir, not in anything you commit. A fresh `git clone --recurse-submodules` of your project comes back with the full tree. `/ft-update` re-applies it on every run, before its version check (§"Pinning and bumping"). The fleet updater does not. You can also re-run the line above by hand.
 - Objects are unchanged: the submodule's history still sits in `.git/modules/.flaitron/core`. Sparse-checkout trims the files tools walk, not the clone size.
@@ -331,11 +331,9 @@ If any skill doesn't appear, the symlinks are likely wrong — check that each `
 
 ## 2 — Migrating from a prior workflow system
 
-If the project has its own workflow tooling, do **Section 1 first** — flaitron lives alongside the legacy system until conversion is done. Then work through this section.
+If the project has its own workflow tooling, walk **§3.1 Pre-flight collision check** and **§3.2's freeze** first — they apply identically to this heavy path. §3.1's collisions bite §1.2 and §1.5, and the freeze moves the root `PLAN.md` / `plan.json` / `WORKFLOW.md` that `/ft-adopt` (§1.0) stops on; the frozen copy stays readable for §2.1's conversion. Then do **Section 1** — flaitron lives alongside the legacy system until conversion is done — and work through this section.
 
 §2 lifts the **full** plan (closed + active) into flaitron shape, preserving task IDs so archived tasknotes stay addressable. If you'd rather freeze the archive as read-only legacy and only lift the active queue, jump to **[Section 3](#3--lightweight-migration-current-tasks-only)** — much shorter playbook.
-
-Walk **§3.1 Pre-flight collision check** before any `git mv` — the collision risks apply identically to this heavy path.
 
 ### 2.1 Convert `plan.json` (or equivalent) to `PLAN.md`
 
@@ -348,7 +346,7 @@ The differentiator vs §3: full conversion, not just the active queue. Convert b
 
 ### 2.2–2.6 Follow §3.5–§3.9
 
-The remaining steps (reconcile in-flight tasknotes · retire helpers · replace workflow docs · create `AGENTS.md` from the paste-block · commit) are identical to §3's playbook. Apply §3.5 to **all** in-flight tasknotes (not just the active queue), then §3.6–§3.9 as written.
+The remaining steps (reconcile in-flight tasknotes · retire helpers · replace workflow docs · confirm the `AGENTS.md` paste-block · commit) are identical to §3's playbook. Apply §3.5 to **all** in-flight tasknotes (not just the active queue), then §3.6–§3.9 as written.
 
 ---
 
@@ -356,17 +354,17 @@ The remaining steps (reconcile in-flight tasknotes · retire helpers · replace 
 
 Most real-world adoptions don't want to lift the full archive. The legacy plan might be hundreds of closed entries, narrative-heavy, and irrelevant to day-to-day work going forward. This section is the **active-queue-only** playbook: freeze legacy as a read-only reference, lift only the open tasks into flaitron, and don't try to preserve historical link integrity.
 
-Do **Section 1 first** — flaitron lives alongside legacy until you finish the steps below.
+Walk **§3.1** and **§3.2** first — the freeze moves the root `PLAN.md` / `plan.json` / `WORKFLOW.md` that `/ft-adopt` (§1.0) stops on — then do **Section 1** — flaitron lives alongside legacy until you finish the remaining steps below.
 
 **Tradeoffs vs §2.** §2 preserves task IDs exactly so archived tasknotes stay addressable. §3 sacrifices that link integrity in exchange for a much smaller migration: closed entries stay frozen in legacy form, only the active queue moves. Pick §3 when the archive is large enough that converting it is its own multi-day project, or when the legacy plan format (narrative paragraphs, JSON, custom schema) is too far from flaitron's shape to translate cleanly.
 
 ### 3.1 Pre-flight collision check
 
-Before any `git mv` or new files, walk this checklist — each item below tripped early adopter migrations. Unresolved items make §3.2's freeze partially fail or silently overwrite legacy files. The list is the generic core; project-specific tells (credentials, runtime gates, project-local skills, orphan dirs) belong in the adopter's migration tasknote, not here.
+Before Section 1 and before any `git mv` or new files, walk this checklist — each item below tripped early adopter migrations. Unresolved items make §3.2's freeze partially fail or silently overwrite legacy files. The list is the generic core; project-specific tells (credentials, runtime gates, project-local skills, orphan dirs) belong in the adopter's migration tasknote, not here. Section 1 has not run yet, so there is no `.flaitron/PLAN.md` to file that tasknote in: keep §3.1's decisions and hit list in the legacy-shape migration tasknote, or in a working note you carry into the flaitron tasknote §3.9 files after Section 1.
 
 - **Working tree clean.** `git status` shows no uncommitted changes — bail and resolve before proceeding. Migration is a multi-commit shape; mixing in unrelated WIP makes the diff unreadable.
 - **Gitignore audit.** Confirm any project-specific transient paths (e.g. `__pycache__/`, `.coverage`, `node_modules/`, `.env*`, large local DB files) are already ignored. If any aren't, fix `.gitignore` and commit BEFORE staging migration files — `git add .flaitron/...` could otherwise leak compiled artifacts or secrets.
-- **Collision: project-local `/ft-task` command or skill.** A pre-existing `.claude/skills/ft-task/` (an artifact of any pre-flaitron internal `/ft-task`) will fail §1.2's symlink step (target exists); a pre-existing `.claude/commands/ft-task.md` is silently shadowed by the wired skill, since a same-name skill wins. Back up or remove either first: `git mv .claude/skills/ft-task .claude/skills/_legacy-task` (or `git rm` if the legacy skill has no salvageable content).
+- **Collision: project-local `/ft-task` command or skill.** A pre-existing `.claude/skills/ft-task/` (an artifact of any pre-flaitron internal `/ft-task`) will fail §1.2's symlink step (target exists); a pre-existing `.claude/commands/ft-task.md` makes `/ft-adopt` (§1.0) stop as if flaitron were already adopted, and on the manual path it is shadowed by the wired skill, since a same-name skill wins. Back up or remove either first: `git mv .claude/skills/ft-task .claude/skills/_legacy-task` / `git mv .claude/commands/ft-task.md .claude/commands/_legacy-task.md` (or `git rm` if the legacy file has no salvageable content).
 - **Collision: `.flaitron/tasknote/README.md`.** §1.5's `cp .flaitron/core/templates/tasknote-README.md .flaitron/tasknote/README.md` would silently overwrite a pre-existing legacy README. Either run §3.2's `git mv .flaitron/tasknote .flaitron/legacy-tasknote` first so the path is freed naturally, or move the legacy README upfront (`git mv .flaitron/tasknote/README.md .flaitron/legacy-plan/<old-name>.md`). **This is the gap that motivated [[CORE-044]]'s `/ft-adopt` legacy detection** — the bail check protects fresh adoption; this checklist protects migration.
 - **Collision: `.flaitron/tasknote/tasknote-template.md`.** Pre-existing project-local template, redundant once flaitron's template lives at `.flaitron/core/templates/tasknote-template.md`. Either it moves with the directory rename in §3.2, or it requires explicit `git rm` after wiring — decide upfront.
 - **Active migration-tasknote disposition.** This very tasknote (the `CORE-XXX` driving the migration) IS the migration. Decide UPFRONT: stay in legacy-shape and self-close to the legacy archive as the final commit (cleanest — minimizes mid-migration churn) OR rewrap into flaitron's spec-on-top + log-below shape mid-migration (more work, more risk). Default: stay legacy. Same call applies to any sibling in-flight tasknotes per §3.5.
@@ -457,16 +455,16 @@ For each currently-open tasknote (a small universe under §3):
 
 Helper scripts (`create_tasknote.py`, `archive_tasknote.py`, `validate_plan.py`) and project-side workflow docs (`WORKFLOW.md`, `TASKNOTE_QUICK_REFERENCE.md`) go away — the flaitron submodule + paste-block in `AGENTS.md` cover their job. If a doc holds project-specific notes worth keeping, shrink it to those parts and add a top-of-file pointer: *"Workflow contract: see `.flaitron/core/SPEC.md`."* If a script does something flaitron doesn't cover (project-specific lint, custom CI), keep it as a project-side helper — not part of the workflow system.
 
-### 3.7 Create `AGENTS.md` from the paste-block
+### 3.7 Confirm the `AGENTS.md` paste-block
 
-Create `AGENTS.md` and paste the flaitron block from §1.3, then run §1.3's loading check — a migrated project is the likeliest place to find an agent that was only ever reading the legacy file. If a legacy workflow block lived inside `CLAUDE.md` (or another assistant-specific memory file) under the prior system, remove it — flaitron's contract now lives in `AGENTS.md` and is read by Claude Code, Codex, Amp, Aider, and Grok. Removing that block may leave `CLAUDE.md` empty; if so, deleting it and running §1.3's `ln -s AGENTS.md CLAUDE.md` is cleaner than keeping a stub. Project-specific instructions (architecture notes, non-negotiables, quick commands) stay in whatever file they already live in — they're orthogonal to flaitron.
+Section 1 already pasted the flaitron block into `AGENTS.md` (§1.3) — confirm it is there once and not twice, then re-run §1.3's loading check — a migrated project is the likeliest place to find an agent that was only ever reading the legacy file. If a legacy workflow block lived inside `CLAUDE.md` (or another assistant-specific memory file) under the prior system, remove it — flaitron's contract now lives in `AGENTS.md` and is read by Claude Code, Codex, Amp, Aider, and Grok. Removing that block may leave `CLAUDE.md` empty; if so, deleting it and running §1.3's `ln -s AGENTS.md CLAUDE.md` is cleaner than keeping a stub. Project-specific instructions (architecture notes, non-negotiables, quick commands) stay in whatever file they already live in — they're orthogonal to flaitron.
 
 ### 3.8 Post-migration cleanup
 
 After §3.2–§3.7 land and `/ft-task` shows in the slash menu, sweep for residual state the migration steps didn't auto-handle. Each item below is a decision point — log the resolution in the migration tasknote's Cleanup Notes (or equivalent). The list is the **generic core**; project-specific tails (live-runtime smoke, CLAUDE.md project-guardrail check, project-specific orphan dirs) belong in the adopter's migration tasknote.
 
 - **Redundant template removal.** `git rm .flaitron/tasknote/tasknote-template.md` if a project-local template survived §3.2. flaitron's template now lives at `.flaitron/core/templates/`.
-- **`_legacy_task` backup disposition.** If §3.1 backed up a project-local `/ft-task` command or skill to `_legacy_task.md` / `_legacy_task/`, decide: delete after migration confirms flaitron's `/ft-task` works, OR keep indefinitely as historical reference.
+- **`_legacy-task` backup disposition.** If §3.1 backed up a project-local `/ft-task` command or skill to `_legacy-task.md` / `_legacy-task/`, decide: delete after migration confirms flaitron's `/ft-task` works, OR keep indefinitely as historical reference.
 - **Stale path-reference + ID sweep.** Walk the hit list captured in §3.1's path-reference inventory:
   - In active markdown docs: rewrite as `[<legacy-ID> (legacy)](legacy/...)`-style markdown links per §3.3, OR replace with the cross-walked flaitron ID if the reference is still relevant going forward.
   - In code comments / docstrings: low-risk; leave or update at touch time.

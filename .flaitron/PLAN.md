@@ -15,7 +15,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Medium
 
-- [ ] **CORE-956** [moderate]🧩 [unattended] | adopt-guide-section-order — In `docs/MIGRATION.md`, walk §3.1's pre-flight collision checklist (and §3.2 where it frees a path) before Section 1 rather than after (`:8`, `:334`, `:359` say "Section 1 first" while `:369`-`:370` guard §1.2/§1.5 collisions); reword §3.7 to confirm the §1.3 block, not paste it again; fix §3.8's `_legacy_task` to §3.1's `_legacy-task`; name `~/.local/state/flaitron/backup/` beside `.flaitron/backup/` at `:16`; refresh or date-stamp `:70`'s archive-size figures. Surfaced by audit-docs 2026-12-11 (Findings #7, #13, Medium/Low).
+(none)
 
 ## Low
 
@@ -32,6 +32,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Completed
 
+- [x] **CORE-956** [moderate]🧩 | adopt-guide-section-order — Completed 2026-12-11.
 - [x] **CORE-953** [moderate]🧩 | module-load-claims — Completed 2026-12-11.
 - [x] **CORE-954** [moderate]🧩 | release-recipe-restatements — Completed 2026-12-11.
 - [x] **CORE-960** [light]🔧 | audit-docs-inline-drift — ft-adopt's default-version `ls-remote` gains `--refs` (no `^{}` pin); ft-release §7.4 stages `docs/CONTEXT-BUDGET.md`; Pair T drops its stale "eight"; PLATFORMS Codex wrapper count 11 → 12; audit overlay `docs:` snippet siblings four → three; AGENT-NEUTRALITY gains a `SPEC/starter.md` row; ft-task preamble's `## Critical` citation points at `SPEC/plan-parser.md`. Surfaced by audit-docs 2026-12-11 (Findings #1, #2, #5, #6, #9, #10, #11, High/High/Low/Medium/Medium/Medium/Medium), fixed inline.

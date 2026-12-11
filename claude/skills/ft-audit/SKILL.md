@@ -11,7 +11,7 @@ One dispatcher, eight domains. The shared procedure lives in this file; each dom
 
 Domain scope: `general` (default — no domain named) · `backend` (audit/review/harden backend/API/server code) · `frontend` (bundle size, accessibility, render performance) · `security` (vulnerabilities, secrets, auth) · `performance` (latency, profiling, resource usage) · `docs` (documentation accuracy, staleness, cross-doc drift) · `structure` (duplication clusters, coupling, module boundaries, god-files, stray scripts) · `context` (`CLAUDE.md` / `AGENTS.md` / `.claude/` bloat, paste-block redundancy, `ft-*` namespace conflicts, lean-context drift).
 
-Stack-neutral scaffold — **fork**, don't symlink (per-stack rubrics/commands diverge). Fork the whole directory — `SKILL.md` + `scaffold-bootstrap.md` + `passes/` — into `.claude/skills/audit/`. Install per `docs/MIGRATION.md` §1.2.1.
+Stack-neutral scaffold — **fork**, don't symlink (per-stack rubrics/commands diverge). Prefer the **thin overlay**: copy `templates/audit-overlay-template.md` to `.claude/skills/audit/SKILL.md` and fill its `## Deltas` block — it runs the bundled passes by reference, so scaffold improvements arrive on every bump. Full-copy the whole directory — `SKILL.md` + `scaffold-bootstrap.md` + `passes/` — into `.claude/skills/audit/` only when you need to edit pass bodies. Install per `docs/MIGRATION.md` §1.2.1.
 
 ## 0. Forker checklist (fill in before first run)
 

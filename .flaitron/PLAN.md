@@ -17,7 +17,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 - [ ] **CORE-EPIC-950** [heavy]🧠 | budget-ledger-diet — Cut the release-time budget ledger to its current rationale and clear the live NEAR CAP. Discovery supplied by audit-repo 2026-12-11. Surfaced by audit-repo 2026-12-11 (Theme: Release-time docs carry their own history inline)
   - [x] **CORE-950.2** [moderate]🧩 [unattended] | open-epic-headroom — Completed 2026-12-11.
-  - [ ] **CORE-950.3** [heavy]🧠 | context-budget-why-cells — Reduce `docs/CONTEXT-BUDGET.md` "Why this number" cells and the cap-history table to current rationale plus a `git log -p` pointer; `wc -c` ≤ 30,000, with all drift checks still passing.
+  - [x] **CORE-950.3** [heavy]🧠 | context-budget-why-cells — Completed 2026-12-11.
   - [ ] **CORE-950.N** [moderate]🧩 | budget-ledger-diet audit
 
 ## Low

@@ -165,6 +165,20 @@ P6="$W/symroot"; mkproj "$P6"; mkdir -p "$W/elsewhere"; ln -s "$W/elsewhere" "$P
 run "$P6" FLAITRON_NO_GLOBAL=1
 check "symlinked skill root refused" [ "$(rc)" != 0 ]
 check "symlinked root: unchanged" [ "$(snap "$P6")" = "$before" ]
+# A committed link anywhere on the backup path would carry backup()'s mv of a
+# local ft-task out of the project (audit-security 2026-12-11, CORE-962).
+for lnk in .flaitron/backup .flaitron .flaitron/backup/.claude; do
+  P12="$W/symbak-$(printf '%s' "$lnk" | tr '/.' '__')"; mkproj "$P12"
+  mkdir -p "$P12/.claude/skills/ft-task" "$P12/$(dirname "$lnk")" "$W/outside"
+  echo mine >"$P12/.claude/skills/ft-task/SKILL.md"
+  ln -s "$W/outside" "$P12/$lnk"
+  git -C "$P12" add -A && git -C "$P12" commit -qm plant; before=$(snap "$P12")
+  run "$P12" FLAITRON_NO_GLOBAL=1
+  check "symlinked $lnk refused" [ "$(rc)" != 0 ]
+  check "symlinked $lnk: names it" out_has "^flaitron-install: error: refusing: $lnk is a symlink"
+  check "symlinked $lnk: unchanged" [ "$(snap "$P12")" = "$before" ]
+  check "symlinked $lnk: nothing written outside" [ -z "$(ls -A "$W/outside")" ]
+done
 # Registered but uninitialized submodule: refused without any clone/init.
 P9="$W/uninit"; mkproj "$P9"; mkdir -p "$P9/.flaitron/core"
 git -C "$P9" config -f .gitmodules submodule.x.path .flaitron/core

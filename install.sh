@@ -165,11 +165,26 @@ check_skill_root() {
   fi
 }
 
+# Refuse a backup root with a symlink at any level: backup()'s mkdir -p + mv
+# would follow a repo-tracked link out of the project. $1 is relative.
+check_backup_root() {
+  p='' rest=$1/
+  while [ -n "$rest" ]; do
+    p=${p:+$p/}${rest%%/*}
+    rest=${rest#*/}
+    if [ -L "$p" ]; then
+      die "refusing: $p is a symlink; backups written through it would leave the project"
+    fi
+  done
+}
+
 backup() {
   # $1 path to move aside, $2 backup root, $3 path relative to that root
   stamp=$(date +%Y%m%d%H%M%S)
   dest="$2/$3.bak.$stamp"
   mkdir -p "${dest%/*}"
+  # An existing dest (a planted link or dir) would make mv move $1 into it.
+  if [ -e "$dest" ] || [ -L "$dest" ]; then die "refusing: backup target $dest already exists"; fi
   mv "$1" "$dest" || die "could not back up $1"
   say "BACKUP  $1 -> $dest"
 }
@@ -427,7 +442,10 @@ main() {
 
   detect_agents
   say "agents: $(printf '%s' "$AGENTS" | sed 's/^ //') (source: $AGENTS_SOURCE)"
-  for a in $AGENTS; do check_skill_root "$(agent_dir "$a")"; done
+  for a in $AGENTS; do
+    check_skill_root "$(agent_dir "$a")"
+    check_backup_root ".flaitron/backup/$(agent_dir "$a")"
+  done
   if [ "${FLAITRON_NO_GLOBAL:-}" != 1 ]; then
     case ${FLAITRON_HOME:-/} in /*) ;; *) die "FLAITRON_HOME must be an absolute path" ;; esac
     first=${AGENTS# } # the first agent gets the one global link

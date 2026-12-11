@@ -23,7 +23,7 @@ This project uses **flaitron** for task tracking. The canonical workflow contrac
 - Optional, by hand: parallel epic children in worktrees (`.flaitron/core/docs/WORKTREES.md`), review-first specs that never file or scaffold (`.flaitron/core/templates/spec-template.md` → `.flaitron/specs/<slug>.md`), recurring heartbeat loops (`.flaitron/core/templates/loop-heartbeat-template.md`).
 - Standard tasknotes (`/ft-task`) run the 4-phase workflow in serial order per `.flaitron/core/SPEC.md` §"The 4-phase workflow", followed by the post-closure protocol (commit + next-task suggestion). Do not skip phases once a tasknote is open — whether a change needs a tasknote at all is decided by `.flaitron/core/SPEC/tasknote-selection.md` §"When to use a tasknote (and when not to)".
 - Each PLAN.md task line carries a `[model]` segment naming the model tier or name the task should run on end-to-end; adopters may use any short token. If the loaded model doesn't match, surface the mismatch before continuing. Contract: `.flaitron/core/SPEC/model.md` §"Model field".
-- The `.flaitron/core/` submodule is read-only here. Edits go upstream to flaitron and arrive via deliberate version bumps — see `.flaitron/core/SPEC/versioning.md`. The pin is the submodule gitlink (`git -C .flaitron/core describe --tags`), also readable as the `**Version:**` line of `.flaitron/core/SPEC.md`; no project file restates it.
+- The `.flaitron/core/` submodule is read-only here. Edits go upstream to flaitron and arrive via deliberate version bumps — see `.flaitron/core/SPEC/versioning.md`. The pin is the submodule gitlink (`git -C .flaitron/core describe --tags`), also readable as the `**Version:**` line of `.flaitron/core/SPEC.md`; flaitron seeds no file that restates it (a legacy tasknote-README `Pinned to:` line moves with a bump).
 ```
 
 ### Check that Claude Code loads it
@@ -101,7 +101,7 @@ To verify Claude Code wiring: invoke `/ft-task` in a fresh Claude Code session; 
 
 ## Bumping the pinned flaitron version
 
-Run `/ft-update` from the project root to bump the pin: it shows the current→target version + the annotated-tag changelog for confirmation, moves the submodule pin, reconciles skill wiring, rewrites the tasknote README's `Pinned to:` line and AGENTS.md's `## Workflow` block from this file, runs a smoke check, and stages only the paths it changed, preserving custom skills — the same writes the fleet updater makes. Each step, including dangling-link pruning: [`skills/ft-update/SKILL.md`](skills/ft-update/SKILL.md). The symlinks above track whatever the submodule points at, so skills that survive a bump need no re-wiring.
+Run `/ft-update` from the project root to bump the pin: it shows the current→target version + the annotated-tag changelog for confirmation, moves the submodule pin, reconciles skill wiring, moves the tasknote README's legacy `Pinned to:` line when present, rewrites AGENTS.md's `## Workflow` block from this file, runs a smoke check, and stages only the paths it changed, preserving custom skills — the same writes the fleet updater makes. Each step, including dangling-link pruning: [`skills/ft-update/SKILL.md`](skills/ft-update/SKILL.md). The symlinks above track whatever the submodule points at, so skills that survive a bump need no re-wiring.
 
 Without `/ft-update`, bump by hand: [`docs/MIGRATION.md`](../docs/MIGRATION.md) §"Pinning and bumping".
 

@@ -19,7 +19,6 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Low
 
-- [ ] **CORE-955** [light]🔧 [unattended] | pin-restatement-wording — Reconcile "nothing restates the pin" (`SPEC/versioning.md`:19-20, `claude/AGENTS-snippet.md`:26) with the `Pinned to:` line `/ft-update` Step 3.5, the fleet updater, and `SPEC/scope-boundaries.md` say a bump rewrites: no flaitron-seeded file restates it, and a legacy `Pinned to:` line moves with the bump when present; make `claude/AGENTS-snippet.md`:104's mention conditional. Surfaced by audit-docs 2026-12-11 (Finding #8, Medium).
 - [ ] **CORE-957** [light]🔧 [unattended] | ft-audit-fork-shape — `claude/skills/ft-audit/SKILL.md`:14 prescribes only the full-directory fork while `scaffold-bootstrap.md`, the Codex wrapper and `docs/MIGRATION.md` §1.2.1 recommend the thin overlay; reword it to prefer the overlay (`templates/audit-overlay-template.md`) and keep the full copy for pass-body edits. Surfaced by audit-docs 2026-12-11 (Finding #16, Medium).
 - [ ] **CORE-958** [light]🔧 | cue-inventory-drift — Add 🚧 and 📭 to `SPEC/gates.md`:87's non-command cue list and ⛔ (skill/pin-mismatch stop) to `SPEC/cue-vocabulary.md`:76's non-cue residual; rewrite `SPEC/cue-vocabulary.md`:108-110's reason for keeping `/ft-close-epic` out of the 🎯 purpose blurb to the real one (only `/ft-open-epic`'s new-epic form still runs in-session), keeping the scope unchanged. Surfaced by audit-docs 2026-12-11 (Finding #17, Medium).
 - [ ] **CORE-959** [light]🔧 [unattended] | ft-task-sop-reverify — Re-check `SPEC/procedures/ft-task.md` against its watched surfaces since 2026-11-07 (tier-1 3af2d8dd, resynced by CORE-918.4, and c610ca1f, whose aliases the SOP already lists; five `SPEC.md` commits) and bump `last-verified:` so cuts stop re-listing resolved candidates. Surfaced by audit-docs 2026-12-11 (Finding #14, Low).
@@ -32,6 +31,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Completed
 
+- [x] **CORE-955** [light]🔧 | pin-restatement-wording — Completed 2026-12-11.
 - [x] **CORE-956** [moderate]🧩 | adopt-guide-section-order — Completed 2026-12-11.
 - [x] **CORE-953** [moderate]🧩 | module-load-claims — Completed 2026-12-11.
 - [x] **CORE-954** [moderate]🧩 | release-recipe-restatements — Completed 2026-12-11.

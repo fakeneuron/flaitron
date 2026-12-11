@@ -16,8 +16,11 @@ projects via submodule checkout.
 
 The pin is the submodule gitlink itself — `git -C .flaitron/core describe --tags`
 reads it, and `.flaitron/core/SPEC.md`'s `**Version:**` line carries the same
-value on the contract side. No adopter file restates it, so there is nothing
-to keep in sync on a bump. Bumping is a project-side task (e.g.,
+value on the contract side. No flaitron-seeded file restates it; a legacy
+`Pinned to: vX.Y.Z` line in an adopter's tasknote README moves with the bump
+when present (`/ft-update` Step 3.5, the fleet updater).
+
+Bumping is a project-side task (e.g.,
 `CORE-XYZ: Bump flaitron to vX.Y.Z`) that runs the migration steps from the
 bump's annotated tag message (`git show vX.Y.Z` in the flaitron submodule)
 and commits the new submodule SHA. `/ft-update` performs that mechanical bump

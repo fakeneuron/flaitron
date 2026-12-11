@@ -288,7 +288,9 @@ the candidate line just printed above.
 
 📭 (`EMPTY`) marks the post-closure **PLAN exhausted (terminal)** form
 ([`SPEC/post-closure.md`](post-closure.md) step 2): no open-section row
-survives the fresh re-read. It prints once, as
-`📭 EMPTY — PLAN.md holds no open work.`, and replaces the candidate list and
+survives the fresh re-read, dependency-parked rows excluded. It
+prints once, as `📭 EMPTY — PLAN.md holds no open work.` (with a
+`(parked: <IDs>)` suffix before the period when dependency parks were dropped),
+and replaces the candidate list and
 the copy-paste line. It is a state marker — no reply, no gate — and stays
 plain, not bold: the emphasized shape is for obligation-bearing asks.

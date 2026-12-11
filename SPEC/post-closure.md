@@ -41,12 +41,12 @@ After a tasknote is archived, run the three steps below. Whether step 1 fires or
    - **<TASK-ID>** [moderate]🧩 | shortname — one-sentence "why now" (moderate) · Opus @ medium
    ```
 
-   **Re-read PLAN.md now** (a fresh Read, not the Step 1 cached parse — stale-context suggestions are a known error mode). For each candidate you intend to name, verify its task line is `- [ ]` (unchecked) and lives in an open section (`## High`, `## Medium`, `## Low`, or `## Future Opportunities`), **not** under `## Completed`. Drop any candidate that fails this check before surfacing it.
+   **Re-read PLAN.md now** (a fresh Read, not the Step 1 cached parse — stale-context suggestions are a known error mode). For each candidate you intend to name, verify its task line is `- [ ]` (unchecked) and lives in an open section (`## High`, `## Medium`, `## Low`, or `## Future Opportunities`), **not** under `## Completed`, and that `.flaitron/tasknote/<ID>.md`, when it exists, is not `status: blocked` with `park-reason: dependency` — that park waits on something outside the repo. Any other park waits on the operator and stays a candidate, its resume a `/ft-task <ID>` ([`SPEC/blocked.md`](blocked.md) §"Park reason"). Drop any candidate that fails this check before surfacing it.
 
    One of three forms:
    - **Epic continuation:** closed task is in an active epic with cleared dependencies → name the single most natural next task ID.
    - **Open menu:** 2-3 candidates from PLAN.md mixing priority and readiness; user picks.
-   - **PLAN exhausted (terminal):** the fresh re-read leaves no surviving candidate — every open-section task is checked, or the only entries live under `## Completed`. **Stop. Do not invent a next move** — not from `## Completed`, a doc example, or the cached Step-1 parse. Print `📭 EMPTY — PLAN.md holds no open work.`, then — *in this session, before any clear* — offer to file new work: `/ft-open-epic` for a new epic, `/ft-file-task` for a standalone follow-up. Skip step 3's copy-paste session-reset line: there is no queued task to run after a clear.
+   - **PLAN exhausted (terminal):** the fresh re-read leaves no surviving candidate — every open-section task is checked or dependency-parked, or the only entries live under `## Completed`. **Stop. Do not invent a next move** — not from `## Completed`, a doc example, or the cached Step-1 parse. Print `📭 EMPTY — PLAN.md holds no open work.` — when dependency parks were dropped, `📭 EMPTY — PLAN.md holds no open work (parked: <IDs>).` — then — *in this session, before any clear* — offer to file new work: `/ft-open-epic` for a new epic, `/ft-file-task` for a standalone follow-up. Skip step 3's copy-paste session-reset line: there is no queued task to run after a clear.
 
    **Audit-family flag.** When a next-move candidate is an `/ft-audit*` slash command, prefix the candidate line (this step) and the copy-paste line (step 3) with 🔍 (fork naming: step 3).
 

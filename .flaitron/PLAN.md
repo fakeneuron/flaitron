@@ -15,7 +15,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Medium
 
-- [ ] **CORE-963** [moderate]🧩 | next-move-skip-blocked — `SPEC/post-closure.md` step 2's candidate check drops a row whose `.flaitron/tasknote/<ID>.md` is `status: blocked`, so a parked task stops surfacing as a next move, and the 📭 PLAN-exhausted form fires when only blocked rows remain. Surfaced parking FE-157 (2026-12-11).
+(none)
 
 ## Low
 
@@ -27,6 +27,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Completed
 
+- [x] **CORE-963** [moderate]🧩 | next-move-skip-blocked — Completed 2026-12-11.
 - [x] **CORE-962** [moderate]🧩 | installer-backup-symlink — Completed 2026-12-11.
 - [x] **CORE-961** [light]🔧 | updater-env-latest-tag — update-adopters.mjs exits 2 when `FLAITRON_UPDATE_LATEST` names a semver tag `FLAITRON_REPO` lacks, matching SECURITY.md §"Fleet updater (`tools/`)"; header exit-code line updated; regression test added. Surfaced by audit 2026-12-11 (Finding #1, Low), fixed inline.
 - [x] **CORE-958** [light]🔧 | cue-inventory-drift — added 🚧/📭 to gates.md's non-command cue list and ⛔ to cue-vocabulary.md's non-cue residual, and corrected the 🎯 blurb's scope reason; no tasknote. Completed 2026-12-11.

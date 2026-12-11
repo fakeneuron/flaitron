@@ -19,7 +19,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 ## Medium
 
 - [ ] **CORE-EPIC-950** [heavy]🧠 | budget-ledger-diet — Cut the release-time budget ledger to its current rationale and clear the live NEAR CAP. Discovery supplied by audit-repo 2026-12-11. Surfaced by audit-repo 2026-12-11 (Theme: Release-time docs carry their own history inline)
-  - [ ] **CORE-950.2** [moderate]🧩 [unattended] | open-epic-headroom — Extract a lazily-read fragment from `claude/skills/ft-open-epic/SKILL.md` (31,590 of 33,000) until `bash tools/drift-checks.sh context_budget` prints no NEAR CAP line for it; no behavior change.
+  - [x] **CORE-950.2** [moderate]🧩 [unattended] | open-epic-headroom — Completed 2026-12-11.
   - [ ] **CORE-950.3** [heavy]🧠 | context-budget-why-cells — Reduce `docs/CONTEXT-BUDGET.md` "Why this number" cells and the cap-history table to current rationale plus a `git log -p` pointer; `wc -c` ≤ 30,000, with all drift checks still passing.
   - [ ] **CORE-950.N** [moderate]🧩 | budget-ledger-diet audit
 
@@ -27,6 +27,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 - [ ] **CORE-933** [light]🔧 | epic-audit-drift-line-restore-read — Blocked by decay-window depth: once 5 `.N` audit tasknotes archive after window-start `f2887f37` (CORE-927), check whether any missed cumulative doc-drift the Phase 4 sweep did not catch; if one did, restore the Acceptance line in `claude/skills/ft-close-epic/SKILL.md` and un-window `SPEC/epic.md`; otherwise close the window.
 - [ ] **FE-157** [moderate]🧩 | viz-typescript-7 — Retry TypeScript 7 when typescript-eslint supports it, resolve any compiler migration errors, and run the full visualizer gate.
+- [ ] **CORE-952** [moderate]🧩 | open-epic-fanout-m-shift — In `claude/skills/ft-open-epic/fan-out.md`, handle M crossing 1 between Step 5 and Step 7: when M grew past 1, inject the `## 🌳 Fan-out` placeholder before filling it; when M fell to 1, remove the empty placeholder Step 8 forbids. Surfaced by the [[CORE-950.2]] review.
 - [ ] **CORE-951** [moderate]🧩 | audit-repo-audited-head — `/ft-audit-repo` hands back only the filing commit, so an adopter that keeps a register of audits cannot record which commit the audit actually read; a 2026-12-11 multi-repo audit found adopter runs it could not stamp for that reason. Record the audited HEAD SHA in the skill's closing summary and in any register row it proposes.
 
 ## Future Opportunities

@@ -24,7 +24,7 @@ If neither matches, bail.
 Paths this skill uses:
 - SPEC: `<root>SPEC.md` (always loaded core)
 - SPEC_DIR (lazy modules `epic.md` · `starter.md` · `post-closure.md`): `<root>SPEC/`
-- SKILL_DIR (lazy fragments `step-1.5-starter-source.md` · `step-4.5-model-gate.md` · `step-5.5-deep-prepass.md`): `<root>claude/skills/ft-open-epic/`
+- SKILL_DIR (lazy fragments `step-1.5-starter-source.md` · `step-4.5-model-gate.md` · `step-5.5-deep-prepass.md` · `fan-out.md`): `<root>claude/skills/ft-open-epic/`
 - Template: `<root>templates/tasknote-template.md`
 - PLAN: `.flaitron/PLAN.md`, tasknote dir: `.flaitron/tasknote/` (always)
 
@@ -166,17 +166,7 @@ Leave the standard 4-phase checklist sections from the template intact below the
 
 **If `deep-mode = true`** (set in Step 1.5), also inject the `## 🧭 Deep Pre-pass` placeholder section — shape and placement in `<SKILL_DIR>/step-5.5-deep-prepass.md` §"Scaffold injection (Step 5)", already loaded at Step 1.5.
 
-**If M>1**, also inject an empty `## 🌳 Fan-out` placeholder in the same top-block slot (after Related, before Handoff / Deep Pre-pass / the `---` rule):
-
-```markdown
-## 🌳 Fan-out
-
-- **Parallel:**
-- **Sequential:**
-- **Synthesis:**
-```
-
-Leave the rows blank at scaffold — Step 7 fills them when the child lines are filed. M=1 skips the heading (nothing to fan out). Contract: [`SPEC/tasknote-inserts.md`](../../../SPEC/tasknote-inserts.md) and [`SPEC/epic.md`](../../../SPEC/epic.md) §"Fan-out". The heading is an optional insert, not a template change.
+**If M>1**, also **Read `<SKILL_DIR>/fan-out.md` now** and inject the empty `## 🌳 Fan-out` placeholder per its §"Scaffold injection (Step 5)". M=1 skips the heading (nothing to fan out).
 
 ## Step 5.5 — Deep pre-pass (only on `--deep`)
 
@@ -218,7 +208,7 @@ The Phase 2 deliverable is the filed child lines. Walk the Phase 2 checklist:
 
 Capture in Implementation Notes: the count of lines written, word-count per line, any change to the implementation-child count M from the filing-time estimate (the audit's `.N` suffix is unaffected — it never renumbers), any reconcile edits applied to existing entries (or "no downstream impact"), the candidacy result — rows proposed, confirmed, and cascaded (or "no candidates") — and each child whose `[model]` departs from its seed (or "uniform").
 
-**Fan-out fill (when M>1).** The Step 5 placeholder is still empty. Populate `## 🌳 Fan-out` from the Discovery scoping: Parallel (independent children that may share worktrees), Sequential (`[[ID]] after [[pred]]`), Synthesis (the `.N` audit; no extra parent synthesis task). Omit a row that does not apply. When Discovery did not classify, default every implementation child to Sequential and `.N` to Synthesis. Do not write `blocked-by` / `parallel-safe-with` onto the child PLAN lines — those keys live on each child's tasknote at `/ft-task` scaffold (YAML echo). Contract: [`SPEC/epic.md`](../../../SPEC/epic.md) §"Fan-out".
+**Fan-out fill (when M>1).** Read `<SKILL_DIR>/fan-out.md` (unless loaded) and populate `## 🌳 Fan-out` per its §"Fan-out fill (Step 7)".
 
 Phase 2 flows continuously into the Step 8 markdown mental-pass and Step 9 closure ops without an intermediate gate; the next operator-gate cue is the 📦 ready-to-commit banner in Step 10.
 

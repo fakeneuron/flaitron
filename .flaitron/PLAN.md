@@ -15,11 +15,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Medium
 
-- [ ] **CORE-EPIC-948** [heavy]🧠 | cursor-support-status — Remove Cursor support from flaitron. Support Claude Code, Codex CLI, and Grok Build across installation, updates, documentation, and release verification. Preserve historical release receipts and leave user-owned directories untouched.
-  - [x] **CORE-948.1** [frontier]💎 | cursor-support-status discovery — Completed 2026-12-08.
-  - [x] **CORE-948.2** [moderate]🧩 [unattended] | remove-cursor-selection — Completed 2026-12-10.
-  - [x] **CORE-948.3** [heavy]🧠 | remove-cursor-bundle — Completed 2026-12-10.
-  - [ ] **CORE-948.N** [heavy]🧠 | cursor-support-status audit — Verify the three supported agents across installation, updater wiring, release dogfood, and documentation. Check that current tooling neither provisions nor requires Cursor, and complete the cumulative doc-drift sweep.
+(none)
 
 ## Low
 
@@ -32,6 +28,11 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Completed
 
+- [x] **CORE-EPIC-948** [heavy]🧠 | cursor-support-status — Completed 2026-12-10.
+  - [x] **CORE-948.1** [frontier]💎 | cursor-support-status discovery — Completed 2026-12-08.
+  - [x] **CORE-948.2** [moderate]🧩 [unattended] | remove-cursor-selection — Completed 2026-12-10.
+  - [x] **CORE-948.3** [heavy]🧠 | remove-cursor-bundle — Completed 2026-12-10.
+  - [x] **CORE-948.N** [heavy]🧠 | cursor-support-status audit — Completed 2026-12-10.
 - [x] **CORE-947** [moderate]🧩 | release v8.7.0 — Completed 2026-12-08.
 - [x] **FE-166** [light]🔧 | banner-live-region — Completed 2026-12-07. De-scoped: screen reader announcements not needed.
 - [x] **FE-168** [moderate]🧩 | review-findings-leftovers — Completed 2026-12-07.

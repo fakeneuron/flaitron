@@ -27,6 +27,7 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## Completed
 
+- [x] **CORE-964** [moderate]🧩 | release v8.8.0 — Completed 2026-12-11.
 - [x] **CORE-963** [moderate]🧩 | next-move-skip-blocked — Completed 2026-12-11.
 - [x] **CORE-962** [moderate]🧩 | installer-backup-symlink — Completed 2026-12-11.
 - [x] **CORE-961** [light]🔧 | updater-env-latest-tag — update-adopters.mjs exits 2 when `FLAITRON_UPDATE_LATEST` names a semver tag `FLAITRON_REPO` lacks, matching SECURITY.md §"Fleet updater (`tools/`)"; header exit-code line updated; regression test added. Surfaced by audit 2026-12-11 (Finding #1, Low), fixed inline.

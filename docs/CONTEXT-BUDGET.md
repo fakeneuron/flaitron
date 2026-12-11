@@ -124,7 +124,7 @@ and needs no later flip.
 
 ## Ledger
 
-Measured 2026-12-08 at v8.7.0, refreshed by [[CORE-947]] — the release cut,
+Measured 2026-12-11 at v8.8.0, refreshed by [[CORE-964]] — the release cut,
 which re-measured the four command-covered subsections. The large-reference
 figures are hand-refreshed and carry their own date in that subsection. Refreshed by
 `/ft-release` §7.1 in the same cut that reads it — if these numbers are stale,
@@ -138,9 +138,9 @@ them here is how this section once outgrew the rest of the doc.
 **Default-path cold start.** A ledger row, not a budget — nothing here is
 CI-enforced; it sums the surfaces a flagless `/ft-task <ID>.<sub>` reads before
 any Phase 1 write: `claude/skills/ft-task/SKILL.md`
-(23,824) + `claude/skills/ft-task/preamble.md` (8,477) + `SPEC.md` (44,205) +
-`.flaitron/tasknote/README.md` (6,573) + `templates/tasknote-template.md`
-(4,119) + `SPEC/gates.md` (13,710) + `SPEC/epic.md` (6,640) = **107,548 chars**
+(23,805) + `claude/skills/ft-task/preamble.md` (8,470) + `SPEC.md` (44,205) +
+`.flaitron/tasknote/README.md` (6,429) + `templates/tasknote-template.md`
+(4,119) + `SPEC/gates.md` (13,724) + `SPEC/epic.md` (6,740) = **107,492 chars**
 (≈27k tokens; `.flaitron/PLAN.md`'s own band, below, is excluded since it isn't
 a flaitron-shipped surface). The context-diet epics ([[CORE-EPIC-604]],
 [[CORE-EPIC-724]], [[CORE-EPIC-857]]) brought it down from ≈172k chars at
@@ -157,10 +157,10 @@ it.
 | Surface | Chars |
 |---|---|
 | `SPEC.md` | 44,205 |
-| `claude/skills/ft-task/SKILL.md` | 23,824 |
-| `claude/skills/ft-task/preamble.md` | 8,477 |
-| `AGENTS.md` (`CLAUDE.md` is a symlink to it) | 10,091 |
-| `.flaitron/tasknote/README.md` | 6,573 |
+| `claude/skills/ft-task/SKILL.md` | 23,805 |
+| `claude/skills/ft-task/preamble.md` | 8,470 |
+| `AGENTS.md` (`CLAUDE.md` is a symlink to it) | 10,082 |
+| `.flaitron/tasknote/README.md` | 6,429 |
 | `templates/tasknote-template.md` | 4,119 |
 | `.flaitron/PLAN.md` | ~2–3k (band — see below) |
 
@@ -185,13 +185,13 @@ not ship.
 ### Lazy `SPEC/` modules
 
 `unattended-candidacy.md` 37,114 · `plan-filing.md` 27,542 ·
-`procedures/ft-task.md` 23,667 · `model.md` 21,385 · `gate-postures.md` 20,879 ·
-`cue-vocabulary.md` 18,098 · `blocked.md` 15,916 · `gates.md` 13,710 ·
+`procedures/ft-task.md` 23,667 · `model.md` 21,824 · `gate-postures.md` 20,879 ·
+`cue-vocabulary.md` 18,402 · `blocked.md` 15,916 · `gates.md` 13,724 ·
 `tasknote-selection.md` 11,161 · `plan-parser.md` 10,021 ·
-`post-closure.md` 8,911 · `loop.md` 8,688 · `layout.md` 7,746 ·
-`starter.md` 6,932 · `scope-boundaries.md` 6,919 · `epic.md` 6,640 ·
-`task-line-segments.md` 6,517 · `procedures/README.md` 5,119 · `tasknote-inserts.md` 4,026 ·
-`superseded-claims.md` 2,947 · `versioning.md` 1,356.
+`post-closure.md` 9,338 · `loop.md` 8,770 · `layout.md` 7,583 ·
+`starter.md` 6,932 · `scope-boundaries.md` 6,919 · `epic.md` 6,740 ·
+`task-line-segments.md` 6,398 · `procedures/README.md` 5,087 · `tasknote-inserts.md` 4,026 ·
+`superseded-claims.md` 2,947 · `versioning.md` 1,504.
 
 `gates.md` and `tasknote-selection.md` are lazy by declaration and
 near-universal in practice, which is why they carry §"Budgets" rows; the rest
@@ -207,14 +207,14 @@ consulted when composing or interpreting a cue, earned none. That is why the
 
 ### Skill bodies (`SKILL.md` only)
 
-ft-open-epic 31,590 · ft-release 31,264 · ft-update 31,116 ·
-ft-seed-unattended 28,230 · ft-file-task 25,407 · ft-close-epic 25,359 ·
-ft-task 23,824 · ft-audit 23,205 · ft-import-task 17,354 · ft-refactor 17,099 ·
-ft-adopt 16,381 · ft-audit-repo 11,776.
+ft-release 31,268 · ft-open-epic 30,808 · ft-update 30,361 ·
+ft-seed-unattended 28,230 · ft-file-task 25,407 · ft-close-epic 25,357 ·
+ft-task 23,805 · ft-audit 23,479 · ft-import-task 17,354 · ft-refactor 17,099 ·
+ft-adopt 15,770 · ft-audit-repo 12,266.
 
 Lazy fragments are not counted against a skill's row — they arrive later, and
 only on the branch that needs them. Whole-directory totals for the two largest:
-`ft-release` 95,996, `ft-task` 104,199. Splitting a body into fragments defers
+`ft-release` 95,992, `ft-task` 104,173. Splitting a body into fragments defers
 load; it does not remove it ([[CORE-507]] §2.5), so a skill that fragments its
 way under the cap without shedding content has gamed the number rather than met
 it. For `ft-release` that is no longer only a ledger observation: its
@@ -227,8 +227,8 @@ which is why it carries its own §"Budgets" row.
 
 ### Adopter-side always-loaded
 
-`claude/AGENTS-snippet.md` 11,584 (pasted into the adopter's `AGENTS.md`) ·
-`templates/tasknote-README.md` 4,920 · `templates/PLAN.md` 3,071.
+`claude/AGENTS-snippet.md` 11,439 (pasted into the adopter's `AGENTS.md`) ·
+`templates/tasknote-README.md` 4,912 · `templates/PLAN.md` 3,071.
 
 ### Large reference docs
 

@@ -1,6 +1,6 @@
 # flaitron — Workflow Specification
 
-**Version:** v8.7.0
+**Version:** v8.8.0
 **Status:** Stable
 
 ## What is flaitron

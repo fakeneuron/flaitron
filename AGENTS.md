@@ -123,6 +123,13 @@ check fails on it:
 node --test tools/drift-checks.test.mjs
 ```
 
+CI's `drift` job also lints the script itself before running it (pinned
+shellcheck 0.11.0, bash dialect); run the same lint locally:
+
+```sh
+shellcheck -s bash tools/drift-checks.sh
+```
+
 For the installer, run shellcheck and its sandboxed end-to-end test (needs the
 network; it never touches the real `~`). CI runs both in the separate,
 path-filtered `install-test.yml`, not in the roster above:

@@ -68,12 +68,12 @@ Four surfaces are *derived* from it and must never be edited independently:
 | [`claude/skills/ft-adopt/SKILL.md`](skills/ft-adopt/SKILL.md) Steps 7–8 | stages and verifies the destination paths this block creates |
 
 The last two derive their commands from this block at run time and restate no
-path list. The three platform blocks stay literal `ln -s` lines — they are
+path list. The two platform blocks (codex, grok) stay literal `ln -s` lines — they are
 copy-pasted by adopters and parsed by `tools/update-adopters/text.mjs`
 (`snippetLinks()` / `codexRoster()`), `install.sh` (`wire_project`), `/ft-update` Step 4, and (Codex block)
 `codex/reconcile-skills.md` — so **adding or removing a skill
-means editing this block first, then regenerating the three platform blocks by
-substitution.** CI's `snippet_roster_parity` holds the three platform blocks to
+means editing this block first, then regenerating the two platform blocks by
+substitution.** CI's `snippet_roster_parity` holds the two platform blocks to
 this one on every push, and `/ft-release` §7.1's installed-surface check derives
 its expected set from here; there is no hand-maintained roster left to drift.
 

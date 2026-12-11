@@ -537,7 +537,7 @@ that platform's routing. Do not add per-flag rows back (CORE-734.6)._
 
 First-use verification 2026-06-01 (CORE-257). /ft-task skill invocation, model gate (with retag), AskUserQuestion render, and cue emissions (✅ marker + post-closure expectations) exercised under Grok. Structured ask support observed (see trigger table note). Matrix currency lives in docs/AGENT-COMPAT.md.
 
-**Last verified:** `v8.7.0 · 2026-12-08 (dogfooded)`
+**Last verified:** `v8.7.0 · 2026-12-08 (dogfooded; skipped @ v8.8.0)`
 
 ### Codex CLI
 
@@ -571,7 +571,7 @@ shipped `codex/skills/` wrappers — desk research under Claude Code, not a
 standalone Codex verification session. CORE-734.6 later folded the flag rows,
 by then seven, into the one skill-body-flags row above.
 
-**Last verified:** `v8.7.0 · 2026-12-08 (dogfooded)`
+**Last verified:** `v8.7.0 · 2026-12-08 (dogfooded; skipped @ v8.8.0)`
 
 ### Gemini CLI (stub)
 

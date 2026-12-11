@@ -23,7 +23,7 @@ The two shipped inventories must match exactly by slug: `shipped_skill_parity ok
 
 **Standing installed-surface policy check.** Verify the repo-scoped adopter snippets install exactly the policy subset from `docs/PLATFORMS.md` §"Installed-surface policy", not the full shipped inventories.
 
-Nothing here is a hand-maintained roster. The expected set is **derived** — the shipped Claude skill inventory minus the declared non-adopter categories — and the three platform snippets are **derived surfaces** of `claude/AGENTS-snippet.md` §"One-time symlink wiring", each stating its own substitution in its own file. So a newly shipped adopter skill needs no edit here at all; only a change to *policy* (a new global-only utility or flaitron-self-only skill) touches the exclusion list below. That list is the machine form of `docs/PLATFORMS.md`'s "Global-only utilities" and "flaitron-self-only" columns:
+Nothing here is a hand-maintained roster. The expected set is **derived** — the shipped Claude skill inventory minus the declared non-adopter categories — and the codex and grok snippets are **derived surfaces** of `claude/AGENTS-snippet.md` §"One-time symlink wiring", each stating its own substitution in its own file. So a newly shipped adopter skill needs no edit here at all; only a change to *policy* (a new global-only utility or flaitron-self-only skill) touches the exclusion list below. That list is the machine form of `docs/PLATFORMS.md`'s "Global-only utilities" and "flaitron-self-only" columns:
 
 ```text
 ft-adopt           (global-only)
@@ -32,7 +32,7 @@ ft-audit-repo      (global-only)
 ft-release         (flaitron-self-only)
 ```
 
-Run the derivation and the expected-set diff, then the function CI runs for the three platform blocks:
+Run the derivation and the expected-set diff, then the function CI runs for the two platform blocks:
 
 ```sh
 ssot=$(grep '^ln -s ../../.flaitron/core/claude/skills/' claude/AGENTS-snippet.md \
@@ -52,7 +52,7 @@ The expected-set `diff` must produce no output and exit 0, and the function must
 
 **Why this shape.** Do not re-hardcode the expected slug list: a hardcoded one goes stale the day a skill ships. Deriving both halves means only a genuine policy or wiring divergence fails. Fix any finding inline as Critical/High before cutting the release.
 
-**Standing self-wiring parity check.** The checks above all compare one *declaration* to another — `claude/AGENTS-snippet.md` and its three derived platform snippets, plus the shipped `claude/skills/` listing. None resolves a symlink, so a slug correctly declared everywhere can still be unwired and unrunnable in flaitron's own checkout. This check reads the filesystem instead.
+**Standing self-wiring parity check.** The checks above all compare one *declaration* to another — `claude/AGENTS-snippet.md` and its two derived platform snippets, plus the shipped `claude/skills/` listing. None resolves a symlink, so a slug correctly declared everywhere can still be unwired and unrunnable in flaitron's own checkout. This check reads the filesystem instead.
 
 **Local repo-scoped wiring — blocking.** flaitron is not an adopter; its `.claude/` mirrors the full shipped inventory (`docs/PLATFORMS.md` §"Installed-surface policy" → "flaitron's own checkout is not an adopter"). Diff both directions:
 

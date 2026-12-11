@@ -127,7 +127,7 @@ invocations will execute.
 
 **Adopter mitigations.**
 
-- Pin to annotated release tags (e.g. `v8.7.0`), not to `main` or to an
+- Pin to annotated release tags (e.g. `v8.8.0`), not to `main` or to an
   unreviewed commit on `main`. Release tags are reviewed deliberately;
   `main` is a moving target.
 - Review the diff between your pinned commit and the new tag before
@@ -168,8 +168,9 @@ with the user's permissions. Mitigations:
   global `ft-adopt` link (skip both with `FLAITRON_NO_GLOBAL=1`). It replaces
   only flaitron symlinks, backs up anything else outside the skill dirs
   (`.flaitron/backup/`, `~/.local/state/flaitron/backup/`), commits nothing,
-  and refuses symlinked skill roots, a foreign `.flaitron/core`, and a
-  project that already has `.flaitron/PLAN.md`.
+  and refuses symlinked skill roots, a symlink anywhere on a backup path
+  or an existing backup target, a foreign `.flaitron/core`, and a project
+  that already has `.flaitron/PLAN.md`.
 - **Network identity.** Its GitHub API request sends a project
   User-Agent and no credentials. Git runs with prompts disabled.
 

@@ -134,7 +134,7 @@ stack-neutral (it reads your code rather than encoding your stack's rubric), so
 unlike the audit scaffold it is wired by **symlink** with the rest of the
 tasknote family in §1.2 — do not fork it.
 
-To install the scaffold, fork the **whole directory** — `SKILL.md`, its lazily-loaded `scaffold-bootstrap.md` sibling, and the `passes/` library:
+Two install shapes follow; prefer the **thin overlay** (below) unless you need to edit pass bodies. The full copy forks the **whole directory** — `SKILL.md`, its lazily-loaded `scaffold-bootstrap.md` sibling, and the `passes/` library:
 
 ```sh
 SKILL=audit   # your fork's local (unprefixed) name
@@ -479,7 +479,7 @@ After §3.2–§3.7 land and `/ft-task` shows in the slash menu, sweep for resid
 
   Confirm every slug it prints appears in your agent's roster (v1.0+ additions; symlinks added in §1.2; `/ft-refactor` added in CORE-463.5; `/ft-seed-unattended` added in CORE-619 as `ft-seed`, renamed at v7.0.0; `/ft-prep-unattended` added in CORE-783.3 (v7.1.0) and folded into `/ft-seed-unattended` at v7.3.0; `/ft-import-task` added in CORE-895; the worktree pair retired in CORE-572 and `/ft-spec` in CORE-573 — see the retired-skills table below).
 - **Context-surface audit.** Run `/audit context` now (your fork's name, or `/ft-audit context` unforked; ask your agent to run `.flaitron/core/claude/skills/ft-audit/SKILL.md` with `context` as the domain) — migrations frequently carry over context bloat from the legacy era (stale `CLAUDE.md` workflow tutorials, project-local skills that now shadow `ft-*` namespace, AGENTS.md content redundant with the freshly-pasted block). Findings land as PLAN tickets on the write-step confirmation.
-- **Final pin verification.** `git -C .flaitron/core describe --tags` shows the pinned version recorded at the start (e.g., `v8.7.0`). A mismatch means the submodule drifted off the pin during migration.
+- **Final pin verification.** `git -C .flaitron/core describe --tags` shows the pinned version recorded at the start (e.g., `v8.8.0`). A mismatch means the submodule drifted off the pin during migration.
 - **Cleanup commit.** Bundle the decisions above into a single follow-up commit (`chore: <ID> post-migration cleanup`) OR fold into the §3.9 closure commit if scope is small.
 
 ### 3.9 Commit the migration

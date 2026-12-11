@@ -22,6 +22,14 @@ unless correcting a factual error.
 
 ---
 
+## v8.8.0 — Cursor support removed, dependency-blocked rows leave next-move suggestions
+
+- flaitron wires three agents — Claude Code, Codex CLI and Grok Build. The installer, fleet updater, `/ft-adopt` and `/ft-update` drop Cursor; leftover `.cursor/skills/` links are removed by hand.
+- After a closure, the next-move suggestion skips rows parked on an external dependency and names them when nothing else is left.
+- The installer refuses symlinked backup paths, so a repo-tracked link can't steer its backup move outside the project.
+
+Also: `/ft-audit-repo` records the commit it audited; `/ft-audit` recommends the thin overlay; CI lints `drift-checks.sh` with pinned shellcheck.
+
 ## v8.7.0 — starters promote into epics, a leaked-starter audit check
 
 - `/ft-open-epic <AREA>-<N>` opens an epic from a filed starter under the starter's own number and retires the starter to the archive in the same filing commit.

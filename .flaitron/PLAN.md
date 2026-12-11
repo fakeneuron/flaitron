@@ -11,11 +11,17 @@ See [SPEC.md](../SPEC.md) for the canonical workflow contract.
 
 ## High
 
-(none)
+- [ ] **CORE-EPIC-949** [heavy]🧠 | gate-loop-hygiene — Lint the drift gate itself and bring the full local check loop under two minutes. Discovery supplied by audit-repo 2026-12-11. Surfaced by audit-repo 2026-12-11 (Theme: The guards now cost more to maintain than anything else)
+  - [ ] **CORE-949.2** [light]🔧 | shellcheck-drift-checks — Add a pinned bash-dialect shellcheck of `tools/drift-checks.sh` to CI as a `- name:` + `run:` step (Pair H-safe), same SHA-pin shape as `install-test.yml`; clear the 11 notes or suppress the SC2088 false positive at the `'~/'` case pattern with a directive.
+  - [ ] **CORE-949.3** [heavy]🧠 | updater-suite-wall-time — Profile `tools/update-adopters.test.mjs` (126 tests, 142 s) and share historical-tag fixture clones per suite instead of per test, with no assertion changes; `just check` ≤ 2 min.
+  - [ ] **CORE-949.N** [moderate]🧩 | gate-loop-hygiene audit
 
 ## Medium
 
-(none)
+- [ ] **CORE-EPIC-950** [heavy]🧠 | budget-ledger-diet — Cut the release-time budget ledger to its current rationale and clear the live NEAR CAP. Discovery supplied by audit-repo 2026-12-11. Surfaced by audit-repo 2026-12-11 (Theme: Release-time docs carry their own history inline)
+  - [ ] **CORE-950.2** [moderate]🧩 [unattended] | open-epic-headroom — Extract a lazily-read fragment from `claude/skills/ft-open-epic/SKILL.md` (31,590 of 33,000) until `bash tools/drift-checks.sh context_budget` prints no NEAR CAP line for it; no behavior change.
+  - [ ] **CORE-950.3** [heavy]🧠 | context-budget-why-cells — Reduce `docs/CONTEXT-BUDGET.md` "Why this number" cells and the cap-history table to current rationale plus a `git log -p` pointer; `wc -c` ≤ 30,000, with all drift checks still passing.
+  - [ ] **CORE-950.N** [moderate]🧩 | budget-ledger-diet audit
 
 ## Low
 
